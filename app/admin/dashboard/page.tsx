@@ -6,6 +6,8 @@ import { db, id } from "@/lib/instant";
 import { Settings, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { Toggle } from "@/components/ui/Toggle";
+import { Button } from "@/components/ui/Button";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -99,81 +101,69 @@ export default function AdminDashboardPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard Amministratore</h1>
-        <p className="text-gray-600 mt-1">
+        <h1 className="font-display text-3xl uppercase tracking-wide text-ink sm:text-4xl">Dashboard Amministratore</h1>
+        <p className="mt-1 text-ink-muted">
           Consolida gli ordini di oggi per facilitare l&apos;ordinazione
         </p>
       </div>
 
       {/* System Settings */}
-      <div className="mb-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="mb-6 rounded-xl border border-border bg-surface p-6">
         <div className="mb-4 flex items-center gap-2">
-          <Settings size={24} className="text-gray-700" />
-          <h2 className="text-xl font-bold text-gray-800">Impostazioni di Sistema</h2>
+          <Settings size={24} className="text-gold" />
+          <h2 className="font-display text-xl uppercase tracking-wide text-ink">Impostazioni di Sistema</h2>
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           <div className="flex-1">
-            <h3 className="font-semibold text-gray-800">
+            <h3 className="font-semibold text-ink">
               Consenti Registrazione Admin
             </h3>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-ink-muted">
               Abilita o disabilita la pagina per creare nuovi account admin su{" "}
-              <code className="rounded bg-gray-100 px-1 py-0.5">/admin/setup</code>
+              <code className="rounded bg-surface-raised px-1 py-0.5 text-gold">/admin/setup</code>
             </p>
           </div>
-          <button
-            onClick={handleToggleAdminRegistration}
+          <Toggle
+            checked={allowAdminRegistration}
+            onChange={handleToggleAdminRegistration}
             disabled={isSaving}
-            className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
-              allowAdminRegistration ? "bg-primary-600" : "bg-gray-300"
-            }`}
-          >
-            <span
-              className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${
-                allowAdminRegistration ? "translate-x-7" : "translate-x-1"
-              }`}
-            />
-          </button>
+            accent="gold"
+            label="Consenti Registrazione Admin"
+          />
         </div>
 
         {/* Ordering Toggle */}
-        <div className="mt-6 flex items-center justify-between border-t border-gray-200 pt-6">
+        <div className="mt-6 flex items-center justify-between gap-4 border-t border-border pt-6">
           <div className="flex-1">
-            <h3 className="font-semibold text-gray-800">
+            <h3 className="font-semibold text-ink">
               Consenti Ordinazioni
             </h3>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-ink-muted">
               Abilita o disabilita le ordinazioni. Quando disabilitato, il menu sarà nascosto e verrà mostrato un messaggio di chiusura.
             </p>
           </div>
-          <button
-            onClick={handleToggleOrdering}
+          <Toggle
+            checked={allowOrdering}
+            onChange={handleToggleOrdering}
             disabled={isSavingOrdering}
-            className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
-              allowOrdering ? "bg-primary-600" : "bg-gray-300"
-            }`}
-          >
-            <span
-              className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${
-                allowOrdering ? "translate-x-7" : "translate-x-1"
-              }`}
-            />
-          </button>
+            accent="jade"
+            label="Consenti Ordinazioni"
+          />
         </div>
 
         {/* Create New Admin Button */}
-        <div className="mt-6 border-t border-gray-200 pt-6">
-          <button
+        <div className="mt-6 border-t border-border pt-6">
+          <Button
+            variant="gold"
             onClick={() => router.push("/admin/setup")}
             disabled={!allowAdminRegistration}
-            className="inline-flex items-center gap-2 rounded-md bg-primary-600 px-4 py-2 font-semibold text-white transition-colors duration-200 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <UserPlus size={20} />
             Crea Nuovo Admin
-          </button>
+          </Button>
           {!allowAdminRegistration && (
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-ink-muted">
               Abilita la registrazione admin sopra per creare nuovi account admin
             </p>
           )}

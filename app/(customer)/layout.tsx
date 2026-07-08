@@ -50,8 +50,11 @@ function CustomerLayoutContent({ children }: { children: React.ReactNode }) {
   // Show loading state
   if (!isMounted || isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-100">
-        <div className="text-gray-600">Caricamento...</div>
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-neon-red/30 border-t-neon-red" />
+          <div className="uppercase tracking-widest text-ink-muted">Caricamento...</div>
+        </div>
       </div>
     );
   }
@@ -62,7 +65,7 @@ function CustomerLayoutContent({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="flex min-h-screen flex-col">
       {/* Header */}
       <Header showCart={allowOrdering} />
 

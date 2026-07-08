@@ -3,28 +3,77 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 255, 255, 255;
-  --background-end-rgb: 255, 255, 255;
+  /* Neon Chinatown Night — dark lacquer + neon glow (RGB triplets for rgb(var()/alpha)) */
+  --color-bg: 13 7 9; /* #0d0709 lacquer near-black */
+  --color-surface: 26 16 19; /* #1a1013 */
+  --color-surface-raised: 36 21 25; /* #241519 */
+  --color-border: 58 35 41; /* #3a2329 hairline */
+  --color-ink: 245 233 224; /* #f5e9e0 warm off-white */
+  --color-ink-muted: 168 147 139; /* #a8938b */
+  --color-neon-red: 255 45 85; /* #ff2d55 */
+  --color-gold: 255 182 39; /* #ffb627 */
+  --color-jade: 47 245 176; /* #2ff5b0 */
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  color: rgb(var(--color-ink));
+  background-color: rgb(var(--color-bg));
+  /* Fixed light-pool glows for depth */
+  background-image:
+    radial-gradient(60rem 40rem at 50% -10%, rgb(var(--color-neon-red) / 0.14), transparent 70%),
+    radial-gradient(45rem 45rem at 100% 0%, rgb(var(--color-gold) / 0.08), transparent 65%),
+    radial-gradient(45rem 45rem at 0% 100%, rgb(var(--color-jade) / 0.07), transparent 65%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Grain overlay — inline SVG turbulence, fixed, non-interactive */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Layered neon text glow — set `color` on the element; tune spread via --neon */
+  .neon-text {
+    text-shadow:
+      0 0 4px rgb(var(--neon, var(--color-neon-red)) / 0.9),
+      0 0 12px rgb(var(--neon, var(--color-neon-red)) / 0.6),
+      0 0 28px rgb(var(--neon, var(--color-neon-red)) / 0.35);
+  }
+  .neon-red-text {
+    --neon: var(--color-neon-red);
+  }
+  .neon-gold-text {
+    --neon: var(--color-gold);
+  }
+  .neon-jade-text {
+    --neon: var(--color-jade);
+  }
+
+  /* Glowing colored border/box */
+  .neon-border {
+    border-color: rgb(var(--neon, var(--color-neon-red)));
+    box-shadow:
+      0 0 0 1px rgb(var(--neon, var(--color-neon-red)) / 0.4),
+      0 0 14px rgb(var(--neon, var(--color-neon-red)) / 0.35);
+  }
+  .neon-glow {
+    box-shadow:
+      0 0 14px rgb(var(--neon, var(--color-neon-red)) / 0.4),
+      0 0 34px rgb(var(--neon, var(--color-neon-red)) / 0.22);
+  }
 }
 
-/* Custom animation utilities */
 @layer components {
   /* Smooth transitions for all interactive elements */
   .transition-smooth {

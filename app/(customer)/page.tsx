@@ -26,8 +26,8 @@ export default function HomePage() {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="text-center">
-          <div className="mb-4 inline-block h-12 w-12 animate-spin rounded-full border-4 border-solid border-primary-600 border-r-transparent"></div>
-          <p className="text-gray-600">Caricamento...</p>
+          <div className="mb-4 inline-block h-12 w-12 animate-spin rounded-full border-4 border-solid border-neon-red/30 border-t-neon-red"></div>
+          <p className="uppercase tracking-widest text-ink-muted">Caricamento...</p>
         </div>
       </div>
     );
@@ -40,13 +40,20 @@ export default function HomePage() {
 
   if (!allowOrdering) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
-        <div className="animate-fade-in">
-          <h2 className="mb-4 text-4xl font-bold text-primary-800 sm:text-5xl">
+      <div className="relative flex min-h-[60vh] flex-col items-center justify-center text-center">
+        <span
+          className="pointer-events-none absolute select-none font-brush text-[10rem] leading-none text-neon-red/10 sm:text-[14rem]"
+          aria-hidden="true"
+        >
+          休
+        </span>
+        <div className="relative animate-fade-in">
+          <div className="mb-4 text-6xl">🍜</div>
+          <h2 className="mb-4 font-display text-4xl uppercase tracking-wide text-neon-red neon-text neon-red-text sm:text-6xl">
             Ordinazioni chiuse!
           </h2>
-          <p className="text-lg text-gray-600 sm:text-xl">
-            Ci scusiamo per il disagio. Torneremo presto con nuovi sapori! 🍜
+          <p className="text-lg text-ink-muted sm:text-xl">
+            Ci scusiamo per il disagio. Torneremo presto con nuovi sapori!
           </p>
         </div>
       </div>

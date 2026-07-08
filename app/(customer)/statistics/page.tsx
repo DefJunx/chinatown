@@ -60,8 +60,8 @@ export default function StatisticsPage() {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <div className="mb-4 inline-block h-12 w-12 animate-spin rounded-full border-4 border-solid border-primary-600 border-r-transparent"></div>
-          <p className="text-gray-600">Caricamento statistiche...</p>
+          <div className="mb-4 inline-block h-12 w-12 animate-spin rounded-full border-4 border-solid border-neon-red/30 border-t-neon-red"></div>
+          <p className="uppercase tracking-widest text-ink-muted">Caricamento statistiche...</p>
         </div>
       </div>
     );
@@ -69,7 +69,7 @@ export default function StatisticsPage() {
 
   if (error) {
     return (
-      <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-700">
+      <div className="rounded-md border border-neon-red/40 bg-neon-red/10 px-4 py-3 text-neon-red">
         Errore durante il caricamento delle statistiche: {error.message}
       </div>
     );
@@ -80,10 +80,12 @@ export default function StatisticsPage() {
       {/* Page Header */}
       <div className="text-center">
         <div className="mb-4 flex items-center justify-center gap-3">
-          <BarChart3 size={40} className="text-primary-600" />
-          <h1 className="text-4xl font-bold text-gray-800">Statistiche Piatti</h1>
+          <BarChart3 size={40} className="text-neon-red" />
+          <h1 className="font-display text-4xl uppercase tracking-wide text-neon-red neon-text neon-red-text sm:text-5xl">
+            Statistiche Piatti
+          </h1>
         </div>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-ink-muted">
           Scopri cosa preferiscono i nostri clienti
         </p>
       </div>
@@ -94,31 +96,31 @@ export default function StatisticsPage() {
           icon={<BarChart3 size={32} />}
           title="Ordini Totali"
           value={overallStats.totalOrders.toLocaleString()}
-          color="bg-blue-500"
+          accent="red"
         />
         <StatCard
           icon={<TrendingUp size={32} />}
           title="Piatti Venduti"
           value={overallStats.totalDishes.toLocaleString()}
-          color="bg-green-500"
+          accent="jade"
         />
         <StatCard
           icon={<Award size={32} />}
           title="Fatturato Totale"
           value={`€${overallStats.totalRevenue.toFixed(2)}`}
-          color="bg-yellow-500"
+          accent="gold"
         />
       </div>
 
       {/* Most Popular Dishes */}
-      <div className="rounded-lg bg-white p-6 shadow-lg">
-        <h2 className="mb-6 flex items-center gap-2 text-2xl font-bold text-gray-800">
-          <TrendingUp className="text-primary-600" />
+      <div className="rounded-xl border border-border bg-surface p-6">
+        <h2 className="mb-6 flex items-center gap-2 font-display text-2xl uppercase tracking-wide text-ink">
+          <TrendingUp className="text-neon-red" />
           Piatti Più Popolari
         </h2>
 
         {dishStats.length === 0 ? (
-          <p className="py-8 text-center text-gray-500">
+          <p className="py-8 text-center text-ink-muted">
             Nessun ordine ancora. Le statistiche appariranno quando i clienti inizieranno a ordinare!
           </p>
         ) : (
@@ -142,17 +144,24 @@ interface StatCardProps {
   icon: React.ReactNode;
   title: string;
   value: string;
-  color: string;
+  accent: "red" | "jade" | "gold";
 }
 
-function StatCard({ icon, title, value, color }: StatCardProps) {
+const accentMap = {
+  red: { icon: "border-neon-red/60 bg-neon-red/10 text-neon-red", glow: "hover:shadow-neon-red hover:border-neon-red/50", value: "text-neon-red neon-text neon-red-text" },
+  jade: { icon: "border-jade/60 bg-jade/10 text-jade", glow: "hover:shadow-neon-jade hover:border-jade/50", value: "text-jade neon-text neon-jade-text" },
+  gold: { icon: "border-gold/60 bg-gold/10 text-gold", glow: "hover:shadow-neon-gold hover:border-gold/50", value: "text-gold neon-text neon-gold-text" },
+};
+
+function StatCard({ icon, title, value, accent }: StatCardProps) {
+  const a = accentMap[accent];
   return (
-    <div className="rounded-lg bg-white p-6 shadow-lg transition-transform hover:scale-105">
+    <div className={`rounded-xl border border-border bg-surface p-6 transition-all hover:scale-[1.02] ${a.glow}`}>
       <div className="mb-4 flex items-center justify-between">
-        <div className={`rounded-full ${color} p-3 text-white`}>{icon}</div>
+        <div className={`rounded-full border p-3 ${a.icon}`}>{icon}</div>
       </div>
-      <p className="mb-1 text-sm font-medium text-gray-600">{title}</p>
-      <p className="text-3xl font-bold text-gray-800">{value}</p>
+      <p className="mb-1 text-sm font-medium uppercase tracking-wide text-ink-muted">{title}</p>
+      <p className={`font-display text-3xl ${a.value}`}>{value}</p>
     </div>
   );
 }
@@ -172,59 +181,65 @@ interface DishStatCardProps {
 function DishStatCard({ dish, rank, maxQuantity }: DishStatCardProps) {
   const percentage = (dish.totalQuantity / maxQuantity) * 100;
 
-  // Medal colors for top 3
+  // Medal colors for top 3 — neon glow
   const getMedalColor = (rank: number) => {
     switch (rank) {
       case 1:
-        return "bg-yellow-400 text-yellow-900";
+        return "border-gold/60 bg-gold/15 text-gold shadow-neon-gold";
       case 2:
-        return "bg-gray-300 text-gray-700";
+        return "border-ink-muted/50 bg-ink-muted/15 text-ink";
       case 3:
-        return "bg-amber-600 text-white";
+        return "border-neon-red/50 bg-neon-red/15 text-neon-red shadow-neon-red";
       default:
-        return "bg-gray-100 text-gray-600";
+        return "border-border bg-surface-raised text-ink-muted";
     }
   };
 
+  // Progress bar gradient — gold for #1, jade for others
+  const barColor =
+    rank === 1
+      ? "from-gold/70 to-gold"
+      : "from-neon-red/60 to-neon-red";
+
   return (
-    <div className="group rounded-lg border border-gray-200 bg-gray-50 p-4 transition-all hover:border-primary-300 hover:shadow-md">
+    <div className="group rounded-xl border border-border bg-surface-raised p-4 transition-all hover:border-neon-red/50 hover:shadow-neon-red">
       <div className="mb-3 flex items-start justify-between gap-4">
         <div className="flex items-start gap-4">
           {/* Rank Badge */}
           <div
-            className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${getMedalColor(rank)} font-bold`}
+            className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border font-bold ${getMedalColor(rank)}`}
           >
             {rank <= 3 ? <Award size={20} /> : rank}
           </div>
 
           {/* Dish Info */}
           <div className="flex-1">
-            <h3 className="text-lg font-bold text-gray-800">{dish.name}</h3>
-            <p className="text-sm text-gray-600">{dish.category}</p>
+            <h3 className="text-lg font-bold text-ink">{dish.name}</h3>
+            <p className="text-sm text-ink-muted">{dish.category}</p>
           </div>
         </div>
 
         {/* Stats */}
         <div className="text-right">
-          <p className="text-2xl font-bold text-primary-700">
+          <p className="font-display text-2xl text-gold">
             {dish.totalQuantity}
           </p>
-          <p className="text-sm text-gray-600">ordini</p>
+          <p className="text-sm text-ink-muted">ordini</p>
         </div>
       </div>
 
       {/* Progress Bar */}
-      <div className="mb-2 h-3 overflow-hidden rounded-full bg-gray-200">
+      <div className="mb-2 h-3 overflow-hidden rounded-full bg-bg">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-primary-500 to-primary-600 transition-all duration-500"
+          className={`h-full rounded-full bg-gradient-to-r ${barColor} transition-all duration-500`}
           style={{ width: `${percentage}%` }}
         />
       </div>
 
       {/* Revenue */}
       <div className="flex items-center justify-between text-sm">
-        <span className="text-gray-600">Fatturato</span>
-        <span className="font-semibold text-gray-800">
+        <span className="text-ink-muted">Fatturato</span>
+        <span className="font-semibold text-gold">
           €{dish.totalRevenue.toFixed(2)}
         </span>
       </div>

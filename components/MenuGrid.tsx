@@ -48,20 +48,22 @@ export const MenuGrid: React.FC = () => {
 
       {filteredMenuData.length === 0 ? (
         <div className="py-12 text-center animate-fade-in">
-          <p className="text-lg text-gray-500">
+          <p className="text-lg text-ink-muted">
             Nessun piatto trovato con i criteri specificati.
           </p>
         </div>
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-10">
           {filteredMenuData.map((category, categoryIndex) => (
             <div
               key={category!.name}
               className="animate-fade-in-up"
               style={{ animationDelay: `${categoryIndex * 100}ms` }}
             >
-              <h2 className="mb-4 border-b-2 border-primary-600 pb-2 text-3xl font-bold text-primary-800">
+              <h2 className="mb-5 flex items-center gap-3 font-display text-2xl uppercase tracking-wider text-ink sm:text-3xl">
+                <span className="h-2 w-2 rounded-full bg-neon-red shadow-neon-red" />
                 {category!.name}
+                <span className="ml-2 h-px flex-1 bg-gradient-to-r from-neon-red/40 to-transparent" />
               </h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {category!.items.map((item, itemIndex) => (

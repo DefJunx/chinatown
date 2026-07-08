@@ -9,6 +9,17 @@ interface DishCardProps {
   item: MenuItem;
 }
 
+// First glyph of the category name as a decorative brush watermark
+const categoryGlyph: Record<string, string> = {
+  Antipasti: "前",
+  "Primi Piatti": "面",
+  "Secondi Piatti": "肉",
+  Zuppe: "汤",
+  Contorni: "菜",
+  Bevande: "茶",
+  Dolci: "甜",
+};
+
 export const DishCard: React.FC<DishCardProps> = ({ item }) => {
   const { addItem } = useCart();
   const [isAdding, setIsAdding] = useState(false);
@@ -33,25 +44,37 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
     }, 200);
   };
 
+  const glyph = categoryGlyph[item.category] ?? "菜";
+
   return (
-    <div className="group overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md transition-all duration-300 hover:scale-[1.02] hover:shadow-xl animate-fade-in-up">
-      <div className="p-4">
-        <h3 className="mb-2 text-lg font-semibold text-gray-800 transition-colors group-hover:text-primary-700">
+    <div className="group relative overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 animate-fade-in-up hover:-translate-y-0.5 hover:border-neon-red/50 hover:shadow-neon-red">
+      {/* Neon top accent */}
+      <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-neon-red to-transparent opacity-40 transition-opacity group-hover:opacity-100" />
+      {/* Decorative brush glyph watermark */}
+      <span
+        className="pointer-events-none absolute -right-2 -top-3 select-none font-brush text-7xl text-neon-red/[0.06] transition-colors group-hover:text-neon-red/10"
+        aria-hidden="true"
+      >
+        {glyph}
+      </span>
+
+      <div className="relative p-5">
+        <h3 className="mb-2 text-lg font-semibold text-ink transition-colors group-hover:text-neon-red">
           {item.name}
         </h3>
-        <div className="mt-4 flex items-center justify-between">
-          <span className="text-2xl font-bold text-primary-700">
+        <div className="mt-5 flex items-center justify-between">
+          <span className="font-display text-2xl text-gold">
             €{item.price.toFixed(2)}
           </span>
           <button
             onClick={handleAddToCart}
             disabled={isAdding || showSuccess}
-            className={`flex items-center gap-2 rounded-md px-4 py-2 text-white transition-all duration-300 ${
+            className={`flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold uppercase tracking-wide transition-all duration-300 ${
               showSuccess
-                ? "bg-green-600 animate-success-bounce"
+                ? "border-jade/60 bg-jade text-bg animate-success-bounce"
                 : isAdding
-                ? "bg-primary-700 scale-95"
-                : "bg-primary-600 hover:bg-primary-700 hover:scale-105 active:scale-95"
+                ? "scale-95 border-neon-red bg-neon-red text-white"
+                : "border-neon-red/50 bg-transparent text-neon-red hover:scale-105 hover:bg-neon-red hover:text-white hover:shadow-neon-red active:scale-95"
             }`}
             aria-label={`Aggiungi ${item.name} al carrello`}
           >

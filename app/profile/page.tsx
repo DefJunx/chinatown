@@ -6,6 +6,8 @@ import { db, id } from "@/lib/instant";
 import { User, Save, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import type { UserProfile } from "@/types";
+import { Button } from "@/components/ui/Button";
+import { Field, Input } from "@/components/ui/Input";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -84,8 +86,11 @@ export default function ProfilePage() {
 
   if (!isMounted || authLoading || profileLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-100">
-        <div className="text-gray-600">Caricamento...</div>
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-neon-red/30 border-t-neon-red" />
+          <div className="uppercase tracking-widest text-ink-muted">Caricamento...</div>
+        </div>
       </div>
     );
   }
@@ -94,17 +99,30 @@ export default function ProfilePage() {
     return null;
   }
 
+  const cutleryRow = (checked: boolean) =>
+    `flex cursor-pointer items-center gap-3 rounded-md border p-3 transition-all ${
+      checked
+        ? "border-neon-red/60 bg-neon-red/10 text-ink"
+        : "border-border bg-surface-raised text-ink-muted hover:border-neon-red/40"
+    }`;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-amber-50 to-orange-100 px-4 py-8">
-      <div className="w-full max-w-md rounded-lg bg-white p-8 shadow-xl">
+    <div className="flex min-h-screen items-center justify-center px-4 py-8">
+      <div className="relative w-full max-w-md rounded-2xl border border-border bg-surface/80 p-8 shadow-neon-red backdrop-blur-md">
+        <span
+          className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 select-none font-brush text-6xl text-neon-red/10"
+          aria-hidden="true"
+        >
+          客
+        </span>
         <div className="mb-8 text-center">
-          <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary-600 text-white">
+          <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full border border-neon-red/60 bg-neon-red/10 text-neon-red shadow-neon-red">
             <User size={32} />
           </div>
-          <h1 className="text-3xl font-bold text-gray-800">
+          <h1 className="font-display text-3xl uppercase tracking-wide text-neon-red neon-text neon-red-text">
             {isNewUser ? "Completa il Profilo" : "Il Tuo Profilo"}
           </h1>
-          <p className="mt-2 text-gray-600">
+          <p className="mt-2 text-ink-muted">
             {isNewUser
               ? "Inserisci i tuoi dati per continuare"
               : "Modifica le tue informazioni"}
@@ -112,121 +130,97 @@ export default function ProfilePage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label
-              htmlFor="email"
-              className="mb-1 block text-sm font-medium text-gray-700"
-            >
-              Email
-            </label>
-            <input
+          <Field label="Email" htmlFor="email">
+            <Input
               type="email"
               id="email"
               value={user.email || ""}
               disabled
-              className="w-full rounded-md border border-gray-300 bg-gray-50 px-4 py-2 text-gray-600"
+              className="opacity-60"
             />
-          </div>
+          </Field>
 
-          <div>
-            <label
-              htmlFor="firstName"
-              className="mb-1 block text-sm font-medium text-gray-700"
-            >
-              Nome
-            </label>
-            <input
+          <Field label="Nome" htmlFor="firstName">
+            <Input
               type="text"
               id="firstName"
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               required
-              className="w-full rounded-md border border-gray-300 px-4 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary-500"
               placeholder="Il tuo nome"
             />
-          </div>
+          </Field>
 
-          <div>
-            <label
-              htmlFor="lastName"
-              className="mb-1 block text-sm font-medium text-gray-700"
-            >
-              Cognome
-            </label>
-            <input
+          <Field label="Cognome" htmlFor="lastName">
+            <Input
               type="text"
               id="lastName"
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
               required
-              className="w-full rounded-md border border-gray-300 px-4 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary-500"
               placeholder="Il tuo cognome"
             />
-          </div>
+          </Field>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
+            <label className="mb-2 block text-sm font-medium uppercase tracking-wide text-ink-muted">
               Posate Preferite
             </label>
-            <p className="mb-3 text-xs text-gray-500">
+            <p className="mb-3 text-xs text-ink-muted">
               Questa preferenza verrà usata come default quando ordini, ma potrai
               cambiarla per ogni ordine.
             </p>
             <div className="space-y-2">
-              <label className="flex items-center gap-3 rounded-md border border-gray-200 p-3 cursor-pointer hover:bg-gray-50 transition-colors">
+              <label className={cutleryRow(preferredCutlery === "none")}>
                 <input
                   type="radio"
                   name="cutlery"
                   value="none"
                   checked={preferredCutlery === "none"}
                   onChange={() => setPreferredCutlery("none")}
-                  className="h-4 w-4 text-primary-600 focus:ring-primary-500"
+                  className="h-4 w-4 accent-neon-red"
                 />
-                <span className="text-gray-700">Nessuna preferenza</span>
+                <span>Nessuna preferenza</span>
               </label>
-              <label className="flex items-center gap-3 rounded-md border border-gray-200 p-3 cursor-pointer hover:bg-gray-50 transition-colors">
+              <label className={cutleryRow(preferredCutlery === "forks")}>
                 <input
                   type="radio"
                   name="cutlery"
                   value="forks"
                   checked={preferredCutlery === "forks"}
                   onChange={() => setPreferredCutlery("forks")}
-                  className="h-4 w-4 text-primary-600 focus:ring-primary-500"
+                  className="h-4 w-4 accent-neon-red"
                 />
-                <span className="text-gray-700">Forchetta</span>
+                <span>Forchetta</span>
               </label>
-              <label className="flex items-center gap-3 rounded-md border border-gray-200 p-3 cursor-pointer hover:bg-gray-50 transition-colors">
+              <label className={cutleryRow(preferredCutlery === "chopsticks")}>
                 <input
                   type="radio"
                   name="cutlery"
                   value="chopsticks"
                   checked={preferredCutlery === "chopsticks"}
                   onChange={() => setPreferredCutlery("chopsticks")}
-                  className="h-4 w-4 text-primary-600 focus:ring-primary-500"
+                  className="h-4 w-4 accent-neon-red"
                 />
-                <span className="text-gray-700">Bacchette</span>
+                <span>Bacchette</span>
               </label>
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full flex items-center justify-center gap-2 rounded-md bg-primary-600 py-3 font-semibold text-white transition-all duration-200 hover:bg-primary-700 hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
-          >
+          <Button type="submit" fullWidth loading={isSubmitting}>
             <Save size={20} />
             {isSubmitting
               ? "Salvataggio..."
               : isNewUser
                 ? "Crea Profilo"
                 : "Salva Modifiche"}
-          </button>
+          </Button>
         </form>
 
         {!isNewUser && (
           <button
             onClick={() => router.push("/")}
-            className="mt-4 w-full flex items-center justify-center gap-2 text-sm text-gray-600 hover:text-primary-600 transition-colors"
+            className="mt-4 flex w-full items-center justify-center gap-2 text-sm text-ink-muted transition-colors hover:text-neon-red"
           >
             <ArrowLeft size={16} />
             Torna al Menu

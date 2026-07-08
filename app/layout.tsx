@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Anton, Hanken_Grotesk, Ma_Shan_Zheng } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/contexts/CartContext";
 import { Toaster } from "sonner";
 
-const inter = Inter({ subsets: ["latin"] });
+const display = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+});
+const body = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-body",
+});
+const brush = Ma_Shan_Zheng({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-brush",
+});
 
 export const metadata: Metadata = {
   title: "Ristorante Cinese - Ordina Online",
@@ -17,10 +30,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="it" suppressHydrationWarning>
-      <body className={inter.className}>
+    <html
+      lang="it"
+      suppressHydrationWarning
+      className={`${display.variable} ${body.variable} ${brush.variable}`}
+    >
+      <body className="bg-bg font-sans text-ink antialiased">
+        <div className="grain-overlay" aria-hidden="true" />
         <CartProvider>{children}</CartProvider>
-        <Toaster position="top-center" richColors />
+        <Toaster position="top-center" richColors theme="dark" />
       </body>
     </html>
   );

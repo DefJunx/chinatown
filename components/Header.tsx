@@ -20,6 +20,13 @@ interface HeaderProps {
   showCart?: boolean;
 }
 
+const navLink = (active: boolean) =>
+  `flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium uppercase tracking-wide transition-all ${
+    active
+      ? "text-neon-red neon-text neon-red-text"
+      : "text-ink-muted hover:text-ink"
+  }`;
+
 export function Header({ showCart = false }: HeaderProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -57,15 +64,21 @@ export function Header({ showCart = false }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-primary-700 text-white shadow-lg">
+    <header className="sticky top-0 z-30 border-b border-border bg-bg/80 backdrop-blur-md">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <Link
-            href="/"
-            className="transition-opacity duration-200 hover:opacity-80"
-          >
-            <h1 className="text-2xl font-bold sm:text-3xl">Ristorante Cinese</h1>
-            <p className="text-sm text-primary-100">
+          <Link href="/" className="group relative">
+            {/* Chinese brush watermark */}
+            <span
+              className="pointer-events-none absolute -left-1 -top-3 select-none font-brush text-4xl text-neon-red/10 sm:text-5xl"
+              aria-hidden="true"
+            >
+              唐人街
+            </span>
+            <h1 className="relative font-display text-3xl uppercase tracking-wider text-neon-red neon-text neon-red-text animate-flicker sm:text-4xl">
+              Ristorante Cinese
+            </h1>
+            <p className="relative text-xs uppercase tracking-[0.3em] text-ink-muted">
               Ordina i tuoi piatti preferiti
             </p>
           </Link>
@@ -73,53 +86,31 @@ export function Header({ showCart = false }: HeaderProps) {
           <div className="flex items-center gap-4">
             {/* Desktop Navigation Links */}
             {user && !isAdminRoute && (
-              <nav className="hidden md:flex items-center gap-2">
-                <Link
-                  href="/"
-                  className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                    pathname === "/"
-                      ? "bg-primary-600 text-white"
-                      : "text-primary-100 hover:bg-primary-600"
-                  }`}
-                >
+              <nav className="hidden items-center gap-1 md:flex">
+                <Link href="/" className={navLink(pathname === "/")}>
                   Menu
                 </Link>
-                <Link
-                  href="/orders"
-                  className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                    pathname === "/orders"
-                      ? "bg-primary-600 text-white"
-                      : "text-primary-100 hover:bg-primary-600"
-                  }`}
-                >
+                <Link href="/orders" className={navLink(pathname === "/orders")}>
                   <Package size={16} />
                   I Miei Ordini
                 </Link>
                 <Link
                   href="/statistics"
-                  className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                    pathname === "/statistics"
-                      ? "bg-primary-600 text-white"
-                      : "text-primary-100 hover:bg-primary-600"
-                  }`}
+                  className={navLink(pathname === "/statistics")}
                 >
                   <BarChart3 size={16} />
                   Statistiche
                 </Link>
                 <Link
                   href="/profile"
-                  className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                    pathname === "/profile"
-                      ? "bg-primary-600 text-white"
-                      : "text-primary-100 hover:bg-primary-600"
-                  }`}
+                  className={navLink(pathname === "/profile")}
                 >
                   <User size={16} />
                   Profilo
                 </Link>
                 <button
                   onClick={handleLogout}
-                  className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-primary-100 transition-colors hover:bg-primary-600"
+                  className="flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium uppercase tracking-wide text-ink-muted transition-all hover:text-neon-red"
                 >
                   <LogOut size={16} />
                   Esci
@@ -131,7 +122,7 @@ export function Header({ showCart = false }: HeaderProps) {
             {user && !isAdminRoute && (
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden rounded-full p-2 transition-colors hover:bg-primary-600"
+                className="rounded-md border border-border p-2 text-ink transition-colors hover:border-neon-red/60 hover:text-neon-red md:hidden"
                 aria-label="Menu"
               >
                 {mobileMenuOpen ? <X size={24} /> : <MenuIcon size={24} />}
@@ -142,7 +133,7 @@ export function Header({ showCart = false }: HeaderProps) {
             {showCart && (
               <button
                 onClick={() => setIsCartOpen(true)}
-                className={`relative rounded-full bg-white p-3 text-primary-700 transition-all duration-200 hover:bg-gray-100 hover:scale-110 ${
+                className={`relative rounded-full border border-neon-red/50 bg-surface p-3 text-neon-red transition-all duration-200 hover:scale-110 hover:shadow-neon-red ${
                   shouldAnimate ? "animate-wiggle" : ""
                 }`}
                 aria-label="Apri carrello"
@@ -150,7 +141,7 @@ export function Header({ showCart = false }: HeaderProps) {
                 <ShoppingCart size={24} />
                 {isHydrated && totalItems > 0 && (
                   <span
-                    className={`absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-yellow-400 text-xs font-bold text-primary-900 transition-transform ${
+                    className={`absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-gold text-xs font-bold text-bg shadow-neon-gold ${
                       shouldAnimate ? "animate-cart-badge-bounce" : ""
                     }`}
                   >
@@ -164,62 +155,37 @@ export function Header({ showCart = false }: HeaderProps) {
 
         {/* Mobile Navigation Menu */}
         {user && !isAdminRoute && mobileMenuOpen && (
-          <nav className="md:hidden mt-4 pt-4 border-t border-primary-600 animate-fade-in">
-            <div className="flex flex-col gap-2">
-              <Link
-                href="/"
-                className={`rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
-                  pathname === "/"
-                    ? "bg-primary-600 text-white"
-                    : "text-primary-100 hover:bg-primary-600"
-                }`}
-              >
+          <nav className="mt-4 border-t border-border pt-4 animate-fade-in md:hidden">
+            <div className="flex flex-col gap-1">
+              <Link href="/" className={navLink(pathname === "/")}>
                 Menu
               </Link>
-              <Link
-                href="/orders"
-                className={`flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
-                  pathname === "/orders"
-                    ? "bg-primary-600 text-white"
-                    : "text-primary-100 hover:bg-primary-600"
-                }`}
-              >
+              <Link href="/orders" className={navLink(pathname === "/orders")}>
                 <Package size={16} />
                 I Miei Ordini
               </Link>
               <Link
                 href="/statistics"
-                className={`flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
-                  pathname === "/statistics"
-                    ? "bg-primary-600 text-white"
-                    : "text-primary-100 hover:bg-primary-600"
-                }`}
+                className={navLink(pathname === "/statistics")}
               >
                 <BarChart3 size={16} />
                 Statistiche
               </Link>
-              <Link
-                href="/profile"
-                className={`flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
-                  pathname === "/profile"
-                    ? "bg-primary-600 text-white"
-                    : "text-primary-100 hover:bg-primary-600"
-                }`}
-              >
+              <Link href="/profile" className={navLink(pathname === "/profile")}>
                 <User size={16} />
                 Profilo
               </Link>
               {isAdmin && (
                 <Link
                   href="/admin/dashboard"
-                  className="flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-primary-100 transition-colors hover:bg-primary-600"
+                  className="flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium uppercase tracking-wide text-gold transition-all hover:neon-text hover:neon-gold-text"
                 >
                   Admin Dashboard
                 </Link>
               )}
               <button
                 onClick={handleLogout}
-                className="flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-primary-100 transition-colors hover:bg-primary-600 text-left"
+                className="flex items-center gap-2 rounded-md px-4 py-2 text-left text-sm font-medium uppercase tracking-wide text-ink-muted transition-all hover:text-neon-red"
               >
                 <LogOut size={16} />
                 Esci
@@ -231,4 +197,3 @@ export function Header({ showCart = false }: HeaderProps) {
     </header>
   );
 }
-

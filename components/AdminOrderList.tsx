@@ -8,6 +8,8 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { OrderDetailModal } from "./OrderDetailModal";
+import { Button } from "./ui/Button";
+import { Badge } from "./ui/Badge";
 
 export const AdminOrderList: React.FC = () => {
   const router = useRouter();
@@ -241,12 +243,12 @@ export const AdminOrderList: React.FC = () => {
   };
 
   if (!isMounted || isLoading) {
-    return <div className="py-8 text-center animate-pulse">Caricamento ordini...</div>;
+    return <div className="py-8 text-center text-ink-muted animate-pulse">Caricamento ordini...</div>;
   }
 
   if (error) {
     return (
-      <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-700">
+      <div className="rounded-md border border-neon-red/40 bg-neon-red/10 px-4 py-3 text-neon-red">
         Errore durante il caricamento degli ordini: {error.message}
       </div>
     );
@@ -255,36 +257,28 @@ export const AdminOrderList: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between animate-fade-in-up">
-        <h2 className="text-2xl font-bold text-gray-800">Gestione Ordini</h2>
+      <div className="flex flex-col gap-3 animate-fade-in-up sm:flex-row sm:items-center sm:justify-between">
+        <h2 className="font-display text-2xl uppercase tracking-wide text-ink">Gestione Ordini</h2>
         <div className="flex gap-2">
-          <button
-            onClick={handleClearAllOrders}
-            className="flex items-center gap-2 rounded-md bg-red-600 px-4 py-2 text-white transition-all hover:bg-red-700 hover:scale-105 hover:shadow-lg active:scale-95"
-          >
+          <Button variant="danger" onClick={handleClearAllOrders}>
             <Trash2 size={18} />
             Elimina Tutti gli Ordini
-          </button>
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-2 rounded-md bg-gray-200 px-4 py-2 text-gray-700 transition-all hover:bg-gray-300 hover:scale-105 active:scale-95"
-          >
+          </Button>
+          <Button variant="ghost" onClick={handleLogout}>
             <LogOut size={18} />
             Esci
-          </button>
+          </Button>
         </div>
       </div>
 
       {/* Pending Orders */}
       <div>
-        <h3 className="mb-4 flex items-center gap-2 text-xl font-bold text-gray-700">
-          <span className="rounded bg-yellow-500 px-2 py-1 text-sm text-white">
-            {ordersByStatus.pending.length}
-          </span>
+        <h3 className="mb-4 flex items-center gap-2 font-display text-xl uppercase tracking-wide text-ink">
+          <Badge variant="gold">{ordersByStatus.pending.length}</Badge>
           Ordini di Oggi
         </h3>
         {ordersByStatus.pending.length === 0 ? (
-          <p className="rounded-lg bg-gray-50 py-8 text-center text-gray-500">
+          <p className="rounded-lg border border-border bg-surface py-8 text-center text-ink-muted">
             Nessun ordine oggi
           </p>
         ) : (
@@ -302,14 +296,12 @@ export const AdminOrderList: React.FC = () => {
 
       {/* Consolidated Orders */}
       <div>
-        <h3 className="mb-4 flex items-center gap-2 text-xl font-bold text-gray-700">
-          <span className="rounded bg-blue-500 px-2 py-1 text-sm text-white">
-            {ordersByStatus.consolidated.length}
-          </span>
+        <h3 className="mb-4 flex items-center gap-2 font-display text-xl uppercase tracking-wide text-ink">
+          <Badge variant="jade">{ordersByStatus.consolidated.length}</Badge>
           Ordini Consolidati (Oggi)
         </h3>
         {ordersByStatus.consolidated.length === 0 ? (
-          <p className="rounded-lg bg-gray-50 py-8 text-center text-gray-500">
+          <p className="rounded-lg border border-border bg-surface py-8 text-center text-ink-muted">
             Nessun ordine consolidato oggi
           </p>
         ) : (
@@ -364,15 +356,15 @@ const OrderCard: React.FC<OrderCardProps> = ({
   onMarkAsPaid,
 }) => {
   return (
-    <div className="rounded-lg border-2 border-gray-200 bg-white shadow-md transition-all hover:shadow-lg animate-fade-in-up">
+    <div className="rounded-xl border border-border bg-surface transition-all animate-fade-in-up hover:border-neon-red/50 hover:shadow-neon-red">
       <div className="p-4">
         <div className="mb-3 flex items-start justify-between">
           <div className="flex-1">
-            <h4 className="text-lg font-bold text-gray-800">
+            <h4 className="text-lg font-bold text-ink">
               {order.customerName}
             </h4>
-            <p className="text-gray-600">{order.customerPhone}</p>
-            <p className="text-sm text-gray-500">
+            <p className="text-ink-muted">{order.customerPhone}</p>
+            <p className="text-sm text-ink-muted/70">
               {new Date(order.createdAt).toLocaleString('en-GB', {
                 year: 'numeric',
                 month: '2-digit',
@@ -383,29 +375,29 @@ const OrderCard: React.FC<OrderCardProps> = ({
               })}
             </p>
           </div>
-          <span className="text-xl font-bold text-primary-700">
+          <span className="font-display text-xl text-gold">
             €{order.totalPrice.toFixed(2)}
           </span>
         </div>
 
-        <div className="mb-3 rounded bg-gray-50 p-3">
-          <h5 className="mb-2 font-semibold text-gray-700">Piatti:</h5>
+        <div className="mb-3 rounded-lg border border-border bg-surface-raised p-3">
+          <h5 className="mb-2 font-semibold uppercase tracking-wide text-ink-muted">Piatti:</h5>
           <ul className="space-y-1">
             {order.items.map((item) => (
-              <li key={item.id} className="flex justify-between text-gray-700">
+              <li key={item.id} className="flex justify-between text-ink">
                 <span>
                   {item.quantity}x {item.name}
                 </span>
-                <span className="font-medium">
+                <span className="font-medium text-gold">
                   €{(item.price * item.quantity).toFixed(2)}
                 </span>
               </li>
             ))}
           </ul>
           {((order.forks ?? 0) > 0) || ((order.chopsticks ?? 0) > 0) ? (
-            <div className="mt-3 border-t border-gray-200 pt-2">
-              <h5 className="mb-1 text-sm font-semibold text-gray-700">Posate:</h5>
-              <ul className="space-y-1 text-sm text-gray-600">
+            <div className="mt-3 border-t border-border pt-2">
+              <h5 className="mb-1 text-sm font-semibold text-ink-muted">Posate:</h5>
+              <ul className="space-y-1 text-sm text-ink-muted">
                 {(order.forks ?? 0) > 0 && (
                   <li>Forchette: {order.forks}</li>
                 )}
@@ -417,13 +409,10 @@ const OrderCard: React.FC<OrderCardProps> = ({
           ) : null}
         </div>
 
-        <button
-          onClick={() => onMarkAsPaid(order)}
-          className="flex w-full items-center justify-center gap-2 rounded-md bg-green-600 px-4 py-2 text-white transition-all hover:bg-green-700 hover:scale-105 hover:shadow-lg active:scale-95"
-        >
+        <Button variant="jade" fullWidth onClick={() => onMarkAsPaid(order)}>
           <CheckCircle2 size={18} />
           Segna come Pagato
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -452,14 +441,14 @@ const ConsolidatedOrderCard: React.FC<ConsolidatedOrderCardProps> = ({
   }));
 
   return (
-    <div className="rounded-lg border-2 border-blue-400 bg-blue-50 shadow-md hover:shadow-xl transition-all animate-fade-in-up">
+    <div className="rounded-xl border border-jade/40 bg-surface shadow-neon-jade transition-all animate-fade-in-up hover:border-jade/70">
       <div className="p-4">
         <div className="mb-3 flex items-start justify-between">
           <div className="flex-1">
-            <h4 className="text-lg font-bold text-gray-800">
+            <h4 className="text-lg font-bold text-jade">
               Ordine Consolidato ({consolidatedOrder.orderIds.length} ordini)
             </h4>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-ink-muted/70">
               {new Date(consolidatedOrder.createdAt).toLocaleString('en-GB', {
                 year: 'numeric',
                 month: '2-digit',
@@ -470,29 +459,29 @@ const ConsolidatedOrderCard: React.FC<ConsolidatedOrderCardProps> = ({
               })}
             </p>
           </div>
-          <span className="text-xl font-bold text-primary-700">
+          <span className="font-display text-xl text-gold">
             €{consolidatedOrder.totalPrice.toFixed(2)}
           </span>
         </div>
 
-        <div className="mb-3 rounded bg-white p-3">
-          <h5 className="mb-2 font-semibold text-gray-700">Piatti Aggregati:</h5>
+        <div className="mb-3 rounded-lg border border-border bg-surface-raised p-3">
+          <h5 className="mb-2 font-semibold uppercase tracking-wide text-ink-muted">Piatti Aggregati:</h5>
           <ul className="space-y-1">
             {itemsArray.map((item) => (
-              <li key={item.id} className="flex justify-between text-gray-700">
+              <li key={item.id} className="flex justify-between text-ink">
                 <span>
                   {item.quantity}x {item.name}
                 </span>
-                <span className="font-medium">
+                <span className="font-medium text-gold">
                   €{(item.price * item.quantity).toFixed(2)}
                 </span>
               </li>
             ))}
           </ul>
           {((consolidatedOrder.forks ?? 0) > 0) || ((consolidatedOrder.chopsticks ?? 0) > 0) ? (
-            <div className="mt-3 border-t border-gray-200 pt-2">
-              <h5 className="mb-1 text-sm font-semibold text-gray-700">Posate:</h5>
-              <ul className="space-y-1 text-sm text-gray-600">
+            <div className="mt-3 border-t border-border pt-2">
+              <h5 className="mb-1 text-sm font-semibold text-ink-muted">Posate:</h5>
+              <ul className="space-y-1 text-sm text-ink-muted">
                 {(consolidatedOrder.forks ?? 0) > 0 && (
                   <li>Forchette: {consolidatedOrder.forks}</li>
                 )}
@@ -505,31 +494,25 @@ const ConsolidatedOrderCard: React.FC<ConsolidatedOrderCardProps> = ({
         </div>
 
         <div className="flex gap-2">
-          <button
-            onClick={() => onDetail(consolidatedOrder)}
-            className="flex flex-1 items-center justify-center gap-2 rounded-md border border-blue-600 bg-blue-600 py-2 text-white transition-all hover:bg-blue-700 hover:scale-105 hover:shadow-lg active:scale-95"
-          >
+          <Button variant="jade" fullWidth onClick={() => onDetail(consolidatedOrder)}>
             <Eye size={18} />
             Dettagli
-          </button>
+          </Button>
           <button
             onClick={() => onCopy(consolidatedOrder)}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-md border py-2 transition-all hover:scale-105 active:scale-95 ${
+            className={`flex flex-1 items-center justify-center gap-2 rounded-md border py-2 text-sm font-semibold uppercase tracking-wide transition-all hover:scale-105 active:scale-95 ${
               isCopied
-                ? "border-green-500 bg-green-50 text-green-700 animate-success-bounce"
-                : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                ? "border-jade/60 bg-jade/15 text-jade animate-success-bounce"
+                : "border-border bg-surface-raised text-ink hover:border-neon-red/40"
             }`}
           >
             <Copy size={18} />
             {isCopied ? "Copiato!" : "Copia"}
           </button>
-          <button
-            onClick={() => onWhatsApp(consolidatedOrder)}
-            className="flex flex-1 items-center justify-center gap-2 rounded-md border border-green-600 bg-green-600 py-2 text-white transition-all hover:bg-green-700 hover:scale-105 hover:shadow-lg active:scale-95"
-          >
+          <Button variant="gold" fullWidth onClick={() => onWhatsApp(consolidatedOrder)}>
             <MessageCircle size={18} />
             WhatsApp
-          </button>
+          </Button>
         </div>
       </div>
     </div>

@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { db } from "@/lib/instant";
 import { UserPlus, AlertTriangle } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Field, Input } from "@/components/ui/Input";
 
 export default function AdminSetupPage() {
   const router = useRouter();
@@ -26,8 +28,11 @@ export default function AdminSetupPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-100 to-primary-200 px-4">
-        <div className="text-gray-600">Caricamento...</div>
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-gold/30 border-t-gold" />
+          <div className="uppercase tracking-widest text-ink-muted">Caricamento...</div>
+        </div>
       </div>
     );
   }
@@ -35,26 +40,23 @@ export default function AdminSetupPage() {
   // Show access denied if registration is disabled
   if (!isRegistrationAllowed) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-100 to-primary-200 px-4">
-        <div className="w-full max-w-md rounded-lg bg-white p-8 shadow-xl">
+      <div className="flex min-h-screen items-center justify-center px-4">
+        <div className="w-full max-w-md rounded-2xl border border-border bg-surface/80 p-8 shadow-neon-red backdrop-blur-md">
           <div className="mb-4 flex items-center justify-center">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-red-500 text-white">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full border border-neon-red/60 bg-neon-red/10 text-neon-red shadow-neon-red">
               <AlertTriangle size={40} />
             </div>
           </div>
-          <h2 className="mb-2 text-center text-2xl font-bold text-gray-800">
+          <h2 className="mb-2 text-center font-display text-2xl uppercase tracking-wide text-neon-red neon-text neon-red-text">
             Registrazione Disabilitata
           </h2>
-          <p className="mb-6 text-center text-gray-600">
+          <p className="mb-6 text-center text-ink-muted">
             La registrazione admin è attualmente disabilitata. Contatta un
             amministratore esistente per abilitarla.
           </p>
-          <button
-            onClick={() => router.push("/admin/login")}
-            className="w-full rounded-md bg-primary-600 py-3 font-semibold text-white transition-colors duration-200 hover:bg-primary-700"
-          >
+          <Button variant="neon" fullWidth onClick={() => router.push("/admin/login")}>
             Vai al Login
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -105,122 +107,100 @@ export default function AdminSetupPage() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-100 to-primary-200 px-4">
-        <div className="w-full max-w-md rounded-lg bg-white p-8 text-center shadow-xl">
+      <div className="flex min-h-screen items-center justify-center px-4">
+        <div className="w-full max-w-md rounded-2xl border border-border bg-surface/80 p-8 text-center shadow-neon-jade backdrop-blur-md">
           <div className="mb-4 flex items-center justify-center">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-green-500 text-5xl font-bold text-white">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-jade text-5xl font-bold text-bg shadow-neon-jade animate-scale-in">
               ✓
             </div>
           </div>
-          <h2 className="mb-2 text-2xl font-bold text-gray-800">
-            Account Created!
+          <h2 className="mb-2 font-display text-2xl uppercase tracking-wide text-jade neon-text neon-jade-text">
+            Account Creato!
           </h2>
-          <p className="text-gray-600">Redirecting to dashboard...</p>
+          <p className="text-ink-muted">Reindirizzamento alla dashboard...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-100 to-primary-200 px-4">
-      <div className="w-full max-w-md rounded-lg bg-white p-8 shadow-xl">
+    <div className="flex min-h-screen items-center justify-center px-4">
+      <div className="relative w-full max-w-md rounded-2xl border border-border bg-surface/80 p-8 shadow-neon-gold backdrop-blur-md">
+        <span
+          className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 select-none font-brush text-6xl text-gold/10"
+          aria-hidden="true"
+        >
+          设
+        </span>
         <div className="mb-8 text-center">
-          <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary-600 text-white">
+          <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full border border-gold/60 bg-gold/10 text-gold shadow-neon-gold">
             <UserPlus size={32} />
           </div>
-          <h1 className="text-3xl font-bold text-gray-800">
+          <h1 className="font-display text-3xl uppercase tracking-wide text-gold neon-text neon-gold-text">
             Crea Account Admin
           </h1>
-          <p className="mt-2 text-gray-600">Configura il tuo primo account admin</p>
+          <p className="mt-2 text-ink-muted">Configura il tuo primo account admin</p>
         </div>
 
-        <div className="mb-6 rounded-md border border-yellow-200 bg-yellow-50 px-4 py-3 text-sm text-yellow-800">
+        <div className="mb-6 rounded-md border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-gold">
           <strong>Nota:</strong> Questa è una pagina di configurazione una tantum. Dopo aver creato
           il tuo account, considera di rimuovere questa pagina per sicurezza.
         </div>
 
         {error && (
-          <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-700">
+          <div className="mb-4 rounded-md border border-neon-red/40 bg-neon-red/10 px-4 py-3 text-neon-red">
             {error}
           </div>
         )}
 
         {!codeSent ? (
           <form onSubmit={handleSendCode} className="space-y-4">
-            <div>
-              <label
-                htmlFor="email"
-                className="mb-1 block text-sm font-medium text-gray-700"
-              >
-                Email
-              </label>
-              <input
+            <Field label="Email" htmlFor="email">
+              <Input
                 type="email"
                 id="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full rounded-md border border-gray-300 px-4 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary-500"
                 placeholder="admin@example.com"
               />
-            </div>
+            </Field>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full rounded-md bg-primary-600 py-3 font-semibold text-white transition-colors duration-200 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
-            >
+            <Button type="submit" variant="gold" fullWidth loading={isSubmitting}>
               {isSubmitting ? "Invio codice..." : "Invia Codice di Verifica"}
-            </button>
+            </Button>
           </form>
         ) : (
           <form onSubmit={handleVerifyCode} className="space-y-4">
-            <div className="mb-4 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-green-700">
+            <div className="mb-4 rounded-md border border-jade/40 bg-jade/10 px-4 py-3 text-jade">
               Controlla la tua email per il codice di verifica.
             </div>
 
-            <div>
-              <label
-                htmlFor="email"
-                className="mb-1 block text-sm font-medium text-gray-700"
-              >
-                Email
-              </label>
-              <input
+            <Field label="Email" htmlFor="email">
+              <Input
                 type="email"
                 id="email"
                 value={email}
                 disabled
-                className="w-full rounded-md border border-gray-300 bg-gray-50 px-4 py-2 text-gray-600"
+                className="opacity-60"
               />
-            </div>
+            </Field>
 
-            <div>
-              <label
-                htmlFor="code"
-                className="mb-1 block text-sm font-medium text-gray-700"
-              >
-                Codice di Verifica
-              </label>
-              <input
+            <Field label="Codice di Verifica" htmlFor="code">
+              <Input
                 type="text"
                 id="code"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 required
-                className="w-full rounded-md border border-gray-300 px-4 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary-500"
                 placeholder="Inserisci codice a 6 cifre"
                 maxLength={6}
               />
-            </div>
+            </Field>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full rounded-md bg-primary-600 py-3 font-semibold text-white transition-colors duration-200 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
-            >
+            <Button type="submit" variant="gold" fullWidth loading={isSubmitting}>
               {isSubmitting ? "Verifica in corso..." : "Verifica e Crea Account"}
-            </button>
+            </Button>
 
             <button
               type="button"
@@ -229,18 +209,18 @@ export default function AdminSetupPage() {
                 setCode("");
                 setError("");
               }}
-              className="w-full text-sm text-primary-600 hover:text-primary-700"
+              className="w-full text-sm text-ink-muted transition-colors hover:text-gold"
             >
               ← Torna all&apos;inserimento email
             </button>
           </form>
         )}
 
-        <div className="mt-6 text-center text-sm text-gray-600">
+        <div className="mt-6 text-center text-sm text-ink-muted">
           <p>Hai già un account?</p>
           <a
             href="/admin/login"
-            className="font-medium text-primary-600 hover:text-primary-700"
+            className="font-medium text-gold transition-colors hover:neon-text hover:neon-gold-text"
           >
             Accedi invece
           </a>
