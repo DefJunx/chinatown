@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useState, useEffect } from "react";
 import type { MenuItem } from "@/types";
 import { useCart } from "@/contexts/CartContext";
@@ -47,7 +48,7 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
   const glyph = categoryGlyph[item.category] ?? "菜";
 
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 animate-fade-in-up hover:-translate-y-0.5 hover:border-neon-red/50 hover:shadow-neon-red">
+    <div className="group relative animate-fade-in-up overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-neon-red/50 hover:shadow-neon-red">
       {/* Neon top accent */}
       <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-neon-red to-transparent opacity-40 transition-opacity group-hover:opacity-100" />
       {/* Decorative brush glyph watermark */}
@@ -57,6 +58,16 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
       >
         {glyph}
       </span>
+
+      <div className="relative aspect-square overflow-hidden border-b border-border bg-bg">
+        <Image
+          src={item.image}
+          alt={item.name}
+          fill
+          sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
 
       <div className="relative p-5">
         <h3 className="mb-2 text-lg font-semibold text-ink transition-colors group-hover:text-neon-red">
@@ -71,10 +82,10 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
             disabled={isAdding || showSuccess}
             className={`flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold uppercase tracking-wide transition-all duration-300 ${
               showSuccess
-                ? "border-jade/60 bg-jade text-bg animate-success-bounce"
+                ? "animate-success-bounce border-jade/60 bg-jade text-bg"
                 : isAdding
-                ? "scale-95 border-neon-red bg-neon-red text-white"
-                : "border-neon-red/50 bg-transparent text-neon-red hover:scale-105 hover:bg-neon-red hover:text-white hover:shadow-neon-red active:scale-95"
+                  ? "scale-95 border-neon-red bg-neon-red text-white"
+                  : "border-neon-red/50 bg-transparent text-neon-red hover:scale-105 hover:bg-neon-red hover:text-white hover:shadow-neon-red active:scale-95"
             }`}
             aria-label={`Aggiungi ${item.name} al carrello`}
           >
