@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useReducer, useRef } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import { db } from "@/lib/instant";
 import type { Order } from "@/types";
 import { Copy, Eye, LogOut, MessageCircle, CheckCircle2, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { markOrderPaid, deleteOrder, removeOrder, isToday } from "@/lib/orders";
+import { markOrderPaid, deleteOrder, removeOrder, isToday, NOT_TODAY_REFUSAL } from "@/lib/orders";
+import { captureRow, useRowFocus, type RowFocusTarget } from "@/lib/use-row-focus";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { OrderDetailModal } from "./OrderDetailModal";
 import { Button } from "./ui/Button";
@@ -22,17 +23,8 @@ interface DeleteTarget {
   totalPrice: number;
   /** Paid means the Order has left "pending" */
   paid: boolean;
-  scope: FocusScope;
-  /** Row position when the dialog opened: focus goes to the same position afterwards */
-  index: number;
-}
-
-/** Set when a row is about to leave: where focus goes once it has gone. */
-interface FocusIntent {
-  scope: FocusScope;
-  action: "delete" | "remove";
-  orderId: string;
-  index: number;
+  /** The Elimina control it was opened from, and the Orders either side of it */
+  captured: RowFocusTarget;
 }
 
 const isPaid = (order: Order) => order.status !== "pending";
@@ -65,45 +57,49 @@ export const AdminOrderList: React.FC = () => {
   // Orders whose Remove is in progress. The ref blocks a second click before the state renders.
   const removingRef = useRef(new Set<string>());
   const [removingIds, setRemovingIds] = useState<ReadonlySet<string>>(() => new Set());
-  const focusIntent = useRef<FocusIntent | null>(null);
-  const [, requestRender] = useReducer((count: number) => count + 1, 0);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
-  // The details modal closes when its Consolidated Order has gone, however that happened
-  const detailExists =
-    !!selectedConsolidatedOrder &&
-    (data?.consolidatedOrders ?? []).some((co) => co.id === selectedConsolidatedOrder.id);
+  const consolidatedHeading = () => document.getElementById("consolidated-orders-heading");
+
+  // Focus once a row has gone: the next Order's control in its list, then the previous one's, then the heading
+  const rowFocus = useRowFocus({
+    controlFor: (orderId, key) => {
+      const [scope, action] = key.split(":");
+      return document.querySelector<HTMLElement>(
+        `[data-order-scope="${scope}"] [data-order-id="${CSS.escape(orderId)}"] [data-action="${action}"]`
+      );
+    },
+    headingFor: (key) => {
+      if (key.startsWith("pending:")) return document.getElementById("pending-orders-heading");
+      // The details' own heading only while they still list Orders; else the section heading behind them
+      const listed = document.querySelector('[data-order-scope="detail"] [data-order-id]');
+      return (listed ? document.querySelector<HTMLElement>('[data-focus-heading="detail"]') : null) ?? consolidatedHeading();
+    },
+    blocked: deleteOpen,
+  });
+
+  // The Consolidated Order the details show. It vanishes at once when its last Order is
+  // Deleted or Removed, and comes back if the write fails, so the last one seen is kept.
+  const liveDetail = (data?.consolidatedOrders ?? []).find(
+    (co) => co.id === selectedConsolidatedOrder?.id
+  );
   useEffect(() => {
-    if (data && showOrderDetailModal && selectedConsolidatedOrder && !detailExists) {
+    if (liveDetail && liveDetail !== selectedConsolidatedOrder) setSelectedConsolidatedOrder(liveDetail);
+  }, [liveDetail, selectedConsolidatedOrder]);
+
+  // The details stay open while a Delete or Remove is in progress, whatever it does to the Consolidated Order
+  const detailBusy = deleting || removingIds.size > 0;
+
+  // The details modal closes when its Consolidated Order has gone, however that happened
+  useEffect(() => {
+    if (data && showOrderDetailModal && selectedConsolidatedOrder && !liveDetail && !detailBusy) {
       setShowOrderDetailModal(false);
       setSelectedConsolidatedOrder(null);
     }
-  }, [data, showOrderDetailModal, selectedConsolidatedOrder, detailExists]);
-
-  // Moves focus once the row has left and the dialog is closed. It runs after
-  // every render, so it works whether the live update lands before or after the
-  // dialog closes. It runs after the dialog's own focus return, so it wins.
-  useEffect(() => {
-    const intent = focusIntent.current;
-    if (!intent || deleteOpen) return;
-    // Checked within the intent's own list: a Removed Order is back in the pending list, under the same id
-    if (document.querySelector(`[data-order-scope="${intent.scope}"] [data-order-id="${CSS.escape(intent.orderId)}"]`)) return;
-    focusIntent.current = null;
-    const controls = document.querySelectorAll<HTMLElement>(
-      `[data-order-scope="${intent.scope}"] [data-action="${intent.action}"]`
-    );
-    // The next row's control, else the previous one (the same position, clamped)
-    const next = controls.length > 0 ? controls[Math.min(intent.index, controls.length - 1)] : null;
-    const heading =
-      intent.scope === "pending"
-        ? document.getElementById("pending-orders-heading")
-        : document.querySelector<HTMLElement>('[data-focus-heading="detail"]') ??
-          document.getElementById("consolidated-orders-heading");
-    (next ?? heading)?.focus();
-  });
+  }, [data, showOrderDetailModal, selectedConsolidatedOrder, liveDetail, detailBusy]);
 
   // Group orders by status and filter for today only
   const ordersByStatus = useMemo(() => {
@@ -243,25 +239,20 @@ export const AdminOrderList: React.FC = () => {
     setSelectedConsolidatedOrder(null);
   };
 
-  const requestFocus = (intent: FocusIntent) => {
-    focusIntent.current = intent;
-    requestRender();
-  };
-
-  const openDelete = (order: Order, scope: FocusScope, index: number) => {
+  // orderIds: the Orders the list shows, in order, for the neighbours focus can move to
+  const openDelete = (order: Order, scope: FocusScope, orderIds: string[]) => {
     setDeleteTarget({
       orderId: order.id,
       customerName: order.customerName,
       totalPrice: order.totalPrice,
       paid: isPaid(order),
-      scope,
-      index,
+      captured: captureRow(order.id, orderIds, `${scope}:delete`),
     });
     setDeleteOpen(true);
   };
 
   const closeDelete = (target: DeleteTarget) => {
-    requestFocus({ scope: target.scope, action: "delete", orderId: target.orderId, index: target.index });
+    rowFocus.expect(target.captured);
     setDeleteOpen(false);
   };
 
@@ -280,7 +271,7 @@ export const AdminOrderList: React.FC = () => {
 
       if (result.status === "refused") {
         if (!isToday(result.order.createdAt)) {
-          toast.error("Quest'ordine non è di oggi, quindi non si può più eliminare.");
+          toast.error(NOT_TODAY_REFUSAL);
           closeDelete(target);
           return;
         }
@@ -305,9 +296,11 @@ export const AdminOrderList: React.FC = () => {
     }
   };
 
-  const handleRemoveOrder = async (order: Order, index: number) => {
+  const handleRemoveOrder = async (order: Order, orderIds: string[]) => {
     // A second click while this Remove is in progress does nothing
     if (removingRef.current.has(order.id)) return;
+    // Neighbours are taken now, before the row moves
+    const captured = captureRow(order.id, orderIds, "detail:remove");
     removingRef.current.add(order.id);
     setRemovingIds(new Set(removingRef.current));
 
@@ -319,7 +312,7 @@ export const AdminOrderList: React.FC = () => {
       } else {
         toast.success("Ordine rimosso dall'ordine consolidato");
       }
-      requestFocus({ scope: "detail", action: "remove", orderId: order.id, index });
+      rowFocus.expect(captured);
     } catch (error) {
       console.error("Failed to remove order from consolidated order:", error);
       toast.error("Impossibile rimuovere l'ordine. Riprova.");
@@ -340,6 +333,8 @@ export const AdminOrderList: React.FC = () => {
       </div>
     );
   }
+
+  const pendingIds = ordersByStatus.pending.map((order) => order.id);
 
   return (
     <div className="space-y-6">
@@ -374,13 +369,12 @@ export const AdminOrderList: React.FC = () => {
           </p>
         ) : (
           <div className="space-y-4" data-order-scope="pending">
-            {ordersByStatus.pending.map((order, index) => (
+            {ordersByStatus.pending.map((order) => (
               <OrderCard
                 key={order.id}
                 order={order}
-                index={index}
                 onMarkAsPaid={handleMarkAsPaid}
-                onDelete={(row, position) => openDelete(row, "pending", position)}
+                onDelete={(row) => openDelete(row, "pending", pendingIds)}
               />
             ))}
           </div>
@@ -441,6 +435,7 @@ export const AdminOrderList: React.FC = () => {
         variant="danger"
         pending={deleting}
         closeOnConfirm={false}
+        fallbackFocus={() => (deleteTarget ? rowFocus.fallback(deleteTarget.captured) : null)}
       />
 
       {/* Order Detail Modal */}
@@ -448,12 +443,12 @@ export const AdminOrderList: React.FC = () => {
         <OrderDetailModal
           isOpen={showOrderDetailModal}
           onClose={handleCloseOrderDetailModal}
-          consolidatedOrderId={selectedConsolidatedOrder.id}
-          allConsolidatedOrders={(data?.consolidatedOrders || []) as any[]}
+          consolidatedOrder={selectedConsolidatedOrder}
           allOrders={(data?.orders || []) as Order[]}
           removingIds={removingIds}
           onRemove={handleRemoveOrder}
-          onDelete={(order, index) => openDelete(order, "detail", index)}
+          onDelete={(order, orderIds) => openDelete(order, "detail", orderIds)}
+          fallbackFocus={consolidatedHeading}
         />
       )}
     </div>
@@ -462,14 +457,12 @@ export const AdminOrderList: React.FC = () => {
 
 interface OrderCardProps {
   order: Order;
-  index: number;
   onMarkAsPaid: (order: Order) => void;
-  onDelete: (order: Order, index: number) => void;
+  onDelete: (order: Order) => void;
 }
 
 const OrderCard: React.FC<OrderCardProps> = ({
   order,
-  index,
   onMarkAsPaid,
   onDelete,
 }) => {
@@ -540,7 +533,7 @@ const OrderCard: React.FC<OrderCardProps> = ({
             className="min-h-[44px] sm:w-auto"
             data-action="delete"
             aria-label={`Elimina ordine di ${order.customerName}`}
-            onClick={() => onDelete(order, index)}
+            onClick={() => onDelete(order)}
           >
             <Trash2 size={18} aria-hidden="true" />
             Elimina

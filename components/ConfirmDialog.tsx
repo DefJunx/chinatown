@@ -22,6 +22,8 @@ interface ConfirmDialogProps {
   pending?: boolean;
   /** Default true, closes after confirm. Set false when the caller closes the dialog itself. */
   closeOnConfirm?: boolean;
+  /** Focus target on close when the opener is gone; see useDialog */
+  fallbackFocus?: () => HTMLElement | null;
 }
 
 /** Looks inert while pending, without the disabled attribute. */
@@ -47,16 +49,18 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   variant = "warning",
   pending = false,
   closeOnConfirm = true,
+  fallbackFocus,
 }) => {
   const styles = variantStyles[variant];
   const titleId = useId();
   const messageId = useId();
   // The safest action gets focus: cancelling never destroys anything
   const cancelRef = useRef<HTMLButtonElement>(null);
-  // Blocks a second confirm that arrives before `pending` has rendered
+  // Blocks a second confirm that arrives before `pending` has rendered. Only for a
+  // dialog that stays open while its action runs; the others close at once.
   const inFlight = useRef(false);
   // Read live: the ref can change between two clicks of the same render
-  const isBlocked = () => pending || inFlight.current;
+  const isBlocked = () => pending || (!closeOnConfirm && inFlight.current);
 
   // Escape, backdrop, the close icon and Annulla all go through here
   const handleClose = () => {
@@ -66,7 +70,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   const handleConfirm = () => {
     if (isBlocked()) return;
     const result = onConfirm();
-    if (result instanceof Promise) {
+    if (!closeOnConfirm && result instanceof Promise) {
       inFlight.current = true;
       const release = () => {
         inFlight.current = false;
@@ -84,6 +88,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       labelledBy={titleId}
       describedBy={messageId}
       initialFocusRef={cancelRef}
+      fallbackFocus={fallbackFocus}
     >
       <div className="mb-6 flex items-start gap-4">
         <div className={`rounded-full ${styles.bg} p-3 animate-bounce-in`}>

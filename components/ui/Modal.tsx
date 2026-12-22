@@ -21,6 +21,8 @@ interface ModalProps {
   role?: "dialog" | "alertdialog";
   /** Focus target on open; the panel when omitted */
   initialFocusRef?: React.RefObject<HTMLElement | null>;
+  /** Focus target on close when the opener is gone; see useDialog */
+  fallbackFocus?: () => HTMLElement | null;
 }
 
 /**
@@ -40,11 +42,13 @@ export const Modal: React.FC<ModalProps> = ({
   describedBy,
   role = "dialog",
   initialFocusRef,
+  fallbackFocus,
 }) => {
   const { present, closing, panelRef } = useDialog({
     open: isOpen,
     onClose,
     initialFocusRef,
+    fallbackFocus,
   });
 
   if (!present || typeof document === "undefined") return null;

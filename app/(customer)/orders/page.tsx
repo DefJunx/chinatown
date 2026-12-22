@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { db, type SystemSettings } from "@/lib/instant";
 import {
   ArrowLeft,
@@ -17,7 +17,8 @@ import type { Order } from "@/types";
 import { useCart } from "@/contexts/CartContext";
 import { getAllItems } from "@/lib/menu-data";
 import { planReorder } from "@/lib/reorder";
-import { deleteOrder, isToday } from "@/lib/orders";
+import { deleteOrder, isToday, NOT_TODAY_REFUSAL } from "@/lib/orders";
+import { captureRow, useRowFocus, type RowFocusTarget } from "@/lib/use-row-focus";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 export default function OrderHistoryPage() {
@@ -28,12 +29,10 @@ export default function OrderHistoryPage() {
   const { data: settingsData } = db.useQuery({ systemSettings: {} });
   const { addItems, setIsCartOpen } = useCart();
 
-  // The Order the dialog is about. Kept after it closes so the text survives the closing animation.
-  const [deleteTarget, setDeleteTarget] = useState<Order | null>(null);
+  // The Order the dialog is about, and its neighbours when it opened. Kept after the dialog closes so the text survives the closing animation.
+  const [deleteTarget, setDeleteTarget] = useState<{ order: Order; captured: RowFocusTarget } | null>(null);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-  // Where focus goes once the Order it was on can no longer be deleted: the Orders after it, nearest first, then the ones before it
-  const pendingFocus = useRef<{ orderId: string; candidates: string[] } | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const orders = (ordersData?.orders || []) as Order[];
@@ -73,53 +72,40 @@ export default function OrderHistoryPage() {
   const canDelete = (order: Order) =>
     order.status === "pending" && isToday(order.createdAt) && order.userId === user?.id;
 
-  // Once the Order is no longer deletable, focus moves to the nearest Order that still has an Elimina button, else the heading.
-  // Runs after the dialog's own focus return, so it wins whichever of the dialog or the live update comes last.
-  // No dependency list: it reads the list rebuilt on each render, and returns at once unless a delete is waiting.
-  useEffect(() => {
-    const pending = pendingFocus.current;
-    if (!pending || isDeleteOpen) return;
-    const stillDeletable = sortedOrders.some((o) => o.id === pending.orderId && canDelete(o));
-    if (stillDeletable) return;
-    pendingFocus.current = null;
-    const nextId = pending.candidates.find((id) =>
-      sortedOrders.some((o) => o.id === id && canDelete(o))
-    );
-    const target = nextId
-      ? document.querySelector<HTMLElement>(`[data-delete-id="${nextId}"]`)
-      : null;
-    (target ?? headingRef.current)?.focus();
+  // Focus goes to the next Elimina, then the previous one, then the heading, once the Order's row has gone
+  const rowFocus = useRowFocus({
+    controlFor: (orderId) =>
+      document.querySelector<HTMLElement>(`[data-delete-id="${CSS.escape(orderId)}"]`),
+    headingFor: () => headingRef.current,
+    blocked: isDeleteOpen,
   });
 
   const openDelete = (order: Order) => {
-    setDeleteTarget(order);
+    // Neighbours among the Orders that show an Elimina button
+    const deletableIds = sortedOrders.filter(canDelete).map((o) => o.id);
+    setDeleteTarget({ order, captured: captureRow(order.id, deletableIds, "delete") });
     setIsDeleteOpen(true);
   };
 
   const refusedReason = (order: Order) =>
     order.status !== "pending"
       ? "Quest'ordine è già stato pagato: chiedi a chi organizza l'ordine di eliminarlo."
-      : "Quest'ordine non è più di oggi: non si può eliminare.";
+      : NOT_TODAY_REFUSAL;
 
   const confirmDelete = async () => {
     if (!deleteTarget) return;
-    const orderId = deleteTarget.id;
-    const index = sortedOrders.findIndex((o) => o.id === orderId);
-    const candidates = [
-      ...sortedOrders.slice(index + 1),
-      ...sortedOrders.slice(0, Math.max(index, 0)).reverse(),
-    ].map((o) => o.id);
+    const { order, captured } = deleteTarget;
 
     setIsDeleting(true);
     try {
-      const result = await deleteOrder(db, orderId, canDelete);
+      const result = await deleteOrder(db, order.id, canDelete);
       if (result.status === "refused") {
         toast.error(refusedReason(result.order));
       } else {
         // "missing" means another client already erased it: treated as Deleted
         toast.success("Ordine eliminato.");
       }
-      pendingFocus.current = { orderId, candidates };
+      rowFocus.expect(captured);
       setIsDeleteOpen(false);
     } catch {
       // The Order stays, and the dialog stays open so the colleague can retry
@@ -323,13 +309,14 @@ export default function OrderHistoryPage() {
         title="Eliminare l'ordine?"
         message={
           deleteTarget
-            ? `Stai per eliminare il tuo ordine di oggi da €${deleteTarget.totalPrice.toFixed(2)}. Non potrai recuperarlo.`
+            ? `Stai per eliminare il tuo ordine di oggi da €${deleteTarget.order.totalPrice.toFixed(2)}. Non potrai recuperarlo.`
             : ""
         }
         confirmText="Elimina"
         variant="danger"
         pending={isDeleting}
         closeOnConfirm={false}
+        fallbackFocus={() => (deleteTarget ? rowFocus.fallback(deleteTarget.captured) : null)}
       />
     </div>
   );

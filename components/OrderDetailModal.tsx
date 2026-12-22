@@ -9,41 +9,39 @@ import { Button } from "./ui/Button";
 interface OrderDetailModalProps {
   isOpen: boolean;
   onClose: () => void;
-  consolidatedOrderId: string;
-  allConsolidatedOrders: ConsolidatedOrder[];
+  /** The Consolidated Order shown. The parent keeps the last one seen while it is being changed. */
+  consolidatedOrder: ConsolidatedOrder;
   allOrders: Order[];
   /** Orders whose Remove is in progress: a second click on them does nothing */
   removingIds: ReadonlySet<string>;
-  onRemove: (order: Order, index: number) => void;
-  onDelete: (order: Order, index: number) => void;
+  /** Gets the Order and the ids of the Orders listed, in the order shown */
+  onRemove: (order: Order, orderIds: string[]) => void;
+  onDelete: (order: Order, orderIds: string[]) => void;
+  /** Focus target on close when the opener has gone: the section heading behind the details */
+  fallbackFocus: () => HTMLElement | null;
 }
 
 export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
   isOpen,
   onClose,
-  consolidatedOrderId,
-  allConsolidatedOrders,
+  consolidatedOrder,
   allOrders,
   removingIds,
   onRemove,
   onDelete,
+  fallbackFocus,
 }) => {
   const titleId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
-  // Find consolidated order from real-time data
-  const consolidatedOrder = useMemo(() => {
-    return allConsolidatedOrders.find((co) => co.id === consolidatedOrderId);
-  }, [allConsolidatedOrders, consolidatedOrderId]);
 
   // Filter orders by consolidated order IDs
   const individualOrders = useMemo(() => {
-    if (!consolidatedOrder || !allOrders) return [];
+    if (!allOrders) return [];
     return allOrders.filter((order) =>
       consolidatedOrder.orderIds.includes(order.id)
     );
   }, [consolidatedOrder, allOrders]);
-
-  if (!consolidatedOrder) return null;
+  const listedIds = individualOrders.map((order) => order.id);
 
   return (
     <Modal
@@ -52,6 +50,7 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
       size="max-w-2xl"
       className="max-h-[90vh]"
       labelledBy={titleId}
+      fallbackFocus={fallbackFocus}
     >
       <div className="p-6">
         <h3
@@ -73,7 +72,7 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
           data-order-scope="detail"
           className="max-h-[60vh] space-y-4 overflow-y-auto pr-2"
         >
-          {individualOrders.map((order, index) => (
+          {individualOrders.map((order) => (
             <div
               key={order.id}
               data-order-id={order.id}
@@ -93,7 +92,7 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                     aria-disabled={removingIds.has(order.id) || undefined}
                     aria-label={`Rimetti in attesa l'ordine di ${order.customerName}`}
                     onClick={() => {
-                      if (!removingIds.has(order.id)) onRemove(order, index);
+                      if (!removingIds.has(order.id)) onRemove(order, listedIds);
                     }}
                   >
                     Rimetti in attesa
@@ -104,7 +103,7 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                     className="min-h-[44px]"
                     data-action="delete"
                     aria-label={`Elimina ordine di ${order.customerName}`}
-                    onClick={() => onDelete(order, index)}
+                    onClick={() => onDelete(order, listedIds)}
                   >
                     <Trash2 size={18} aria-hidden="true" />
                     Elimina
