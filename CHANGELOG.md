@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.1] - 2026-12-22
+
+### Changed
+
+- **Menu Photos**
+  - All 65 dish photos redone to show the food in its takeaway foil tray on a wood table
+  - Spring rolls (2), ravioli (4) and xiaomai (4) show the real number of pieces per portion
+
+---
+
 ## [1.7.0] - 2026-12-22
 
 ### Added
