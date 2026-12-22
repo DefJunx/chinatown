@@ -1,6 +1,6 @@
 # 02: Browser harness with an in-memory database
 
-Status: ready-for-agent
+Status: resolved
 Spec: ../spec.md ("Testing Decisions")
 
 Lives outside the repo. Nothing is committed. Never contact the live InstantDB.
