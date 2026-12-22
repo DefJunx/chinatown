@@ -1,6 +1,6 @@
 # Chinatown
 
-The online menu and ordering site of a Chinese restaurant, where customers browse dishes and place orders and admins run the service.
+The site where a group of colleagues orders together from a Chinese takeaway: each person browses the menu and places their own order, and an admin merges the day's orders into one and places it with the takeaway.
 
 ## Language
 
