@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Dish cards show how many are in the cart, with a minus button next to the add button
 - **Search and Filters**
   - Button to clear the search, and a button to show every dish when nothing matches
+- **Delete an Order**
+  - Colleagues can delete their own unpaid orders from today in the order history, even after ordering has closed
+  - Admins can delete any of today's orders from the dashboard; deleting a paid one also takes its dishes, total and cutlery out of the consolidated order
+  - A confirmation names the order and its total, and reminds admins to return the money for a paid one
 
 ### Changed
 
@@ -32,10 +36,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - The cart and all dialogs, including the admin ones, can be used entirely by keyboard
   - Clearer text contrast, larger cart buttons and labels for screen readers in the ordering flow
   - Reduced motion also turns off most animations in the ordering flow
+- **Consolidated Order Details**
+  - "Rimetti in attesa" replaces the bin icon that made a paid order unpaid again
 
 ### Fixed
 
 - Fixed quick taps on "Aggiungi" being ignored
+- Fixed marking an order as paid, or making it unpaid again, using out-of-date data when the order had just changed
 - Fixed orders being accepted with a name made only of spaces
 - Fixed the error for a failed order disappearing after a few seconds; it now stays above the send button
 - Fixed the header being wider than the screen on tablets
