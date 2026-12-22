@@ -1,6 +1,6 @@
 # 01: Shared order logic, safe Remove and mark-as-paid
 
-Status: ready-for-agent
+Status: resolved
 Spec: ../spec.md ("Deleting", "Checking again on confirm")
 
 No visible change, except that stale data is now refused.
