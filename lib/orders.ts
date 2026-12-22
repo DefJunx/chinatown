@@ -15,8 +15,20 @@ export type ConsolidatedValues = Pick<
 /** The fields of an Order that count towards a Consolidated Order. */
 type OrderLines = Pick<Order, "id" | "items" | "totalPrice" | "forks" | "chopsticks">;
 
+/** Shown when an Order from an earlier day is asked to be Deleted. */
+export const NOT_TODAY_REFUSAL = "Quest'ordine non è più di oggi: non si può eliminare.";
+
 const roundCents = (value: number) => Math.round(value * 100) / 100;
 const nonNegative = (value: number) => Math.max(0, value);
+
+/** Copies each dish line, so that changing the copy leaves the records as they were. */
+function copyItems(items: ConsolidatedValues["items"] | undefined): ConsolidatedValues["items"] {
+  const copy: ConsolidatedValues["items"] = {};
+  for (const [itemId, item] of Object.entries(items ?? {})) {
+    copy[itemId] = { ...item };
+  }
+  return copy;
+}
 
 /** True when the timestamp falls on the same local calendar day as `now`. */
 export function isToday(timestamp: number, now: Date = new Date()): boolean {
@@ -39,10 +51,7 @@ export function subtractOrder(
   const orderIds = consolidated.orderIds.filter((orderId) => orderId !== order.id);
   if (orderIds.length === 0) return null;
 
-  const items: ConsolidatedValues["items"] = {};
-  for (const [itemId, item] of Object.entries(consolidated.items)) {
-    items[itemId] = { ...item };
-  }
+  const items = copyItems(consolidated.items);
   for (const line of order.items) {
     const current = items[line.id];
     if (!current) continue;
@@ -68,10 +77,7 @@ export function addOrder(
   consolidated: ConsolidatedValues | null,
   order: OrderLines,
 ): ConsolidatedValues {
-  const items: ConsolidatedValues["items"] = {};
-  for (const [itemId, item] of Object.entries(consolidated?.items ?? {})) {
-    items[itemId] = { ...item };
-  }
+  const items = copyItems(consolidated?.items);
   for (const line of order.items) {
     const current = items[line.id];
     if (current) {
@@ -98,6 +104,23 @@ function writeConsolidated(db: Db, consolidatedId: string, values: ConsolidatedV
 }
 
 /**
+ * Reads the Order, and every Consolidated Order, from the server in one query.
+ * `order` is undefined when it does not exist.
+ */
+async function readOrders(
+  db: Db,
+  orderId: string,
+): Promise<{ order: Order | undefined; consolidatedOrders: ConsolidatedOrder[] }> {
+  const { data } = await db.queryOnce({
+    orders: { $: { where: { id: orderId } } },
+    consolidatedOrders: {},
+  });
+  const order = ((data?.orders ?? []) as Order[]).find((o) => o.id === orderId);
+  const consolidatedOrders = (data?.consolidatedOrders ?? []) as ConsolidatedOrder[];
+  return { order, consolidatedOrders };
+}
+
+/**
  * Reads the Order and the Consolidated Order that contains it, from the
  * server. Either is undefined when it does not exist.
  */
@@ -105,14 +128,8 @@ export async function loadOrderState(
   db: Db,
   orderId: string,
 ): Promise<{ order: Order | undefined; consolidated: ConsolidatedOrder | undefined }> {
-  const { data } = await db.queryOnce({
-    orders: { $: { where: { id: orderId } } },
-    consolidatedOrders: {},
-  });
-  const order = ((data?.orders ?? []) as Order[]).find((o) => o.id === orderId);
-  const consolidated = ((data?.consolidatedOrders ?? []) as ConsolidatedOrder[]).find(
-    (co) => co.orderIds.includes(orderId),
-  );
+  const { order, consolidatedOrders } = await readOrders(db, orderId);
+  const consolidated = consolidatedOrders.find((co) => co.orderIds.includes(orderId));
   return { order, consolidated };
 }
 
@@ -185,15 +202,11 @@ export async function markOrderPaid(
   orderId: string,
   adminId: string,
 ): Promise<MarkPaidResult> {
-  const { data } = await db.queryOnce({
-    orders: { $: { where: { id: orderId } } },
-    consolidatedOrders: {},
-  });
-  const order = ((data?.orders ?? []) as Order[]).find((o) => o.id === orderId);
+  const { order, consolidatedOrders } = await readOrders(db, orderId);
   if (!order) return { status: "missing" };
   if (order.status !== "pending") return { status: "already-paid" };
 
-  const openToday = ((data?.consolidatedOrders ?? []) as ConsolidatedOrder[])
+  const openToday = consolidatedOrders
     .filter((co) => isToday(co.createdAt) && co.status === "pending")
     .sort((a, b) => b.createdAt - a.createdAt);
   const target = openToday[0];
