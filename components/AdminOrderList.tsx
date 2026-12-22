@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
-import { db, id } from "@/lib/instant";
+import { db } from "@/lib/instant";
 import type { Order } from "@/types";
 import { Copy, Eye, LogOut, MessageCircle, CheckCircle2, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { markOrderPaid, isToday } from "@/lib/orders";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { OrderDetailModal } from "./OrderDetailModal";
 import { Button } from "./ui/Button";
@@ -28,17 +29,6 @@ export const AdminOrderList: React.FC = () => {
     setIsMounted(true);
   }, []);
 
-  // Helper function to check if a date is today
-  const isToday = (timestamp: number) => {
-    const today = new Date();
-    const date = new Date(timestamp);
-    return (
-      date.getDate() === today.getDate() &&
-      date.getMonth() === today.getMonth() &&
-      date.getFullYear() === today.getFullYear()
-    );
-  };
-
   // Group orders by status and filter for today only
   const ordersByStatus = useMemo(() => {
     const orders = (data?.orders || []) as Order[];
@@ -57,81 +47,16 @@ export const AdminOrderList: React.FC = () => {
 
   const handleMarkAsPaid = async (order: Order) => {
     try {
-      const consolidatedOrders = (data?.consolidatedOrders || []) as any[];
-      const todayConsolidated = consolidatedOrders.filter((o) =>
-        isToday(o.createdAt) && o.status === "pending"
-      );
+      // Reads the current records, so a deleted or already paid Order is not written again
+      const result = await markOrderPaid(db, order.id, user?.id || "unknown");
 
-      // Find the most recent pending consolidated order, or create a new one
-      let targetConsolidatedOrder = todayConsolidated.length > 0
-        ? todayConsolidated.sort((a, b) => b.createdAt - a.createdAt)[0]
-        : null;
-
-      if (targetConsolidatedOrder) {
-        // Add order to existing consolidated order
-        const updatedItemsMap = { ...targetConsolidatedOrder.items };
-        let updatedTotalPrice = targetConsolidatedOrder.totalPrice;
-
-        order.items.forEach((item) => {
-          if (updatedItemsMap[item.id]) {
-            updatedItemsMap[item.id].quantity += item.quantity;
-          } else {
-            updatedItemsMap[item.id] = {
-              name: item.name,
-              quantity: item.quantity,
-              price: item.price,
-            };
-          }
-        });
-        updatedTotalPrice += order.totalPrice;
-
-        // Sum forks and chopsticks
-        const updatedForks = (targetConsolidatedOrder.forks || 0) + (order.forks || 0);
-        const updatedChopsticks = (targetConsolidatedOrder.chopsticks || 0) + (order.chopsticks || 0);
-
-        await db.transact([
-          db.tx.consolidatedOrders[targetConsolidatedOrder.id].update({
-            orderIds: [...targetConsolidatedOrder.orderIds, order.id],
-            items: updatedItemsMap,
-            totalPrice: updatedTotalPrice,
-            forks: updatedForks,
-            chopsticks: updatedChopsticks,
-          }),
-          db.tx.orders[order.id].update({ status: "consolidated" }),
-        ]);
-
+      if (result.status === "missing") {
+        toast.error("Quest'ordine non esiste più.");
+      } else if (result.status === "already-paid") {
+        toast.error("Quest'ordine è già stato pagato.");
+      } else if (result.addedToExisting) {
         toast.success("Ordine aggiunto all'ordine consolidato!");
       } else {
-        // Create new consolidated order
-        const itemsMap: {
-          [key: string]: { name: string; quantity: number; price: number };
-        } = {};
-        let totalPrice = 0;
-
-        order.items.forEach((item) => {
-          itemsMap[item.id] = {
-            name: item.name,
-            quantity: item.quantity,
-            price: item.price,
-          };
-          totalPrice += item.price * item.quantity;
-        });
-
-        const consolidatedId = id();
-        await db.transact([
-          db.tx.consolidatedOrders[consolidatedId].update({
-            orderIds: [order.id],
-            items: itemsMap,
-            totalPrice,
-            status: "pending",
-            createdAt: Date.now(),
-            adminId: user?.id || "unknown",
-            forks: order.forks || 0,
-            chopsticks: order.chopsticks || 0,
-          }),
-          db.tx.orders[order.id].update({ status: "consolidated" }),
-        ]);
-
         toast.success("Ordine marcato come pagato e aggiunto a un nuovo ordine consolidato!");
       }
     } catch (err) {

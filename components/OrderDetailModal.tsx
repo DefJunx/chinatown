@@ -3,6 +3,7 @@
 import React, { useEffect, useId, useMemo, useRef } from "react";
 import { Trash2 } from "lucide-react";
 import { db } from "@/lib/instant";
+import { removeOrder } from "@/lib/orders";
 import { toast } from "sonner";
 import type { Order, ConsolidatedOrder } from "@/types";
 import { Modal } from "./ui/Modal";
@@ -56,63 +57,19 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
     pendingFocusRef.current = individualOrders.findIndex((o) => o.id === order.id);
 
     try {
-      // Remove order ID from consolidated order
-      const updatedOrderIds = consolidatedOrder.orderIds.filter(
-        (id) => id !== order.id
-      );
+      // Reads the current records, then writes both in one transaction
+      const result = await removeOrder(db, order.id);
 
-      // Subtract order's items from consolidated order items
-      const updatedItems = { ...consolidatedOrder.items };
-      order.items.forEach((item) => {
-        if (updatedItems[item.id]) {
-          updatedItems[item.id].quantity -= item.quantity;
-          // Remove item if quantity reaches 0 or below
-          if (updatedItems[item.id].quantity <= 0) {
-            delete updatedItems[item.id];
-          }
-        }
-      });
-
-      // Subtract order total price
-      const updatedTotalPrice = consolidatedOrder.totalPrice - order.totalPrice;
-
-      // Subtract forks and chopsticks
-      const updatedForks = Math.max(0, (consolidatedOrder.forks || 0) - (order.forks || 0));
-      const updatedChopsticks = Math.max(0, (consolidatedOrder.chopsticks || 0) - (order.chopsticks || 0));
-
-      // Prepare transactions
-      const transactions = [];
-
-      // If consolidated order becomes empty, delete it
-      if (updatedOrderIds.length === 0) {
-        transactions.push(
-          db.tx.consolidatedOrders[consolidatedOrder.id].delete()
-        );
-      } else {
-        // Update consolidated order
-        transactions.push(
-          db.tx.consolidatedOrders[consolidatedOrder.id].update({
-            orderIds: updatedOrderIds,
-            items: updatedItems,
-            totalPrice: updatedTotalPrice,
-            forks: updatedForks,
-            chopsticks: updatedChopsticks,
-          })
-        );
+      if (result.status === "missing") {
+        pendingFocusRef.current = null;
+        toast.error("Quest'ordine non esiste più.");
+        return;
       }
-
-      // Update order status back to pending
-      transactions.push(
-        db.tx.orders[order.id].update({ status: "pending" })
-      );
-
-      // Execute all transactions atomically
-      await db.transact(transactions);
 
       toast.success("Ordine rimosso dall'ordine consolidato");
 
       // Close modal if consolidated order was deleted
-      if (updatedOrderIds.length === 0) {
+      if (result.consolidatedDeleted) {
         onClose();
       }
     } catch (error) {
