@@ -1,17 +1,17 @@
 # Graph Report - chinatown  (2026-12-22)
 
 ## Corpus Check
-- 68 files · ~266,252 words
+- 73 files · ~1,540,369 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .css 1)
+- Unclassified: 24 file(s) not represented in the graph (top: .log 19, (none) 3, .out 1)
 
 ## Summary
-- 652 nodes · 1008 edges · 28 communities (23 shown, 5 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.95)
+- 689 nodes · 1060 edges · 30 communities (25 shown, 5 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ed6ab37c`
+- Built from commit: `7822a3af`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -34,14 +34,16 @@
 - compilerOptions
 - devDependencies
 - .prettierrc.json
-- app/layout.tsx
+- CartContext.tsx
 - Agent skills
 - Issue tracker: Local Markdown
 - Domain Docs
 - Chinatown
 - next.config.js
 - triage-labels.md
-- check-menu-images.mjs
+- generate.mjs
+- Product
+- Card.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `react` - 34 edges
@@ -70,11 +72,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (28 total, 5 thin omitted)
+## Communities (30 total, 5 thin omitted)
 
 ### Community 0 - "react"
-Cohesion: 0.06
-Nodes (77): AdminDashboardPage(), AdminLayout(), AdminLoginPage(), AdminProfileSetupPage(), AdminSetupPage(), CustomerLayout(), CustomerLayoutContent(), accentMap (+69 more)
+Cohesion: 0.07
+Nodes (67): AdminDashboardPage(), AdminLayout(), AdminLoginPage(), AdminProfileSetupPage(), AdminSetupPage(), CustomerLayout(), CustomerLayoutContent(), accentMap (+59 more)
 
 ### Community 1 - "Project Summary: Chinese Takeaway Ordering Website"
 Cohesion: 0.05
@@ -144,9 +146,9 @@ Nodes (13): devDependencies, autoprefixer, eslint, eslint-config-next, @eslint/e
 Cohesion: 0.17
 Nodes (11): arrowParens, bracketSpacing, endOfLine, jsxSingleQuote, plugins, printWidth, semi, singleQuote (+3 more)
 
-### Community 18 - "app/layout.tsx"
-Cohesion: 0.29
-Nodes (6): body, brush, display, metadata, RootLayout(), CartProvider()
+### Community 18 - "CartContext.tsx"
+Cohesion: 0.17
+Nodes (13): body, brush, display, metadata, RootLayout(), categoryGlyph, DishCardProps, CartContext (+5 more)
 
 ### Community 19 - "Agent skills"
 Cohesion: 0.29
@@ -160,29 +162,37 @@ Nodes (5): Conventions, Issue tracker: Local Markdown, Wayfinding operations, Wh
 Cohesion: 0.40
 Nodes (4): Before exploring, read these, Domain Docs, Flag ADR conflicts, Use the glossary's vocabulary
 
-### Community 25 - "check-menu-images.mjs"
-Cohesion: 0.33
-Nodes (3): ids, missing, source
+### Community 25 - "generate.mjs"
+Cohesion: 0.08
+Nodes (22): buildPrompt(), EXAMPLE, FINAL, isValidSquarePng(), LOGS, main(), worker(), OLD (+14 more)
+
+### Community 28 - "Product"
+Cohesion: 0.18
+Nodes (10): Brand Commitments, Capabilities and Constraints, Evidence on Hand, Operating Context, Platform, Positioning, Product, Product Principles (+2 more)
+
+### Community 29 - "Card.tsx"
+Cohesion: 0.40
+Nodes (4): Card(), CardProps, Glow, glowStyles
 
 ## Knowledge Gaps
-- **371 isolated node(s):** `semi`, `trailingComma`, `singleQuote`, `printWidth`, `tabWidth` (+366 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 396 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **393 isolated node(s):** `semi`, `trailingComma`, `singleQuote`, `printWidth`, `tabWidth` (+388 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 419 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `(customer)/page.tsx`, `RavioliSnow.tsx`, `package.json`?**
-  _High betweenness centrality (0.101) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `RavioliSnow.tsx`, `package.json`, `(customer)/page.tsx`, `CartContext.tsx`, `Card.tsx`?**
+  _High betweenness centrality (0.091) - this node is a cross-community bridge._
 - **What connects `semi`, `trailingComma`, `singleQuote` to the rest of the system?**
-  _371 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _393 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `react` be split into smaller, more focused modules?**
-  _Cohesion score 0.060652395514780834 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07195017182130584 - nodes in this community are weakly interconnected._
 - **Why does `UserProfile` connect `react` to `Changelog`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **Should `Project Summary: Chinese Takeaway Ordering Website` be split into smaller, more focused modules?**
   _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._
 - **Why does `Technical Details` connect `Changelog` to `react`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Should `RavioliSnow.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.08182349503214495 - nodes in this community are weakly interconnected._

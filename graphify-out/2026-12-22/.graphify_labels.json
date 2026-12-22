@@ -17,14 +17,16 @@
   "15": "compilerOptions",
   "16": "devDependencies",
   "17": ".prettierrc.json",
-  "18": "app/layout.tsx",
+  "18": "CartContext.tsx",
   "19": "Agent skills",
   "20": "Issue tracker: Local Markdown",
   "21": "Domain Docs",
   "22": "Chinatown",
   "23": "next.config.js",
   "24": "triage-labels.md",
-  "25": "check-menu-images.mjs",
+  "25": "generate.mjs",
   "26": "CLAUDE.md",
-  "27": "postcss.config.js"
+  "27": "postcss.config.js",
+  "28": "Product",
+  "29": "Card.tsx"
 }
