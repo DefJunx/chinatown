@@ -2,7 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { toast } from "sonner";
 import { db } from "@/lib/instant";
+import { isAdminRegistrationAllowed } from "@/lib/admin-registration";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import type { UserProfile } from "@/types";
@@ -15,9 +17,23 @@ export default function AdminLayout({
   const router = useRouter();
   const pathname = usePathname();
   const { isLoading, user } = db.useAuth();
-  const { data: settingsData } = db.useQuery({ systemSettings: {} });
-  const { data: profileData, isLoading: profileLoading } = db.useQuery(
+  const {
+    data: settingsData,
+    isLoading: settingsLoading,
+    error: settingsError,
+  } = db.useQuery({ systemSettings: {} });
+  const {
+    data: profileData,
+    isLoading: profileLoading,
+    error: profileError,
+  } = db.useQuery(
     user ? { userProfiles: { $: { where: { userId: user.id } } } } : null
+  );
+  const registrationAllowed = isAdminRegistrationAllowed(
+    settingsData?.systemSettings
+  );
+  const isAdmin = !!(
+    user && (profileData?.userProfiles?.[0] as UserProfile | undefined)?.isAdmin
   );
   const [isMounted, setIsMounted] = useState(false);
 
@@ -30,22 +46,15 @@ export default function AdminLayout({
 
     // Check if trying to access setup page
     if (pathname === "/admin/setup") {
-      // Allow setup if no settings exist yet (first time setup)
-      if (settingsData?.systemSettings && settingsData.systemSettings.length > 0) {
-        const settings = settingsData.systemSettings[0] as any;
-        if (!settings.allowAdminRegistration) {
-          // Registration is disabled, redirect to login
-          router.push("/admin/login");
-          return;
-        }
+      if (!settingsLoading && !registrationAllowed) {
+        // Registration is disabled, redirect to login
+        router.push("/admin/login");
       }
-      // Allow access to setup page
       return;
     }
 
-    // Allow access to login page and profile-setup without profile check
-    const publicPaths = ["/admin/login", "/admin/profile-setup"];
-    if (publicPaths.includes(pathname)) {
+    // Allow access to login page without profile check
+    if (pathname === "/admin/login") {
       return;
     }
 
@@ -61,8 +70,22 @@ export default function AdminLayout({
       const userProfile = profiles[0] as UserProfile | undefined;
 
       if (!userProfile) {
-        // No profile exists, redirect to admin profile setup
-        router.push("/admin/profile-setup");
+        if (settingsLoading) return;
+
+        // On query errors, profile-setup shows the error and blocks submission
+        if (registrationAllowed || settingsError || profileError) {
+          if (pathname !== "/admin/profile-setup") {
+            router.push("/admin/profile-setup");
+          }
+          return;
+        }
+
+        // Without a profile the customer area starts at /profile
+        toast.error(
+          "Accesso negato. Non hai i permessi per accedere all'area amministrativa.",
+          { id: "admin-unauthorized" }
+        );
+        router.push("/profile");
         return;
       }
 
@@ -73,7 +96,19 @@ export default function AdminLayout({
         return;
       }
     }
-  }, [isMounted, isLoading, profileLoading, user, router, pathname, settingsData, profileData]);
+  }, [
+    isMounted,
+    isLoading,
+    profileLoading,
+    settingsLoading,
+    registrationAllowed,
+    settingsError,
+    profileError,
+    user,
+    router,
+    pathname,
+    profileData,
+  ]);
 
   // Show loading state during SSR and until auth is checked
   if (!isMounted || isLoading || (user && profileLoading)) {
@@ -87,9 +122,9 @@ export default function AdminLayout({
     );
   }
 
-  // For protected routes, show nothing until auth is confirmed
+  // For protected routes, show nothing until the admin profile is confirmed
   const publicPaths = ["/admin/login", "/admin/setup", "/admin/profile-setup"];
-  if (!publicPaths.includes(pathname) && !user) {
+  if (!publicPaths.includes(pathname) && !isAdmin) {
     return null;
   }
 

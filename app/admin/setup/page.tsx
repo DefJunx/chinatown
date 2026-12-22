@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { db } from "@/lib/instant";
+import { isAdminRegistrationAllowed } from "@/lib/admin-registration";
 import { UserPlus, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Input";
@@ -16,15 +17,7 @@ export default function AdminSetupPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
-  const [isRegistrationAllowed, setIsRegistrationAllowed] = useState(true);
-
-  // Check if admin registration is allowed
-  useEffect(() => {
-    if (data?.systemSettings && data.systemSettings.length > 0) {
-      const settings = data.systemSettings[0] as any;
-      setIsRegistrationAllowed(settings.allowAdminRegistration ?? true);
-    }
-  }, [data]);
+  const isRegistrationAllowed = isAdminRegistrationAllowed(data?.systemSettings);
 
   if (isLoading) {
     return (
