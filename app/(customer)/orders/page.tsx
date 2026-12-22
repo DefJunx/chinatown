@@ -17,6 +17,11 @@ export default function OrderHistoryPage() {
   // Sort orders by date (newest first)
   const sortedOrders = [...orders].sort((a, b) => b.createdAt - a.createdAt);
 
+  // Orders count as completed from the day after they were placed
+  const startOfToday = new Date().setHours(0, 0, 0, 0);
+  const getDisplayStatus = (order: Order): Order["status"] =>
+    order.createdAt < startOfToday ? "completed" : order.status;
+
   const getStatusBadge = (status: Order["status"]) => {
     switch (status) {
       case "pending":
@@ -118,7 +123,7 @@ export default function OrderHistoryPage() {
                   </p>
                 </div>
                 <div className="flex items-center gap-4">
-                  {getStatusBadge(order.status)}
+                  {getStatusBadge(getDisplayStatus(order))}
                   <span className="font-display text-xl text-gold">
                     €{order.totalPrice.toFixed(2)}
                   </span>
