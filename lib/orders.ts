@@ -116,17 +116,25 @@ export async function loadOrderState(
   return { order, consolidated };
 }
 
-export type DeleteResult = "deleted" | "missing";
+export type DeleteResult =
+  | { status: "deleted" }
+  | { status: "missing" }
+  | { status: "refused"; order: Order };
 
 /**
  * Erases an Order for good, and takes it out of its Consolidated Order in the
- * same transaction. Returns "missing" without writing when the Order is gone,
- * because an update would recreate it. Does not check status or date: callers
- * decide that from loadOrderState.
+ * same transaction. Writes nothing when the Order is gone ("missing") or when
+ * `canDelete` rejects the current record ("refused"). The check uses the same
+ * read as the write, so callers must not check a separate read instead.
  */
-export async function deleteOrder(db: Db, orderId: string): Promise<DeleteResult> {
+export async function deleteOrder(
+  db: Db,
+  orderId: string,
+  canDelete: (order: Order) => boolean,
+): Promise<DeleteResult> {
   const { order, consolidated } = await loadOrderState(db, orderId);
-  if (!order) return "missing";
+  if (!order) return { status: "missing" };
+  if (!canDelete(order)) return { status: "refused", order };
 
   const transactions = [];
   if (consolidated) {
@@ -134,7 +142,7 @@ export async function deleteOrder(db: Db, orderId: string): Promise<DeleteResult
   }
   transactions.push(db.tx.orders[orderId].delete());
   await db.transact(transactions);
-  return "deleted";
+  return { status: "deleted" };
 }
 
 export type RemoveResult =
