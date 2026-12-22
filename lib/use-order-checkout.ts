@@ -44,12 +44,14 @@ export function useOrderCheckout(onSubmitted: (order: SubmittedOrder) => void) {
   const values: CheckoutValues = { ...prefill, ...edits };
 
   const setCustomerName = (customerName: string) => {
+    if (sendingRef.current) return;
     setEdits((current) => ({ ...current, customerName }));
     setNameError(null);
   };
 
   // Forks and chopsticks change together so the choice is never half-copied
   const setCutlery = (cutlery: "forks" | "chopsticks", checked: boolean) => {
+    if (sendingRef.current) return;
     const forks = cutlery === "forks" ? checked : values.forks;
     const chopsticks = cutlery === "chopsticks" ? checked : values.chopsticks;
     setEdits((current) => ({ ...current, forks, chopsticks }));

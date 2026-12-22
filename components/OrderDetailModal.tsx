@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useId, useMemo, useRef } from "react";
 import { Trash2 } from "lucide-react";
 import { db } from "@/lib/instant";
 import { toast } from "sonner";
@@ -23,6 +23,11 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
   allConsolidatedOrders,
   allOrders,
 }) => {
+  const titleId = useId();
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  // Row position of a removed order, so focus can move to the next one
+  const pendingFocusRef = useRef<number | null>(null);
   // Find consolidated order from real-time data
   const consolidatedOrder = useMemo(() => {
     return allConsolidatedOrders.find((co) => co.id === consolidatedOrderId);
@@ -36,8 +41,19 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
     );
   }, [consolidatedOrder, allOrders]);
 
+  // The removed row unmounts with its button: move focus once the list has updated
+  useEffect(() => {
+    const index = pendingFocusRef.current;
+    if (index === null) return;
+    pendingFocusRef.current = null;
+    const buttons = listRef.current?.querySelectorAll<HTMLElement>("[data-remove-order]") ?? [];
+    const target = buttons[Math.min(index, buttons.length - 1)] ?? titleRef.current;
+    target?.focus({ preventScroll: true });
+  }, [individualOrders]);
+
   const handleRemoveOrder = async (order: Order) => {
     if (!consolidatedOrder) return;
+    pendingFocusRef.current = individualOrders.findIndex((o) => o.id === order.id);
 
     try {
       // Remove order ID from consolidated order
@@ -101,6 +117,7 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
       }
     } catch (error) {
       console.error("Failed to remove order from consolidated order:", error);
+      pendingFocusRef.current = null;
       toast.error("Impossibile rimuovere l'ordine. Riprova.");
     }
   };
@@ -108,9 +125,20 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
   if (!consolidatedOrder) return null;
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="max-w-2xl" className="max-h-[90vh]">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      size="max-w-2xl"
+      className="max-h-[90vh]"
+      labelledBy={titleId}
+    >
       <div className="p-6">
-        <h3 className="mb-1 font-display text-2xl uppercase tracking-wide text-neon-red neon-text neon-red-text">
+        <h3
+          id={titleId}
+          ref={titleRef}
+          tabIndex={-1}
+          className="mb-1 font-display text-2xl uppercase tracking-wide text-neon-red neon-text neon-red-text outline-none"
+        >
           Dettagli Ordine Consolidato
         </h3>
         <p className="mb-6 text-sm text-ink-muted">
@@ -119,7 +147,7 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
         </p>
 
         {/* Scrollable content */}
-        <div className="max-h-[60vh] space-y-4 overflow-y-auto pr-2">
+        <div ref={listRef} className="max-h-[60vh] space-y-4 overflow-y-auto pr-2">
           {individualOrders.map((order) => (
             <div
               key={order.id}
@@ -131,8 +159,9 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                   {order.customerName}
                 </h4>
                 <button
+                  data-remove-order
                   onClick={() => handleRemoveOrder(order)}
-                  className="rounded-md p-2 text-neon-red transition-all hover:scale-110 hover:bg-neon-red/10 active:scale-95"
+                  className="rounded-md p-2 text-neon-red transition-all hover:scale-110 hover:bg-neon-red/10 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
                   aria-label="Rimuovi ordine"
                   title="Rimuovi ordine dall'ordine consolidato"
                 >

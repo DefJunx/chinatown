@@ -132,6 +132,8 @@ export function Header({ showCart = false }: HeaderProps) {
             {/* Cart Button */}
             {showCart && (
               <button
+                type="button"
+                data-cart-trigger
                 onClick={() => setIsCartOpen(true)}
                 className={`relative rounded-full border border-neon-red/50 bg-surface p-3 text-neon-red transition-all duration-200 hover:scale-110 hover:shadow-neon-red ${
                   shouldAnimate ? "animate-wiggle" : ""

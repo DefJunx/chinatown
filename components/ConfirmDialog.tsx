@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useId, useRef } from "react";
 import { AlertTriangle } from "lucide-react";
 import { Modal } from "./ui/Modal";
 import { Button } from "./ui/Button";
@@ -36,6 +36,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   variant = "warning",
 }) => {
   const styles = variantStyles[variant];
+  const titleId = useId();
+  const messageId = useId();
+  // The safest action gets focus: cancelling never destroys anything
+  const cancelRef = useRef<HTMLButtonElement>(null);
 
   const handleConfirm = () => {
     onConfirm();
@@ -43,21 +47,38 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      role="alertdialog"
+      labelledBy={titleId}
+      describedBy={messageId}
+      initialFocusRef={cancelRef}
+    >
       <div className="mb-6 flex items-start gap-4">
         <div className={`rounded-full ${styles.bg} p-3 animate-bounce-in`}>
           <AlertTriangle size={24} className={`${styles.icon} animate-wiggle`} />
         </div>
         <div className="flex-1 pt-1">
-          <h3 className="font-display text-xl uppercase tracking-wide text-ink">
+          <h3
+            id={titleId}
+            className="font-display text-xl uppercase tracking-wide text-ink"
+          >
             {title}
           </h3>
-          <p className="mt-2 text-ink-muted">{message}</p>
+          <p id={messageId} className="mt-2 text-ink-muted">
+            {message}
+          </p>
         </div>
       </div>
 
       <div className="flex gap-3">
-        <Button variant="ghost" fullWidth onClick={onClose}>
+        <Button
+          ref={cancelRef}
+          variant="ghost"
+          fullWidth
+          onClick={onClose}
+        >
           {cancelText}
         </Button>
         <Button variant={styles.button} fullWidth onClick={handleConfirm}>
