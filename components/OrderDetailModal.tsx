@@ -1,10 +1,7 @@
 "use client";
 
-import React, { useEffect, useId, useMemo, useRef } from "react";
+import React, { useId, useMemo, useRef } from "react";
 import { Trash2 } from "lucide-react";
-import { db } from "@/lib/instant";
-import { removeOrder } from "@/lib/orders";
-import { toast } from "sonner";
 import type { Order, ConsolidatedOrder } from "@/types";
 import { Modal } from "./ui/Modal";
 import { Button } from "./ui/Button";
@@ -15,6 +12,10 @@ interface OrderDetailModalProps {
   consolidatedOrderId: string;
   allConsolidatedOrders: ConsolidatedOrder[];
   allOrders: Order[];
+  /** Orders whose Remove is in progress: a second click on them does nothing */
+  removingIds: ReadonlySet<string>;
+  onRemove: (order: Order, index: number) => void;
+  onDelete: (order: Order, index: number) => void;
 }
 
 export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
@@ -23,12 +24,12 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
   consolidatedOrderId,
   allConsolidatedOrders,
   allOrders,
+  removingIds,
+  onRemove,
+  onDelete,
 }) => {
   const titleId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
-  // Row position of a removed order, so focus can move to the next one
-  const pendingFocusRef = useRef<number | null>(null);
   // Find consolidated order from real-time data
   const consolidatedOrder = useMemo(() => {
     return allConsolidatedOrders.find((co) => co.id === consolidatedOrderId);
@@ -41,43 +42,6 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
       consolidatedOrder.orderIds.includes(order.id)
     );
   }, [consolidatedOrder, allOrders]);
-
-  // The removed row unmounts with its button: move focus once the list has updated
-  useEffect(() => {
-    const index = pendingFocusRef.current;
-    if (index === null) return;
-    pendingFocusRef.current = null;
-    const buttons = listRef.current?.querySelectorAll<HTMLElement>("[data-remove-order]") ?? [];
-    const target = buttons[Math.min(index, buttons.length - 1)] ?? titleRef.current;
-    target?.focus({ preventScroll: true });
-  }, [individualOrders]);
-
-  const handleRemoveOrder = async (order: Order) => {
-    if (!consolidatedOrder) return;
-    pendingFocusRef.current = individualOrders.findIndex((o) => o.id === order.id);
-
-    try {
-      // Reads the current records, then writes both in one transaction
-      const result = await removeOrder(db, order.id);
-
-      if (result.status === "missing") {
-        pendingFocusRef.current = null;
-        toast.error("Quest'ordine non esiste più.");
-        return;
-      }
-
-      toast.success("Ordine rimosso dall'ordine consolidato");
-
-      // Close modal if consolidated order was deleted
-      if (result.consolidatedDeleted) {
-        onClose();
-      }
-    } catch (error) {
-      console.error("Failed to remove order from consolidated order:", error);
-      pendingFocusRef.current = null;
-      toast.error("Impossibile rimuovere l'ordine. Riprova.");
-    }
-  };
 
   if (!consolidatedOrder) return null;
 
@@ -94,6 +58,7 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
           id={titleId}
           ref={titleRef}
           tabIndex={-1}
+          data-focus-heading="detail"
           className="mb-1 font-display text-2xl uppercase tracking-wide text-neon-red neon-text neon-red-text outline-none"
         >
           Dettagli Ordine Consolidato
@@ -104,26 +69,47 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
         </p>
 
         {/* Scrollable content */}
-        <div ref={listRef} className="max-h-[60vh] space-y-4 overflow-y-auto pr-2">
-          {individualOrders.map((order) => (
+        <div
+          data-order-scope="detail"
+          className="max-h-[60vh] space-y-4 overflow-y-auto pr-2"
+        >
+          {individualOrders.map((order, index) => (
             <div
               key={order.id}
+              data-order-id={order.id}
               className="rounded-lg border border-border bg-surface-raised p-4"
             >
-              {/* Customer Name as Heading with Remove Button */}
-              <div className="mb-2 flex items-center justify-between">
+              {/* Customer Name as Heading with the Remove and Delete buttons */}
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-lg font-bold text-ink">
                   {order.customerName}
                 </h4>
-                <button
-                  data-remove-order
-                  onClick={() => handleRemoveOrder(order)}
-                  className="rounded-md p-2 text-neon-red transition-all hover:scale-110 hover:bg-neon-red/10 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
-                  aria-label="Rimuovi ordine"
-                  title="Rimuovi ordine dall'ordine consolidato"
-                >
-                  <Trash2 size={18} />
-                </button>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="min-h-[44px]"
+                    data-action="remove"
+                    aria-disabled={removingIds.has(order.id) || undefined}
+                    aria-label={`Rimetti in attesa l'ordine di ${order.customerName}`}
+                    onClick={() => {
+                      if (!removingIds.has(order.id)) onRemove(order, index);
+                    }}
+                  >
+                    Rimetti in attesa
+                  </Button>
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    className="min-h-[44px]"
+                    data-action="delete"
+                    aria-label={`Elimina ordine di ${order.customerName}`}
+                    onClick={() => onDelete(order, index)}
+                  >
+                    <Trash2 size={18} aria-hidden="true" />
+                    Elimina
+                  </Button>
+                </div>
               </div>
               {order.customerPhone && (
                 <p className="mb-3 text-sm text-ink-muted">
@@ -182,4 +168,3 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
     </Modal>
   );
 };
-
