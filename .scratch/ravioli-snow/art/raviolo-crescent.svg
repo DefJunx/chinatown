@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48">
+  <defs>
+    <linearGradient id="crescent-dough" x1=".25" y1=".1" x2=".65" y2="1">
+      <stop stop-color="#fff9e7"/>
+      <stop offset=".55" stop-color="#f0e2c4"/>
+      <stop offset="1" stop-color="#cca27a"/>
+    </linearGradient>
+    <linearGradient id="crescent-edge" x2="0" y2="1">
+      <stop stop-color="#ffeac1"/>
+      <stop offset="1" stop-color="#e0af82"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#crescent-edge)" d="M1 39L4 29Q3 24 9 22Q7 16 15 15Q14 8 23 9Q25 1 32 5Q39-1 43 7Q51 5 52 13Q59 13 58 21Q64 23 61 30L63 39Q61 46 52 48H12Q3 46 1 39Z"/>
+  <path fill="url(#crescent-dough)" d="M4 39Q8 31 12 24Q19 11 32 10Q46 10 53 25L60 39Q58 44 51 46H13Q6 44 4 39Z"/>
+  <path fill="#fffdf0" opacity=".5" d="M11 33Q16 19 28 16Q33 16 28 20Q18 24 15 35Z"/>
+  <path d="M5 36Q10 30 14 22Q21 10 32 10Q44 9 52 24L59 36" fill="none" stroke="#b99470" stroke-width="2.1" stroke-linecap="round"/>
+  <g fill="none" stroke="#b99470" stroke-width="2.2" stroke-linecap="round">
+    <path d="M10 24L15 26"/>
+    <path d="M16 16L21 20"/>
+    <path d="M25 10L28 16"/>
+    <path d="M35 8L35 14"/>
+    <path d="M45 13L42 18"/>
+    <path d="M53 22L48 25"/>
+  </g>
+  <path d="M15 42Q32 46 49 41" fill="none" stroke="#fff0cd" stroke-width="1.8" stroke-linecap="round" opacity=".65"/>
+</svg>

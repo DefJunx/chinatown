@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48">
+  <defs>
+    <linearGradient id="grilled-dough" x1=".2" y1="0" x2=".7" y2="1">
+      <stop stop-color="#fff8e4"/>
+      <stop offset=".52" stop-color="#eee0bf"/>
+      <stop offset="1" stop-color="#cfaa79"/>
+    </linearGradient>
+    <linearGradient id="grilled-sear" x2="0" y2="1">
+      <stop stop-color="#efb653"/>
+      <stop offset=".48" stop-color="#c97a2e"/>
+      <stop offset="1" stop-color="#8d451e"/>
+    </linearGradient>
+  </defs>
+  <path fill="#edbd8a" d="M1 34Q2 22 10 16L15 10Q17 7 21 9L26 4Q29 2 32 6L38 2Q42 1 44 7Q50 4 53 12L57 19Q63 25 63 36L59 44Q56 48 50 48H12Q4 47 1 40Z"/>
+  <path fill="url(#grilled-dough)" d="M3 34Q4 23 12 18L17 11 22 12 28 6 32 9 39 5Q42 4 43 10Q49 8 51 14L55 21Q61 27 61 36L55 42H10Z"/>
+  <path fill="#fffbed" opacity=".55" d="M9 29Q13 20 23 17L21 24Q15 27 12 34Z"/>
+  <g fill="none" stroke="#b6946e" stroke-width="2.3" stroke-linecap="round">
+    <path d="M21 13Q17 21 19 29"/>
+    <path d="M31 10Q27 21 30 30"/>
+    <path d="M42 11Q38 22 42 30"/>
+    <path d="M51 17Q48 24 51 30"/>
+  </g>
+  <path fill="url(#grilled-sear)" d="M2 34Q16 38 31 35T62 34L61 41Q59 46 51 48H12Q5 47 2 41Z"/>
+  <path d="M5 35Q17 39 32 36T59 35" fill="none" stroke="#ffd58a" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M12 42L19 43M27 41L36 42M45 42L52 40" fill="none" stroke="#7e3e1d" stroke-width="2.6" stroke-linecap="round" opacity=".65"/>
+</svg>
