@@ -130,6 +130,13 @@ export default function OrderHistoryPage() {
                 </div>
               </div>
 
+              {getDisplayStatus(order) === "pending" && (
+                <p className="mb-4 text-sm text-ink-muted">
+                  Paga di persona l&apos;organizzatore: il tuo ordine entra
+                  nell&apos;ordine di gruppo solo dopo il pagamento.
+                </p>
+              )}
+
               <div className="rounded-lg border border-border bg-surface-raised p-4">
                 <h3 className="mb-2 font-semibold uppercase tracking-wide text-ink-muted">Piatti:</h3>
                 <ul className="space-y-1">

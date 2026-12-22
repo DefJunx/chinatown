@@ -75,8 +75,8 @@ function CustomerLayoutContent({ children }: { children: React.ReactNode }) {
       {/* Footer */}
       <Footer />
 
-      {/* Cart Sidebar */}
-      {allowOrdering && <MiniCart />}
+      {/* Cart Sidebar: always mounted so a confirmation survives ordering closing */}
+      <MiniCart canOrder={allowOrdering} />
 
       {/* Admin Floating Button */}
       <AdminFloatingButton />

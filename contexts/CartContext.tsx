@@ -14,7 +14,8 @@ interface CartContextType {
   addItem: (item: MenuItem) => void;
   removeItem: (itemId: string) => void;
   updateQuantity: (itemId: string, quantity: number) => void;
-  clearCart: () => void;
+  /** Takes a sent order out of the cart, keeping dishes added while it was sending. */
+  removeSentItems: (sent: Pick<CartItem, "id" | "quantity">[]) => void;
   totalItems: number;
   totalPrice: number;
   isCartOpen: boolean;
@@ -94,8 +95,16 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
     );
   };
 
-  const clearCart = () => {
-    setItems([]);
+  const removeSentItems: CartContextType["removeSentItems"] = (sent) => {
+    setItems((currentItems: CartItem[]) =>
+      currentItems
+        .map((i: CartItem) => ({
+          ...i,
+          quantity:
+            i.quantity - (sent.find((s) => s.id === i.id)?.quantity ?? 0),
+        }))
+        .filter((i: CartItem) => i.quantity > 0)
+    );
   };
 
   const totalItems = items.reduce(
@@ -112,7 +121,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
     addItem,
     removeItem,
     updateQuantity,
-    clearCart,
+    removeSentItems,
     totalItems,
     totalPrice,
     isCartOpen,

@@ -94,8 +94,9 @@ china-menu/
 │   ├── DishCard.tsx
 │   ├── MenuGrid.tsx
 │   ├── SearchBar.tsx
-│   ├── MiniCart.tsx
-│   ├── OrderForm.tsx
+│   ├── MiniCart.tsx      # Cart drawer and checkout
+│   ├── CartCheckoutFields.tsx
+│   ├── OrderConfirmation.tsx
 │   └── AdminOrderList.tsx
 ├── contexts/
 │   └── CartContext.tsx   # Shopping cart state
