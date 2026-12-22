@@ -48,7 +48,7 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
   const glyph = categoryGlyph[item.category] ?? "菜";
 
   return (
-    <div className="group relative animate-fade-in-up overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-neon-red/50 hover:shadow-neon-red">
+    <div data-dish-card className="group relative animate-fade-in-up overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-neon-red/50 hover:shadow-neon-red">
       {/* Neon top accent */}
       <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-neon-red to-transparent opacity-40 transition-opacity group-hover:opacity-100" />
       {/* Decorative brush glyph watermark */}

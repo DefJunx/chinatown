@@ -3,13 +3,19 @@
 import React, { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { MenuGrid } from "@/components/MenuGrid";
-import { db } from "@/lib/instant";
+import { db, type SystemSettings } from "@/lib/instant";
 import { toast } from "sonner";
+import { RavioliSnow } from "@/components/RavioliSnow";
+import { RavioliToggle } from "@/components/RavioliToggle";
+import { useRavioliPreference } from "@/lib/ravioli-preference";
+import { REDUCED_MOTION_QUERY, useMediaQuery } from "@/lib/use-media-query";
 
 export default function HomePage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { data, isLoading } = db.useQuery({ systemSettings: {} });
+  const prefersReducedMotion = useMediaQuery(REDUCED_MOTION_QUERY);
+  const [ravioliOn, setRavioliOn] = useRavioliPreference();
 
   // Check for unauthorized access redirect
   useEffect(() => {
@@ -38,6 +44,19 @@ export default function HomePage() {
     ? (data.systemSettings[0] as any).allowOrdering ?? true
     : true;
 
+  // Admin switch (default on) and reduced motion both turn Ravioli Snow and its button off.
+  const showRavioliSetting =
+    data?.systemSettings && data.systemSettings.length > 0
+      ? (data.systemSettings[0] as SystemSettings).showRavioliSnow ?? true
+      : true;
+  const ravioliAvailable = showRavioliSetting && !prefersReducedMotion;
+  const ravioliUi = ravioliAvailable ? (
+    <>
+      {ravioliOn && <RavioliSnow />}
+      <RavioliToggle enabled={ravioliOn} onToggle={() => setRavioliOn(!ravioliOn)} />
+    </>
+  ) : null;
+
   if (!allowOrdering) {
     return (
       <div className="relative flex min-h-[60vh] flex-col items-center justify-center text-center">
@@ -56,6 +75,7 @@ export default function HomePage() {
             Ci scusiamo per il disagio. Torneremo presto con nuovi sapori!
           </p>
         </div>
+        {ravioliUi}
       </div>
     );
   }
@@ -63,6 +83,7 @@ export default function HomePage() {
   return (
     <div>
       <MenuGrid />
+      {ravioliUi}
     </div>
   );
 }

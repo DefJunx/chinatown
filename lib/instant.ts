@@ -5,6 +5,8 @@ export interface SystemSettings {
   id: string;
   allowAdminRegistration: boolean;
   allowOrdering: boolean;
+  /** Missing on older records: treat as true. */
+  showRavioliSnow?: boolean;
   updatedAt: number;
 }
 

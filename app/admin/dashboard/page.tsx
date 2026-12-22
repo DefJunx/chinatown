@@ -16,6 +16,8 @@ export default function AdminDashboardPage() {
   const [allowOrdering, setAllowOrdering] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [isSavingOrdering, setIsSavingOrdering] = useState(false);
+  const [showRavioliSnow, setShowRavioliSnow] = useState(true);
+  const [isSavingRavioli, setIsSavingRavioli] = useState(false);
   const [settingsId, setSettingsId] = useState<string | null>(null);
 
   // Load current settings
@@ -24,6 +26,7 @@ export default function AdminDashboardPage() {
       const settings = data.systemSettings[0] as any;
       setAllowAdminRegistration(settings.allowAdminRegistration ?? false);
       setAllowOrdering(settings.allowOrdering ?? true);
+      setShowRavioliSnow(settings.showRavioliSnow ?? true);
       setSettingsId(settings.id);
     }
   }, [data]);
@@ -40,6 +43,7 @@ export default function AdminDashboardPage() {
         db.tx.systemSettings[targetId].update({
           allowAdminRegistration: newValue,
           allowOrdering: allowOrdering,
+          showRavioliSnow: showRavioliSnow,
           updatedAt: Date.now(),
         }),
       ]);
@@ -75,6 +79,7 @@ export default function AdminDashboardPage() {
         db.tx.systemSettings[targetId].update({
           allowAdminRegistration: allowAdminRegistration,
           allowOrdering: newValue,
+          showRavioliSnow: showRavioliSnow,
           updatedAt: Date.now(),
         }),
       ]);
@@ -95,6 +100,48 @@ export default function AdminDashboardPage() {
       toast.error("Impossibile aggiornare le impostazioni. Riprova.");
     } finally {
       setIsSavingOrdering(false);
+    }
+  };
+
+  const handleToggleRavioliSnow = async () => {
+    setIsSavingRavioli(true);
+    const newValue = !showRavioliSnow;
+
+    try {
+      if (settingsId) {
+        // Only this field and the timestamp change
+        await db.transact([
+          db.tx.systemSettings[settingsId].update({
+            showRavioliSnow: newValue,
+            updatedAt: Date.now(),
+          }),
+        ]);
+      } else {
+        // No settings record yet: create it with the current values of the other fields
+        const targetId = id();
+        await db.transact([
+          db.tx.systemSettings[targetId].update({
+            allowAdminRegistration: allowAdminRegistration,
+            allowOrdering: allowOrdering,
+            showRavioliSnow: newValue,
+            updatedAt: Date.now(),
+          }),
+        ]);
+        setSettingsId(targetId);
+      }
+
+      setShowRavioliSnow(newValue);
+
+      toast.success(
+        newValue
+          ? "Pioggia di ravioli abilitata"
+          : "Pioggia di ravioli disabilitata"
+      );
+    } catch (err) {
+      console.error("Failed to update settings:", err);
+      toast.error("Impossibile aggiornare le impostazioni. Riprova.");
+    } finally {
+      setIsSavingRavioli(false);
     }
   };
 
@@ -149,6 +196,25 @@ export default function AdminDashboardPage() {
             disabled={isSavingOrdering}
             accent="jade"
             label="Consenti Ordinazioni"
+          />
+        </div>
+
+        {/* Ravioli Snow Toggle */}
+        <div className="mt-6 flex items-center justify-between gap-4 border-t border-border pt-6">
+          <div className="flex-1">
+            <h3 className="font-semibold text-ink">
+              Pioggia di Ravioli
+            </h3>
+            <p className="text-sm text-ink-muted">
+              Mostra una pioggia decorativa di ravioli che cade sul menu e si posa sulle card dei piatti. Quando disabilitata, non viene mostrata a nessun visitatore.
+            </p>
+          </div>
+          <Toggle
+            checked={showRavioliSnow}
+            onChange={handleToggleRavioliSnow}
+            disabled={isSavingRavioli}
+            accent="red"
+            label="Pioggia di Ravioli"
           />
         </div>
 

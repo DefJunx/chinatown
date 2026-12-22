@@ -114,6 +114,12 @@ When items are added to cart:
 - Icon container bounces in
 - Buttons scale on interaction
 
+## 🍥 Ravioli Snow (menu page)
+
+- Decorative ravioli (`components/RavioliSnow.tsx`, rules in `lib/ravioli-snow.ts`) fall behind the dish cards and sometimes perch on a card's top edge for 3-8s before tipping off
+- One requestAnimationFrame loop writes transforms directly; pauses while the tab is hidden
+- Disabled by the admin switch "Pioggia di Ravioli", by the visitor button (bottom-left, remembered in localStorage), and under `prefers-reduced-motion: reduce`
+
 ## 🎭 Interactive Effects
 
 All interactive elements now have:
