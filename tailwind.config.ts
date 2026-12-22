@@ -61,6 +61,7 @@ const config: Config = {
         "flicker": "flicker 1.6s ease-in-out 1",
         "glow-pulse": "glowPulse 3s ease-in-out infinite",
         "plus-one": "plusOne 0.7s ease-out forwards",
+        "minus-one": "minusOne 0.7s ease-out forwards",
       },
       keyframes: {
         slideIn: {
@@ -128,6 +129,12 @@ const config: Config = {
           "0%": { opacity: "0", transform: "translateY(6px)" },
           "20%": { opacity: "1", transform: "translateY(0)" },
           "100%": { opacity: "0", transform: "translateY(-14px)" },
+        },
+        // Short "−1" falling towards it when a dish is taken out
+        minusOne: {
+          "0%": { opacity: "0", transform: "translateY(-14px)" },
+          "20%": { opacity: "1", transform: "translateY(-8px)" },
+          "100%": { opacity: "0", transform: "translateY(6px)" },
         },
         // Breathing glow for accents
         glowPulse: {

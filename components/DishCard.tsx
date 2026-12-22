@@ -27,9 +27,9 @@ const controlBase =
 export const DishCard: React.FC<DishCardProps> = ({ item }) => {
   const { items, addItem, updateQuantity, isHydrated } = useCart();
   const addButtonRef = useRef<HTMLButtonElement>(null);
-  // Bumped on every user add/remove: keys the count bounce and the "+1" flash
-  // so they only play for interactions, not for the cart loaded on page load.
-  const [tick, setTick] = useState(0);
+  // Last user add or remove. The tick keys the count bounce and the "+1" / "−1"
+  // flash so they only play for interactions, not for the cart loaded on page load.
+  const [change, setChange] = useState({ tick: 0, added: true });
   const [announcement, setAnnouncement] = useState("");
 
   const quantity = isHydrated
@@ -39,7 +39,7 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
 
   const handleAdd = () => {
     addItem(item);
-    setTick((t) => t + 1);
+    setChange(({ tick }) => ({ tick: tick + 1, added: true }));
     setAnnouncement(`${item.name}: ${quantity + 1} nel carrello`);
   };
 
@@ -48,7 +48,7 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
     // The minus button unmounts at zero: move focus to the add button first.
     if (next <= 0) addButtonRef.current?.focus();
     updateQuantity(item.id, next);
-    setTick((t) => t + 1);
+    setChange(({ tick }) => ({ tick: tick + 1, added: false }));
     setAnnouncement(
       next > 0
         ? `${item.name}: ${next} nel carrello`
@@ -107,13 +107,17 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
             )}
             <div className="relative">
               {/* Decorative feedback, not announced: the live region below covers it */}
-              {tick > 0 && (
+              {change.tick > 0 && (
                 <span
-                  key={`plus-${tick}`}
+                  key={`change-${change.tick}`}
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-5 right-3 font-display text-base text-jade opacity-0 motion-safe:animate-plus-one"
+                  className={`pointer-events-none absolute -top-5 right-3 font-display text-base opacity-0 ${
+                    change.added
+                      ? "text-jade motion-safe:animate-plus-one"
+                      : "text-neon-red motion-safe:animate-minus-one"
+                  }`}
                 >
-                  +1
+                  {change.added ? "+1" : "−1"}
                 </span>
               )}
               <button
@@ -130,9 +134,9 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
                 {inCart ? (
                   <>
                     <span
-                      key={`count-${tick}`}
+                      key={`count-${change.tick}`}
                       aria-hidden="true"
-                      className={`text-lg tabular-nums leading-none ${tick > 0 ? "motion-safe:animate-cart-badge-bounce" : ""}`}
+                      className={`text-lg tabular-nums leading-none ${change.tick > 0 ? "motion-safe:animate-cart-badge-bounce" : ""}`}
                     >
                       {quantity}
                     </span>

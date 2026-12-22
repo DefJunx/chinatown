@@ -301,7 +301,7 @@ Dialogs scale in from 90% over 300ms. The cart slides in from the right over 300
 The most animated component, and the closest to the intended feel.
 - **Structure:** a square photo above the dish name, a gold price and an outlined red add button, with a faint brush character in the corner. Below 640px it is a compact row: a 104px square photo at the left, and the name, gold price and add controls at the right.
 - **Hover:** the card rises 2px, gains a red border and halo, its name turns red and the photo zooms to 105% over 500ms.
-- **Adding:** every tap adds one dish; the button is never locked. Once a dish is in the cart, a 40px minus button appears to the left of the add button, which keeps its place. The add button then shows the count, which bounces, with a short "+1" rising above it. Screen readers hear the new count. On the narrowest phones (up to 360px) these controls drop under the price.
+- **Adding:** every tap adds one dish; the button is never locked. Once a dish is in the cart, a 40px minus button appears to the left of the add button, which keeps its place. The add button then shows the count, which bounces, with a short jade "+1" rising above it. Taking one out shows a red "−1" falling instead. Screen readers hear the new count. On the narrowest phones (up to 360px) these controls drop under the price.
 
 ### Ravioli Snow
 The signature element. Small dumplings, 22-32px wide, fall over the menu page with a gentle sway and tilt.
