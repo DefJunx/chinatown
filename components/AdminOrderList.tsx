@@ -1,15 +1,41 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
-import { db, id } from "@/lib/instant";
+import React, { useState, useMemo, useEffect, useRef } from "react";
+import { db } from "@/lib/instant";
 import type { Order } from "@/types";
 import { Copy, Eye, LogOut, MessageCircle, CheckCircle2, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { markOrderPaid, deleteOrder, removeOrder, isToday, NOT_TODAY_REFUSAL } from "@/lib/orders";
+import { captureRow, useRowFocus, type RowFocusTarget } from "@/lib/use-row-focus";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { OrderDetailModal } from "./OrderDetailModal";
 import { Button } from "./ui/Button";
 import { Badge } from "./ui/Badge";
+
+/** Where a row's control was: the dashboard's pending list, or the details of a Consolidated Order. */
+type FocusScope = "pending" | "detail";
+
+/** The Order the delete dialog is about. Kept as a snapshot, so the dialog survives the row going. */
+interface DeleteTarget {
+  orderId: string;
+  customerName: string;
+  totalPrice: number;
+  /** Paid means the Order has left "pending" */
+  paid: boolean;
+  /** The Elimina control it was opened from, and the Orders either side of it */
+  captured: RowFocusTarget;
+}
+
+const isPaid = (order: Order) => order.status !== "pending";
+
+const deleteMessage = (target: DeleteTarget) => {
+  const amount = `€${target.totalPrice.toFixed(2)}`;
+  const base = `Stai per eliminare l'ordine di ${target.customerName} da ${amount}. Non potrai recuperarlo.`;
+  return target.paid
+    ? `${base} Ricordati di restituire ${amount} a ${target.customerName}. Se hai già inviato la lista al ristorante, avvisali.`
+    : base;
+};
 
 export const AdminOrderList: React.FC = () => {
   const router = useRouter();
@@ -23,21 +49,57 @@ export const AdminOrderList: React.FC = () => {
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [showOrderDetailModal, setShowOrderDetailModal] = useState(false);
   const [selectedConsolidatedOrder, setSelectedConsolidatedOrder] = useState<any | null>(null);
+  // The delete dialog lives here, not in the details modal, so it survives the
+  // Order's row or the whole Consolidated Order going while it is open
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  // Orders whose Remove is in progress. The ref blocks a second click before the state renders.
+  const removingRef = useRef(new Set<string>());
+  const [removingIds, setRemovingIds] = useState<ReadonlySet<string>>(() => new Set());
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
-  // Helper function to check if a date is today
-  const isToday = (timestamp: number) => {
-    const today = new Date();
-    const date = new Date(timestamp);
-    return (
-      date.getDate() === today.getDate() &&
-      date.getMonth() === today.getMonth() &&
-      date.getFullYear() === today.getFullYear()
-    );
-  };
+  const consolidatedHeading = () => document.getElementById("consolidated-orders-heading");
+
+  // Focus once a row has gone: the next Order's control in its list, then the previous one's, then the heading
+  const rowFocus = useRowFocus({
+    controlFor: (orderId, key) => {
+      const [scope, action] = key.split(":");
+      return document.querySelector<HTMLElement>(
+        `[data-order-scope="${scope}"] [data-order-id="${CSS.escape(orderId)}"] [data-action="${action}"]`
+      );
+    },
+    headingFor: (key) => {
+      if (key.startsWith("pending:")) return document.getElementById("pending-orders-heading");
+      // The details' own heading only while they still list Orders; else the section heading behind them
+      const listed = document.querySelector('[data-order-scope="detail"] [data-order-id]');
+      return (listed ? document.querySelector<HTMLElement>('[data-focus-heading="detail"]') : null) ?? consolidatedHeading();
+    },
+    blocked: deleteOpen,
+  });
+
+  // The Consolidated Order the details show. It vanishes at once when its last Order is
+  // Deleted or Removed, and comes back if the write fails, so the last one seen is kept.
+  const liveDetail = (data?.consolidatedOrders ?? []).find(
+    (co) => co.id === selectedConsolidatedOrder?.id
+  );
+  useEffect(() => {
+    if (liveDetail && liveDetail !== selectedConsolidatedOrder) setSelectedConsolidatedOrder(liveDetail);
+  }, [liveDetail, selectedConsolidatedOrder]);
+
+  // The details stay open while a Delete or Remove is in progress, whatever it does to the Consolidated Order
+  const detailBusy = deleting || removingIds.size > 0;
+
+  // The details modal closes when its Consolidated Order has gone, however that happened
+  useEffect(() => {
+    if (data && showOrderDetailModal && selectedConsolidatedOrder && !liveDetail && !detailBusy) {
+      setShowOrderDetailModal(false);
+      setSelectedConsolidatedOrder(null);
+    }
+  }, [data, showOrderDetailModal, selectedConsolidatedOrder, liveDetail, detailBusy]);
 
   // Group orders by status and filter for today only
   const ordersByStatus = useMemo(() => {
@@ -57,81 +119,16 @@ export const AdminOrderList: React.FC = () => {
 
   const handleMarkAsPaid = async (order: Order) => {
     try {
-      const consolidatedOrders = (data?.consolidatedOrders || []) as any[];
-      const todayConsolidated = consolidatedOrders.filter((o) =>
-        isToday(o.createdAt) && o.status === "pending"
-      );
+      // Reads the current records, so a deleted or already paid Order is not written again
+      const result = await markOrderPaid(db, order.id, user?.id || "unknown");
 
-      // Find the most recent pending consolidated order, or create a new one
-      let targetConsolidatedOrder = todayConsolidated.length > 0
-        ? todayConsolidated.sort((a, b) => b.createdAt - a.createdAt)[0]
-        : null;
-
-      if (targetConsolidatedOrder) {
-        // Add order to existing consolidated order
-        const updatedItemsMap = { ...targetConsolidatedOrder.items };
-        let updatedTotalPrice = targetConsolidatedOrder.totalPrice;
-
-        order.items.forEach((item) => {
-          if (updatedItemsMap[item.id]) {
-            updatedItemsMap[item.id].quantity += item.quantity;
-          } else {
-            updatedItemsMap[item.id] = {
-              name: item.name,
-              quantity: item.quantity,
-              price: item.price,
-            };
-          }
-        });
-        updatedTotalPrice += order.totalPrice;
-
-        // Sum forks and chopsticks
-        const updatedForks = (targetConsolidatedOrder.forks || 0) + (order.forks || 0);
-        const updatedChopsticks = (targetConsolidatedOrder.chopsticks || 0) + (order.chopsticks || 0);
-
-        await db.transact([
-          db.tx.consolidatedOrders[targetConsolidatedOrder.id].update({
-            orderIds: [...targetConsolidatedOrder.orderIds, order.id],
-            items: updatedItemsMap,
-            totalPrice: updatedTotalPrice,
-            forks: updatedForks,
-            chopsticks: updatedChopsticks,
-          }),
-          db.tx.orders[order.id].update({ status: "consolidated" }),
-        ]);
-
+      if (result.status === "missing") {
+        toast.error("Quest'ordine non esiste più.");
+      } else if (result.status === "already-paid") {
+        toast.error("Quest'ordine è già stato pagato.");
+      } else if (result.addedToExisting) {
         toast.success("Ordine aggiunto all'ordine consolidato!");
       } else {
-        // Create new consolidated order
-        const itemsMap: {
-          [key: string]: { name: string; quantity: number; price: number };
-        } = {};
-        let totalPrice = 0;
-
-        order.items.forEach((item) => {
-          itemsMap[item.id] = {
-            name: item.name,
-            quantity: item.quantity,
-            price: item.price,
-          };
-          totalPrice += item.price * item.quantity;
-        });
-
-        const consolidatedId = id();
-        await db.transact([
-          db.tx.consolidatedOrders[consolidatedId].update({
-            orderIds: [order.id],
-            items: itemsMap,
-            totalPrice,
-            status: "pending",
-            createdAt: Date.now(),
-            adminId: user?.id || "unknown",
-            forks: order.forks || 0,
-            chopsticks: order.chopsticks || 0,
-          }),
-          db.tx.orders[order.id].update({ status: "consolidated" }),
-        ]);
-
         toast.success("Ordine marcato come pagato e aggiunto a un nuovo ordine consolidato!");
       }
     } catch (err) {
@@ -242,6 +239,89 @@ export const AdminOrderList: React.FC = () => {
     setSelectedConsolidatedOrder(null);
   };
 
+  // orderIds: the Orders the list shows, in order, for the neighbours focus can move to
+  const openDelete = (order: Order, scope: FocusScope, orderIds: string[]) => {
+    setDeleteTarget({
+      orderId: order.id,
+      customerName: order.customerName,
+      totalPrice: order.totalPrice,
+      paid: isPaid(order),
+      captured: captureRow(order.id, orderIds, `${scope}:delete`),
+    });
+    setDeleteOpen(true);
+  };
+
+  const closeDelete = (target: DeleteTarget) => {
+    rowFocus.expect(target.captured);
+    setDeleteOpen(false);
+  };
+
+  const confirmDelete = async () => {
+    const target = deleteTarget;
+    if (!target) return;
+    setDeleting(true);
+    try {
+      // Checks and erases from one read. Refuses when the paid status is no
+      // longer what the dialog showed, so the reminders can be updated first.
+      const result = await deleteOrder(
+        db,
+        target.orderId,
+        (current) => isToday(current.createdAt) && isPaid(current) === target.paid,
+      );
+
+      if (result.status === "refused") {
+        if (!isToday(result.order.createdAt)) {
+          toast.error(NOT_TODAY_REFUSAL);
+          closeDelete(target);
+          return;
+        }
+        // Paid status changed while the dialog was open: show the new reminders, erase nothing
+        setDeleteTarget({
+          ...target,
+          customerName: result.order.customerName,
+          totalPrice: result.order.totalPrice,
+          paid: isPaid(result.order),
+        });
+        return;
+      }
+
+      // "missing" means it was already gone: treated as Deleted
+      toast.success("Ordine eliminato.");
+      closeDelete(target);
+    } catch (err) {
+      console.error("Failed to delete order:", err);
+      toast.error("Impossibile eliminare l'ordine. Riprova.");
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const handleRemoveOrder = async (order: Order, orderIds: string[]) => {
+    // A second click while this Remove is in progress does nothing
+    if (removingRef.current.has(order.id)) return;
+    // Neighbours are taken now, before the row moves
+    const captured = captureRow(order.id, orderIds, "detail:remove");
+    removingRef.current.add(order.id);
+    setRemovingIds(new Set(removingRef.current));
+
+    try {
+      // Reads the current records, then writes both in one transaction
+      const result = await removeOrder(db, order.id);
+      if (result.status === "missing") {
+        toast.error("Quest'ordine non esiste più.");
+      } else {
+        toast.success("Ordine rimosso dall'ordine consolidato");
+      }
+      rowFocus.expect(captured);
+    } catch (error) {
+      console.error("Failed to remove order from consolidated order:", error);
+      toast.error("Impossibile rimuovere l'ordine. Riprova.");
+    } finally {
+      removingRef.current.delete(order.id);
+      setRemovingIds(new Set(removingRef.current));
+    }
+  };
+
   if (!isMounted || isLoading) {
     return <div className="py-8 text-center text-ink-muted animate-pulse">Caricamento ordini...</div>;
   }
@@ -253,6 +333,8 @@ export const AdminOrderList: React.FC = () => {
       </div>
     );
   }
+
+  const pendingIds = ordersByStatus.pending.map((order) => order.id);
 
   return (
     <div className="space-y-6">
@@ -273,7 +355,11 @@ export const AdminOrderList: React.FC = () => {
 
       {/* Pending Orders */}
       <div>
-        <h3 className="mb-4 flex items-center gap-2 font-display text-xl uppercase tracking-wide text-ink">
+        <h3
+          id="pending-orders-heading"
+          tabIndex={-1}
+          className="mb-4 flex items-center gap-2 font-display text-xl uppercase tracking-wide text-ink outline-none"
+        >
           <Badge variant="gold">{ordersByStatus.pending.length}</Badge>
           Ordini di Oggi
         </h3>
@@ -282,12 +368,13 @@ export const AdminOrderList: React.FC = () => {
             Nessun ordine oggi
           </p>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-4" data-order-scope="pending">
             {ordersByStatus.pending.map((order) => (
               <OrderCard
                 key={order.id}
                 order={order}
                 onMarkAsPaid={handleMarkAsPaid}
+                onDelete={(row) => openDelete(row, "pending", pendingIds)}
               />
             ))}
           </div>
@@ -296,7 +383,11 @@ export const AdminOrderList: React.FC = () => {
 
       {/* Consolidated Orders */}
       <div>
-        <h3 className="mb-4 flex items-center gap-2 font-display text-xl uppercase tracking-wide text-ink">
+        <h3
+          id="consolidated-orders-heading"
+          tabIndex={-1}
+          className="mb-4 flex items-center gap-2 font-display text-xl uppercase tracking-wide text-ink outline-none"
+        >
           <Badge variant="jade">{ordersByStatus.consolidated.length}</Badge>
           Ordini Consolidati (Oggi)
         </h3>
@@ -332,14 +423,32 @@ export const AdminOrderList: React.FC = () => {
         variant="danger"
       />
 
+      {/* Delete one Order. Rendered here, not in the details modal, so it outlives the row. */}
+      <ConfirmDialog
+        isOpen={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        onConfirm={confirmDelete}
+        title="Eliminare l'ordine?"
+        message={deleteTarget ? deleteMessage(deleteTarget) : ""}
+        confirmText="Elimina"
+        cancelText="Annulla"
+        variant="danger"
+        pending={deleting}
+        closeOnConfirm={false}
+        fallbackFocus={() => (deleteTarget ? rowFocus.fallback(deleteTarget.captured) : null)}
+      />
+
       {/* Order Detail Modal */}
       {selectedConsolidatedOrder && (
         <OrderDetailModal
           isOpen={showOrderDetailModal}
           onClose={handleCloseOrderDetailModal}
-          consolidatedOrderId={selectedConsolidatedOrder.id}
-          allConsolidatedOrders={(data?.consolidatedOrders || []) as any[]}
+          consolidatedOrder={selectedConsolidatedOrder}
           allOrders={(data?.orders || []) as Order[]}
+          removingIds={removingIds}
+          onRemove={handleRemoveOrder}
+          onDelete={(order, orderIds) => openDelete(order, "detail", orderIds)}
+          fallbackFocus={consolidatedHeading}
         />
       )}
     </div>
@@ -349,14 +458,19 @@ export const AdminOrderList: React.FC = () => {
 interface OrderCardProps {
   order: Order;
   onMarkAsPaid: (order: Order) => void;
+  onDelete: (order: Order) => void;
 }
 
 const OrderCard: React.FC<OrderCardProps> = ({
   order,
   onMarkAsPaid,
+  onDelete,
 }) => {
   return (
-    <div className="rounded-xl border border-border bg-surface transition-all animate-fade-in-up hover:border-neon-red/50 hover:shadow-neon-red">
+    <div
+      data-order-id={order.id}
+      className="rounded-xl border border-border bg-surface transition-all animate-fade-in-up hover:border-neon-red/50 hover:shadow-neon-red"
+    >
       <div className="p-4">
         <div className="mb-3 flex items-start justify-between">
           <div className="flex-1">
@@ -409,10 +523,22 @@ const OrderCard: React.FC<OrderCardProps> = ({
           ) : null}
         </div>
 
-        <Button variant="jade" fullWidth onClick={() => onMarkAsPaid(order)}>
-          <CheckCircle2 size={18} />
-          Segna come Pagato
-        </Button>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <Button variant="jade" fullWidth onClick={() => onMarkAsPaid(order)}>
+            <CheckCircle2 size={18} />
+            Segna come Pagato
+          </Button>
+          <Button
+            variant="danger"
+            className="min-h-[44px] sm:w-auto"
+            data-action="delete"
+            aria-label={`Elimina ordine di ${order.customerName}`}
+            onClick={() => onDelete(order)}
+          >
+            <Trash2 size={18} aria-hidden="true" />
+            Elimina
+          </Button>
+        </div>
       </div>
     </div>
   );

@@ -12,7 +12,8 @@ export default function StatisticsPage() {
 
   // Calculate dish statistics from all orders
   const dishStats = useMemo(() => {
-    const orders = (data?.orders || []) as Order[];
+    // A record left with only a status by a Remove or mark-as-paid racing a Delete has no items: leave it out
+    const orders = ((data?.orders || []) as Order[]).filter((order) => order.items);
 
     // Aggregate all dishes across all orders
     const dishMap: {
@@ -48,7 +49,7 @@ export default function StatisticsPage() {
 
   // Calculate overall statistics
   const overallStats = useMemo(() => {
-    const orders = (data?.orders || []) as Order[];
+    const orders = ((data?.orders || []) as Order[]).filter((order) => order.items);
     const totalOrders = orders.length;
     const totalRevenue = orders.reduce((sum, order) => sum + order.totalPrice, 0);
     const totalDishes = dishStats.reduce((sum, dish) => sum + dish.totalQuantity, 0);

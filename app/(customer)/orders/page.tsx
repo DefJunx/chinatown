@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import { db, type SystemSettings } from "@/lib/instant";
 import {
   ArrowLeft,
@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Loader2,
   RotateCcw,
+  Trash2,
 } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -16,6 +17,9 @@ import type { Order } from "@/types";
 import { useCart } from "@/contexts/CartContext";
 import { getAllItems } from "@/lib/menu-data";
 import { planReorder } from "@/lib/reorder";
+import { deleteOrder, isToday, NOT_TODAY_REFUSAL } from "@/lib/orders";
+import { captureRow, useRowFocus, type RowFocusTarget } from "@/lib/use-row-focus";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 export default function OrderHistoryPage() {
   const { user } = db.useAuth();
@@ -24,6 +28,12 @@ export default function OrderHistoryPage() {
   );
   const { data: settingsData } = db.useQuery({ systemSettings: {} });
   const { addItems, setIsCartOpen } = useCart();
+
+  // The Order the dialog is about, and its neighbours when it opened. Kept after the dialog closes so the text survives the closing animation.
+  const [deleteTarget, setDeleteTarget] = useState<{ order: Order; captured: RowFocusTarget } | null>(null);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   const orders = (ordersData?.orders || []) as Order[];
 
@@ -57,6 +67,53 @@ export default function OrderHistoryPage() {
   const startOfToday = new Date().setHours(0, 0, 0, 0);
   const getDisplayStatus = (order: Order): Order["status"] =>
     order.createdAt < startOfToday ? "completed" : order.status;
+
+  // Own, unpaid and from today. The same rule is checked again on confirm, on fresh data.
+  const canDelete = (order: Order) =>
+    order.status === "pending" && isToday(order.createdAt) && order.userId === user?.id;
+
+  // Focus goes to the next Elimina, then the previous one, then the heading, once the Order's row has gone
+  const rowFocus = useRowFocus({
+    controlFor: (orderId) =>
+      document.querySelector<HTMLElement>(`[data-delete-id="${CSS.escape(orderId)}"]`),
+    headingFor: () => headingRef.current,
+    blocked: isDeleteOpen,
+  });
+
+  const openDelete = (order: Order) => {
+    // Neighbours among the Orders that show an Elimina button
+    const deletableIds = sortedOrders.filter(canDelete).map((o) => o.id);
+    setDeleteTarget({ order, captured: captureRow(order.id, deletableIds, "delete") });
+    setIsDeleteOpen(true);
+  };
+
+  const refusedReason = (order: Order) =>
+    order.status !== "pending"
+      ? "Quest'ordine è già stato pagato: chiedi a chi organizza l'ordine di eliminarlo."
+      : NOT_TODAY_REFUSAL;
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    const { order, captured } = deleteTarget;
+
+    setIsDeleting(true);
+    try {
+      const result = await deleteOrder(db, order.id, canDelete);
+      if (result.status === "refused") {
+        toast.error(refusedReason(result.order));
+      } else {
+        // "missing" means another client already erased it: treated as Deleted
+        toast.success("Ordine eliminato.");
+      }
+      rowFocus.expect(captured);
+      setIsDeleteOpen(false);
+    } catch {
+      // The Order stays, and the dialog stays open so the colleague can retry
+      toast.error("Impossibile eliminare l'ordine. Riprova.");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   const getStatusBadge = (status: Order["status"]) => {
     switch (status) {
@@ -117,7 +174,11 @@ export default function OrderHistoryPage() {
           <ArrowLeft size={20} />
           Torna al Menu
         </Link>
-        <h1 className="flex items-center gap-3 font-display text-3xl uppercase tracking-wide text-ink sm:text-4xl">
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="flex items-center gap-3 font-display text-3xl uppercase tracking-wide text-ink sm:text-4xl"
+        >
           <Package className="text-neon-red" />
           I Tuoi Ordini
         </h1>
@@ -208,23 +269,55 @@ export default function OrderHistoryPage() {
                 )}
               </div>
 
-              {allowOrdering && (
-                <div className="mt-4 flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => handleReorder(order)}
-                    aria-label={`Ordina di nuovo, ordine del ${formatDate(order.createdAt)}`}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-md border border-neon-red/50 bg-transparent px-4 py-2 text-sm font-semibold uppercase tracking-wide text-neon-red transition-all duration-300 hover:bg-neon-red/10 hover:shadow-neon-red active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
-                  >
-                    <RotateCcw size={18} aria-hidden="true" />
-                    Ordina di nuovo
-                  </button>
+              {(canDelete(order) || allowOrdering) && (
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  {canDelete(order) && (
+                    // Quieter than Ordina di nuovo: plain text, pushed to the other side of the row
+                    <button
+                      type="button"
+                      data-delete-id={order.id}
+                      onClick={() => openDelete(order)}
+                      aria-label={`Elimina ordine del ${formatDate(order.createdAt)}`}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wide text-ink-muted transition-colors hover:text-neon-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
+                    >
+                      <Trash2 size={18} aria-hidden="true" />
+                      Elimina
+                    </button>
+                  )}
+                  {allowOrdering && (
+                    <button
+                      type="button"
+                      onClick={() => handleReorder(order)}
+                      aria-label={`Ordina di nuovo, ordine del ${formatDate(order.createdAt)}`}
+                      className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-neon-red/50 bg-transparent px-4 py-2 text-sm font-semibold uppercase tracking-wide text-neon-red transition-all duration-300 hover:bg-neon-red/10 hover:shadow-neon-red active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
+                    >
+                      <RotateCcw size={18} aria-hidden="true" />
+                      Ordina di nuovo
+                    </button>
+                  )}
                 </div>
               )}
             </div>
           ))}
         </div>
       )}
+
+      <ConfirmDialog
+        isOpen={isDeleteOpen}
+        onClose={() => setIsDeleteOpen(false)}
+        onConfirm={confirmDelete}
+        title="Eliminare l'ordine?"
+        message={
+          deleteTarget
+            ? `Stai per eliminare il tuo ordine di oggi da €${deleteTarget.order.totalPrice.toFixed(2)}. Non potrai recuperarlo.`
+            : ""
+        }
+        confirmText="Elimina"
+        variant="danger"
+        pending={isDeleting}
+        closeOnConfirm={false}
+        fallbackFocus={() => (deleteTarget ? rowFocus.fallback(deleteTarget.captured) : null)}
+      />
     </div>
   );
 }
