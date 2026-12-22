@@ -60,6 +60,7 @@ const config: Config = {
         "wiggle": "wiggle 0.5s ease-in-out",
         "flicker": "flicker 1.6s ease-in-out 1",
         "glow-pulse": "glowPulse 3s ease-in-out infinite",
+        "plus-one": "plusOne 0.7s ease-out forwards",
       },
       keyframes: {
         slideIn: {
@@ -121,6 +122,12 @@ const config: Config = {
           "24%": { opacity: "0.5" },
           "28%": { opacity: "1" },
           "70%": { opacity: "0.85" },
+        },
+        // Short "+1" rising from a dish card's add button
+        plusOne: {
+          "0%": { opacity: "0", transform: "translateY(6px)" },
+          "20%": { opacity: "1", transform: "translateY(0)" },
+          "100%": { opacity: "0", transform: "translateY(-14px)" },
         },
         // Breathing glow for accents
         glowPulse: {

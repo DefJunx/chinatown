@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 import type { MenuItem } from "@/types";
 import { useCart } from "@/contexts/CartContext";
-import { Plus, Check } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 
 interface DishCardProps {
   item: MenuItem;
@@ -21,34 +21,48 @@ const categoryGlyph: Record<string, string> = {
   Dolci: "甜",
 };
 
+const controlBase =
+  "flex h-11 shrink-0 items-center justify-center rounded-md border border-neon-red/50 bg-transparent text-sm font-semibold uppercase tracking-wide text-neon-red transition-all duration-300 hover:bg-neon-red hover:text-bg hover:shadow-neon-red active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red";
+
 export const DishCard: React.FC<DishCardProps> = ({ item }) => {
-  const { addItem } = useCart();
-  const [isAdding, setIsAdding] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
+  const { items, addItem, updateQuantity, isHydrated } = useCart();
+  const addButtonRef = useRef<HTMLButtonElement>(null);
+  // Bumped on every user add/remove: keys the count bounce and the "+1" flash
+  // so they only play for interactions, not for the cart loaded on page load.
+  const [tick, setTick] = useState(0);
+  const [announcement, setAnnouncement] = useState("");
 
-  useEffect(() => {
-    if (showSuccess) {
-      const timer = setTimeout(() => {
-        setShowSuccess(false);
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-  }, [showSuccess]);
+  const quantity = isHydrated
+    ? (items.find((i) => i.id === item.id)?.quantity ?? 0)
+    : 0;
+  const inCart = quantity > 0;
 
-  const handleAddToCart = () => {
-    setIsAdding(true);
+  const handleAdd = () => {
     addItem(item);
+    setTick((t) => t + 1);
+    setAnnouncement(`${item.name}: ${quantity + 1} nel carrello`);
+  };
 
-    setTimeout(() => {
-      setIsAdding(false);
-      setShowSuccess(true);
-    }, 200);
+  const handleRemove = () => {
+    const next = quantity - 1;
+    // The minus button unmounts at zero: move focus to the add button first.
+    if (next <= 0) addButtonRef.current?.focus();
+    updateQuantity(item.id, next);
+    setTick((t) => t + 1);
+    setAnnouncement(
+      next > 0
+        ? `${item.name}: ${next} nel carrello`
+        : `${item.name} rimosso dal carrello`
+    );
   };
 
   const glyph = categoryGlyph[item.category] ?? "菜";
 
   return (
-    <div data-dish-card className="group relative animate-fade-in-up overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-neon-red/50 hover:shadow-neon-red">
+    <div
+      data-dish-card
+      className="group relative animate-fade-in-up overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-neon-red/50 hover:shadow-neon-red"
+    >
       {/* Neon top accent */}
       <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-neon-red to-transparent opacity-40 transition-opacity group-hover:opacity-100" />
       {/* Decorative brush glyph watermark */}
@@ -73,35 +87,68 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
         <h3 className="mb-2 text-lg font-semibold text-ink transition-colors group-hover:text-neon-red">
           {item.name}
         </h3>
-        <div className="mt-5 flex items-center justify-between">
+        <div className="mt-5 flex items-center justify-between gap-2">
           <span className="font-display text-2xl text-gold">
             €{item.price.toFixed(2)}
           </span>
-          <button
-            onClick={handleAddToCart}
-            disabled={isAdding || showSuccess}
-            className={`flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold uppercase tracking-wide transition-all duration-300 ${
-              showSuccess
-                ? "animate-success-bounce border-jade/60 bg-jade text-bg"
-                : isAdding
-                  ? "scale-95 border-neon-red bg-neon-red text-white"
-                  : "border-neon-red/50 bg-transparent text-neon-red hover:scale-105 hover:bg-neon-red hover:text-white hover:shadow-neon-red active:scale-95"
-            }`}
-            aria-label={`Aggiungi ${item.name} al carrello`}
-          >
-            {showSuccess ? (
-              <>
-                <Check size={18} className="animate-scale-in" />
-                <span>Aggiunto!</span>
-              </>
-            ) : (
-              <>
-                <Plus size={18} className={isAdding ? "animate-spin" : ""} />
-                <span>Aggiungi</span>
-              </>
+          <div className="flex items-center gap-2">
+            {inCart && (
+              <button
+                type="button"
+                onClick={handleRemove}
+                className={`${controlBase} w-11`}
+                aria-label={`Rimuovi una porzione di ${item.name} dal carrello`}
+              >
+                <Minus size={18} aria-hidden="true" />
+              </button>
             )}
-          </button>
+            <div className="relative">
+              {/* Decorative feedback, not announced: the live region below covers it */}
+              {tick > 0 && (
+                <span
+                  key={`plus-${tick}`}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-5 right-3 font-display text-base text-jade opacity-0 motion-safe:animate-plus-one"
+                >
+                  +1
+                </span>
+              )}
+              <button
+                ref={addButtonRef}
+                type="button"
+                onClick={handleAdd}
+                className={`${controlBase} min-w-[7.5rem] gap-1.5 px-3`}
+                aria-label={
+                  inCart
+                    ? `Aggiungi ${item.name} al carrello, ${quantity} nel carrello`
+                    : `Aggiungi ${item.name} al carrello`
+                }
+              >
+                {inCart ? (
+                  <>
+                    <span
+                      key={`count-${tick}`}
+                      aria-hidden="true"
+                      className={`text-lg tabular-nums leading-none ${tick > 0 ? "motion-safe:animate-cart-badge-bounce" : ""}`}
+                    >
+                      {quantity}
+                    </span>
+                    <Plus size={18} aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    <Plus size={18} aria-hidden="true" />
+                    <span aria-hidden="true">Aggiungi</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
         </div>
+        {/* Empty until the user acts, so page load announces nothing */}
+        <span role="status" aria-live="polite" className="sr-only">
+          {announcement}
+        </span>
       </div>
     </div>
   );
