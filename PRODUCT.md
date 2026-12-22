@@ -44,6 +44,8 @@ Individual orders become a single consolidated list, ready to copy or share via 
 
 - The project is called Chinatown. The interface currently shows the generic name "Ristorante Cinese"; no real restaurant name is recorded.
 - The footer credits Webformat.
+- Two visual traits must survive any redesign: the dark look with neon red as the main accent, supported by gold and jade, and the Ravioli Snow.
+- The 唐人街 brush lettering and the condensed poster-style titles are part of the current look but may change.
 
 ## Evidence on Hand
 

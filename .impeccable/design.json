@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T13:08:27Z",
+  "title": "Design System: Chinatown",
+  "extensions": {
+    "colorMeta": {
+      "neon-red": {
+        "role": "primary",
+        "displayName": "Neon Sign Red",
+        "canonical": "#ff2d55",
+        "tonalRamp": [
+          "oklch(15% 0.107 18)",
+          "oklch(27% 0.155 18)",
+          "oklch(39% 0.203 18)",
+          "oklch(51% 0.238 18)",
+          "oklch(63% 0.238 18)",
+          "oklch(75% 0.191 18)",
+          "oklch(87% 0.119 18)",
+          "oklch(95% 0.052 18)"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Lantern Gold",
+        "canonical": "#ffb627",
+        "tonalRamp": [
+          "oklch(15% 0.073 78)",
+          "oklch(27% 0.106 78)",
+          "oklch(39% 0.139 78)",
+          "oklch(51% 0.163 78)",
+          "oklch(63% 0.163 78)",
+          "oklch(75% 0.131 78)",
+          "oklch(87% 0.082 78)",
+          "oklch(95% 0.036 78)"
+        ]
+      },
+      "jade": {
+        "role": "tertiary",
+        "displayName": "Jade Tube",
+        "canonical": "#2ff5b0",
+        "tonalRamp": [
+          "oklch(15% 0.080 163)",
+          "oklch(27% 0.115 163)",
+          "oklch(39% 0.151 163)",
+          "oklch(51% 0.177 163)",
+          "oklch(63% 0.177 163)",
+          "oklch(75% 0.142 163)",
+          "oklch(87% 0.089 163)",
+          "oklch(95% 0.039 163)"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Lacquer Black",
+        "canonical": "#0d0709",
+        "tonalRamp": [
+          "oklch(15% 0.006 355)",
+          "oklch(27% 0.008 355)",
+          "oklch(39% 0.010 355)",
+          "oklch(51% 0.012 355)",
+          "oklch(63% 0.012 355)",
+          "oklch(75% 0.010 355)",
+          "oklch(87% 0.006 355)",
+          "oklch(95% 0.003 355)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Back-Alley Brown",
+        "canonical": "#1a1013",
+        "tonalRamp": [
+          "oklch(15% 0.008 359)",
+          "oklch(27% 0.011 359)",
+          "oklch(39% 0.015 359)",
+          "oklch(51% 0.018 359)",
+          "oklch(63% 0.018 359)",
+          "oklch(75% 0.014 359)",
+          "oklch(87% 0.009 359)",
+          "oklch(95% 0.004 359)"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Doorway Brown",
+        "canonical": "#241519",
+        "tonalRamp": [
+          "oklch(15% 0.011 2)",
+          "oklch(27% 0.017 2)",
+          "oklch(39% 0.022 2)",
+          "oklch(51% 0.025 2)",
+          "oklch(63% 0.025 2)",
+          "oklch(75% 0.020 2)",
+          "oklch(87% 0.013 2)",
+          "oklch(95% 0.006 2)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline Plum",
+        "canonical": "#3a2329",
+        "tonalRamp": [
+          "oklch(15% 0.016 3)",
+          "oklch(27% 0.024 3)",
+          "oklch(39% 0.031 3)",
+          "oklch(51% 0.036 3)",
+          "oklch(63% 0.036 3)",
+          "oklch(75% 0.029 3)",
+          "oklch(87% 0.018 3)",
+          "oklch(95% 0.008 3)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Rice Paper",
+        "canonical": "#f5e9e0",
+        "tonalRamp": [
+          "oklch(15% 0.008 59)",
+          "oklch(27% 0.012 59)",
+          "oklch(39% 0.015 59)",
+          "oklch(51% 0.018 59)",
+          "oklch(63% 0.018 59)",
+          "oklch(75% 0.014 59)",
+          "oklch(87% 0.009 59)",
+          "oklch(95% 0.004 59)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Smoke",
+        "canonical": "#a8938b",
+        "tonalRamp": [
+          "oklch(15% 0.013 42)",
+          "oklch(27% 0.018 42)",
+          "oklch(39% 0.024 42)",
+          "oklch(51% 0.028 42)",
+          "oklch(63% 0.028 42)",
+          "oklch(75% 0.022 42)",
+          "oklch(87% 0.014 42)",
+          "oklch(95% 0.006 42)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(39% 0.000 0)",
+          "oklch(51% 0.000 0)",
+          "oklch(63% 0.000 0)",
+          "oklch(75% 0.000 0)",
+          "oklch(87% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and dialog titles."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Dish prices."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dish names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Messages, lists and field text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, navigation and filter chips."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "neon-red",
+        "value": "0 0 12px rgb(255 45 85 / 0.55), 0 0 32px rgb(255 45 85 / 0.28)",
+        "purpose": "Hovered cards and primary buttons, active filters, cart panel, dialogs and colleague sign-in card."
+      },
+      {
+        "name": "neon-gold",
+        "value": "0 0 12px rgb(255 182 39 / 0.5), 0 0 32px rgb(255 182 39 / 0.25)",
+        "purpose": "Hovered gold buttons, admin sign-in cards, cart count and admin shortcut."
+      },
+      {
+        "name": "neon-jade",
+        "value": "0 0 12px rgb(47 245 176 / 0.5), 0 0 32px rgb(47 245 176 / 0.25)",
+        "purpose": "Hovered jade buttons, paid orders and success marks."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default easing for hover, press and state changes, over 150-300ms."
+      },
+      {
+        "name": "success-bounce",
+        "value": "0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+        "purpose": "Dish added and order copied."
+      },
+      {
+        "name": "bounce-in",
+        "value": "0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+        "purpose": "Confirmation icon, order success and admin shortcut entrance."
+      },
+      {
+        "name": "fade-in-up",
+        "value": "0.5s ease-out",
+        "purpose": "Cards and lists rising 20px into place."
+      },
+      {
+        "name": "scale-in",
+        "value": "0.3s ease-out",
+        "purpose": "Dialogs entering from 90% scale."
+      },
+      {
+        "name": "slide-in",
+        "value": "0.3s ease-out",
+        "purpose": "Cart entering from the right."
+      },
+      {
+        "name": "flicker",
+        "value": "1.6s ease-in-out 1",
+        "purpose": "Site name flickering once on load."
+      },
+      {
+        "name": "wiggle",
+        "value": "0.5s ease-in-out",
+        "purpose": "Cart button when a dish is added, and the confirmation icon."
+      },
+      {
+        "name": "cart-badge-bounce",
+        "value": "0.5s ease-out",
+        "purpose": "Cart count when a dish is added."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on colleague screens. White on this red is 3.65:1, a known contrast gap.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Effettua Ordine</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border: 1px solid rgb(var(--color-neon-red, 255 45 85) / 0.6); border-radius: 6px; background: rgb(var(--color-neon-red, 255 45 85)); color: #ffffff; font-family: var(--font-body, 'Hanken Grotesk'), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.025em; text-transform: uppercase; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { transform: scale(1.03); box-shadow: 0 0 12px rgb(var(--color-neon-red, 255 45 85) / 0.55), 0 0 32px rgb(var(--color-neon-red, 255 45 85) / 0.28); } .ds-btn-primary:focus-visible { outline: auto; } .ds-btn-primary:active { transform: scale(0.95); } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Gold Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "Main action on admin screens and warnings.",
+      "html": "<button class=\"ds-btn-gold\" type=\"button\">WhatsApp</button>",
+      "css": ".ds-btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border: 1px solid rgb(var(--color-gold, 255 182 39) / 0.6); border-radius: 6px; background: rgb(var(--color-gold, 255 182 39)); color: rgb(var(--color-bg, 13 7 9)); font-family: var(--font-body, 'Hanken Grotesk'), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.025em; text-transform: uppercase; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-gold:hover { transform: scale(1.03); box-shadow: 0 0 12px rgb(var(--color-gold, 255 182 39) / 0.5), 0 0 32px rgb(var(--color-gold, 255 182 39) / 0.25); } .ds-btn-gold:focus-visible { outline: auto; } .ds-btn-gold:active { transform: scale(0.95); } .ds-btn-gold:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Jade Button",
+      "kind": "button",
+      "refersTo": "button-jade",
+      "description": "Marks an order as paid and opens the consolidated order.",
+      "html": "<button class=\"ds-btn-jade\" type=\"button\">Dettagli</button>",
+      "css": ".ds-btn-jade { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border: 1px solid rgb(var(--color-jade, 47 245 176) / 0.6); border-radius: 6px; background: rgb(var(--color-jade, 47 245 176)); color: rgb(var(--color-bg, 13 7 9)); font-family: var(--font-body, 'Hanken Grotesk'), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.025em; text-transform: uppercase; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-jade:hover { transform: scale(1.03); box-shadow: 0 0 12px rgb(var(--color-jade, 47 245 176) / 0.5), 0 0 32px rgb(var(--color-jade, 47 245 176) / 0.25); } .ds-btn-jade:focus-visible { outline: auto; } .ds-btn-jade:active { transform: scale(0.95); } .ds-btn-jade:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions such as cancel and close.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Annulla</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border: 1px solid rgb(var(--color-border, 58 35 41)); border-radius: 6px; background: transparent; color: rgb(var(--color-ink, 245 233 224)); font-family: var(--font-body, 'Hanken Grotesk'), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.025em; text-transform: uppercase; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-ghost:hover { transform: scale(1.03); border-color: rgb(var(--color-neon-red, 255 45 85) / 0.6); color: rgb(var(--color-neon-red, 255 45 85)); } .ds-btn-ghost:focus-visible { outline: auto; } .ds-btn-ghost:active { transform: scale(0.95); } .ds-btn-ghost:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive actions; fills with red on hover.",
+      "html": "<button class=\"ds-btn-danger\" type=\"button\">Conferma</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border: 1px solid rgb(var(--color-neon-red, 255 45 85) / 0.5); border-radius: 6px; background: transparent; color: rgb(var(--color-neon-red, 255 45 85)); font-family: var(--font-body, 'Hanken Grotesk'), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.025em; text-transform: uppercase; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-danger:hover { transform: scale(1.03); background: rgb(var(--color-neon-red, 255 45 85)); color: #ffffff; } .ds-btn-danger:focus-visible { outline: auto; } .ds-btn-danger:active { transform: scale(0.95); } .ds-btn-danger:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled text field that lights up red on focus.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-name\">Il Tuo Nome</label><input class=\"ds-field-input\" id=\"ds-name\" type=\"text\" placeholder=\"Nome\"></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-body, 'Hanken Grotesk'), system-ui, sans-serif; } .ds-field-label { color: rgb(var(--color-ink-muted, 168 147 139)); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.025em; text-transform: uppercase; } .ds-field-input { box-sizing: border-box; width: 100%; padding: 10px 16px; border: 1px solid rgb(var(--color-border, 58 35 41)); border-radius: 6px; background: rgb(var(--color-surface, 26 16 19)); color: rgb(var(--color-ink, 245 233 224)); font: inherit; font-size: 16px; line-height: 24px; transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); } .ds-field-input::placeholder { color: rgb(var(--color-ink-muted, 168 147 139) / 0.6); } .ds-field-input:focus, .ds-field-input:focus-visible { outline: none; border-color: rgb(var(--color-neon-red, 255 45 85)); box-shadow: 0 0 0 2px rgb(var(--color-neon-red, 255 45 85) / 0.4); } .ds-field-input:disabled { opacity: 0.6; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Menu category filter, shown active and inactive.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-active\" type=\"button\">Tutti</button><button class=\"ds-chip\" type=\"button\">Antipasti</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { padding: 8px 16px; border: 1px solid rgb(var(--color-border, 58 35 41)); border-radius: 9999px; background: rgb(var(--color-surface-raised, 36 21 25)); color: rgb(var(--color-ink-muted, 168 147 139)); font-family: var(--font-body, 'Hanken Grotesk'), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.025em; text-transform: uppercase; cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); } .ds-chip:hover { transform: scale(1.05); border-color: rgb(var(--color-neon-red, 255 45 85) / 0.4); color: rgb(var(--color-ink, 245 233 224)); } .ds-chip:focus-visible { outline: auto; } .ds-chip:active { transform: scale(0.95); } .ds-chip-active, .ds-chip-active:hover { border-color: rgb(var(--color-neon-red, 255 45 85)); background: rgb(var(--color-neon-red, 255 45 85) / 0.15); color: rgb(var(--color-neon-red, 255 45 85)); box-shadow: 0 0 12px rgb(var(--color-neon-red, 255 45 85) / 0.55), 0 0 32px rgb(var(--color-neon-red, 255 45 85) / 0.28); }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header link, shown active and inactive.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\" aria-current=\"page\">Menu</a><a class=\"ds-nav-link\" href=\"#\">Statistiche</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; } .ds-nav-link { padding: 8px 16px; border-radius: 6px; color: rgb(var(--color-ink-muted, 168 147 139)); font-family: var(--font-body, 'Hanken Grotesk'), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.025em; text-transform: uppercase; text-decoration: none; transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); } .ds-nav-link:hover, .ds-nav-link:active { color: rgb(var(--color-ink, 245 233 224)); } .ds-nav-link:focus-visible { outline: auto; } .ds-nav-link-active, .ds-nav-link-active:hover, .ds-nav-link-active:active { color: rgb(var(--color-neon-red, 255 45 85)); text-shadow: 0 0 4px rgb(var(--color-neon-red, 255 45 85) / 0.9), 0 0 12px rgb(var(--color-neon-red, 255 45 85) / 0.6), 0 0 28px rgb(var(--color-neon-red, 255 45 85) / 0.35); }"
+    },
+    {
+      "name": "Dish Card",
+      "kind": "card",
+      "refersTo": "dish-card",
+      "description": "One dish with photo, name, price and add button. The drawing stands in for the dish photo.",
+      "html": "<article class=\"ds-dish\"><div class=\"ds-dish-photo\"><svg class=\"ds-dish-art\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 48\"><defs><linearGradient id=\"ds-dish-dough\" x1=\".25\" y1=\".1\" x2=\".65\" y2=\"1\"><stop stop-color=\"#fff9e7\"/><stop offset=\".55\" stop-color=\"#f0e2c4\"/><stop offset=\"1\" stop-color=\"#cca27a\"/></linearGradient><linearGradient id=\"ds-dish-edge\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ffeac1\"/><stop offset=\"1\" stop-color=\"#e0af82\"/></linearGradient></defs><path fill=\"url(#ds-dish-edge)\" d=\"M1 39L4 29Q3 24 9 22Q7 16 15 15Q14 8 23 9Q25 1 32 5Q39-1 43 7Q51 5 52 13Q59 13 58 21Q64 23 61 30L63 39Q61 46 52 48H12Q3 46 1 39Z\"/><path fill=\"url(#ds-dish-dough)\" d=\"M4 39Q8 31 12 24Q19 11 32 10Q46 10 53 25L60 39Q58 44 51 46H13Q6 44 4 39Z\"/><path fill=\"#fffdf0\" opacity=\".5\" d=\"M11 33Q16 19 28 16Q33 16 28 20Q18 24 15 35Z\"/><path d=\"M5 36Q10 30 14 22Q21 10 32 10Q44 9 52 24L59 36\" fill=\"none\" stroke=\"#b99470\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><g fill=\"none\" stroke=\"#b99470\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M10 24L15 26\"/><path d=\"M16 16L21 20\"/><path d=\"M25 10L28 16\"/><path d=\"M35 8L35 14\"/><path d=\"M45 13L42 18\"/><path d=\"M53 22L48 25\"/></g><path d=\"M15 42Q32 46 49 41\" fill=\"none\" stroke=\"#fff0cd\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\".65\"/></svg></div><div class=\"ds-dish-body\"><h3 class=\"ds-dish-name\">Ravioli</h3><div class=\"ds-dish-row\"><span class=\"ds-dish-price\">€0.00</span><button class=\"ds-dish-add\" type=\"button\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>Aggiungi</button></div></div></article>",
+      "css": ".ds-dish { position: relative; max-width: 300px; overflow: hidden; border: 1px solid rgb(var(--color-border, 58 35 41)); border-radius: 12px; background: rgb(var(--color-surface, 26 16 19)); font-family: var(--font-body, 'Hanken Grotesk'), system-ui, sans-serif; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); } .ds-dish::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(to right, transparent, rgb(var(--color-neon-red, 255 45 85)), transparent); opacity: 0.4; transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1); } .ds-dish:hover { transform: translateY(-2px); border-color: rgb(var(--color-neon-red, 255 45 85) / 0.5); box-shadow: 0 0 12px rgb(var(--color-neon-red, 255 45 85) / 0.55), 0 0 32px rgb(var(--color-neon-red, 255 45 85) / 0.28); } .ds-dish:hover::before { opacity: 1; } .ds-dish-photo { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; overflow: hidden; border-bottom: 1px solid rgb(var(--color-border, 58 35 41)); background: rgb(var(--color-bg, 13 7 9)); } .ds-dish-art { width: 50%; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); } .ds-dish:hover .ds-dish-art { transform: scale(1.05); } .ds-dish-body { padding: 20px; } .ds-dish-name { margin: 0 0 8px; color: rgb(var(--color-ink, 245 233 224)); font-size: 18px; line-height: 28px; font-weight: 600; transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1); } .ds-dish:hover .ds-dish-name { color: rgb(var(--color-neon-red, 255 45 85)); } .ds-dish-row { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; } .ds-dish-price { color: rgb(var(--color-gold, 255 182 39)); font-family: var(--font-display, Anton), sans-serif; font-size: 24px; line-height: 32px; } .ds-dish-add { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid rgb(var(--color-neon-red, 255 45 85) / 0.5); border-radius: 6px; background: transparent; color: rgb(var(--color-neon-red, 255 45 85)); font-family: var(--font-body, 'Hanken Grotesk'), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.025em; text-transform: uppercase; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); } .ds-dish-add:hover { transform: scale(1.05); background: rgb(var(--color-neon-red, 255 45 85)); color: #ffffff; box-shadow: 0 0 12px rgb(var(--color-neon-red, 255 45 85) / 0.55), 0 0 32px rgb(var(--color-neon-red, 255 45 85) / 0.28); } .ds-dish-add:focus-visible { outline: auto; } .ds-dish-add:active { transform: scale(0.95); }"
+    },
+    {
+      "name": "Ravioli Snow Toggle",
+      "kind": "custom",
+      "refersTo": "ravioli-toggle",
+      "description": "Floating button that turns the Ravioli Snow on or off, shown on.",
+      "html": "<button class=\"ds-ravioli\" type=\"button\" aria-pressed=\"true\" aria-label=\"Pioggia di ravioli\"><svg class=\"ds-ravioli-icon\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 48\"><defs><linearGradient id=\"ds-rav-dough\" x1=\".25\" y1=\".1\" x2=\".65\" y2=\"1\"><stop stop-color=\"#fff9e7\"/><stop offset=\".55\" stop-color=\"#f0e2c4\"/><stop offset=\"1\" stop-color=\"#cca27a\"/></linearGradient><linearGradient id=\"ds-rav-edge\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ffeac1\"/><stop offset=\"1\" stop-color=\"#e0af82\"/></linearGradient></defs><path fill=\"url(#ds-rav-edge)\" d=\"M1 39L4 29Q3 24 9 22Q7 16 15 15Q14 8 23 9Q25 1 32 5Q39-1 43 7Q51 5 52 13Q59 13 58 21Q64 23 61 30L63 39Q61 46 52 48H12Q3 46 1 39Z\"/><path fill=\"url(#ds-rav-dough)\" d=\"M4 39Q8 31 12 24Q19 11 32 10Q46 10 53 25L60 39Q58 44 51 46H13Q6 44 4 39Z\"/><path fill=\"#fffdf0\" opacity=\".5\" d=\"M11 33Q16 19 28 16Q33 16 28 20Q18 24 15 35Z\"/><path d=\"M5 36Q10 30 14 22Q21 10 32 10Q44 9 52 24L59 36\" fill=\"none\" stroke=\"#b99470\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><g fill=\"none\" stroke=\"#b99470\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M10 24L15 26\"/><path d=\"M16 16L21 20\"/><path d=\"M25 10L28 16\"/><path d=\"M35 8L35 14\"/><path d=\"M45 13L42 18\"/><path d=\"M53 22L48 25\"/></g><path d=\"M15 42Q32 46 49 41\" fill=\"none\" stroke=\"#fff0cd\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\".65\"/></svg></button>",
+      "css": ".ds-ravioli { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1px solid rgb(var(--color-neon-red, 255 45 85) / 0.6); border-radius: 9999px; background: rgb(var(--color-surface, 26 16 19)); box-shadow: 0 0 12px rgb(var(--color-neon-red, 255 45 85) / 0.55), 0 0 32px rgb(var(--color-neon-red, 255 45 85) / 0.28); cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); } .ds-ravioli-icon { width: 28px; height: 21px; } .ds-ravioli:hover { transform: scale(1.1); } .ds-ravioli:focus-visible { outline: none; box-shadow: 0 0 0 2px rgb(var(--color-bg, 13 7 9)), 0 0 0 4px rgb(var(--color-gold, 255 182 39)), 0 0 12px rgb(var(--color-neon-red, 255 45 85) / 0.55), 0 0 32px rgb(var(--color-neon-red, 255 45 85) / 0.28); } .ds-ravioli:active { transform: scale(0.95); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Neon street at night",
+    "overview": "A Chinatown alley after dark: glowing signs on black, steam and grain. Atmosphere leads. The page is a near-black lacquer with a faint red tint, and colour arrives as light. Red, gold and jade glow from text, borders and controls, while three soft pools of the same colours light the page from its edges.\n\nThe scene is made from a few layers: warm dark panels, thin borders, coloured halos and a fine grain over everything. Dumplings drift down behind and in front of the dishes. Steam belongs to the image but is not drawn anywhere yet.\n\nControls should feel tactile and playful: bouncy, chunky and responsive, with small surprises. The build is partway there. Controls grow on hover and shrink when pressed, and adding a dish or copying an order ends in a springy bounce. Most other movement uses a plain ease, and the controls are compact rather than chunky.\n\nTwo traits must survive any redesign: the dark look with neon red as the main accent, supported by gold and jade, and the Ravioli Snow. The 唐人街 brush lettering and the condensed Anton titles describe the site today and may change.",
+    "keyCharacteristics": [
+      "Near-black, red-tinted surfaces in three close steps",
+      "Neon red first, gold and jade in support",
+      "Coloured glow in place of dark shadow",
+      "Fine grain and fixed pools of light over the whole page",
+      "Ravioli Snow falling around the dish cards",
+      "Controls that grow on hover and shrink on press"
+    ],
+    "rules": [
+      {
+        "name": "The Red Leads Rule",
+        "body": "Neon red is the main accent. Gold and jade support it and keep their own meanings.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Doors Rule",
+        "body": "On sign-in, setup and profile cards, red marks the colleague's side and gold marks the admin's side.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold Price Rule",
+        "body": "Dish prices and order totals are always gold.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Not Shadow Rule",
+        "body": "Surfaces are raised with a coloured halo or a lighter tone, not a dark drop shadow. The switch knob is the only exception.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Passing Ravioli Rule",
+        "body": "Ravioli Snow is decoration. It never blocks a click, never covers the header, cart or dialogs, and can always be turned off.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** keep the page dark (#0d0709) with neon red (#ff2d55) as the main accent, supported by gold (#ffb627) and jade (#2ff5b0).",
+      "**Do** keep the Ravioli Snow, with its on/off button and its respect for reduced motion.",
+      "**Do** use the accent tint recipe (10-15% fill, 40-60% border, full-colour text) for alerts and statuses, and check that the text stays readable.",
+      "**Do** show dish prices and order totals in gold.",
+      "**Do** make controls respond to touch. Today they grow to 102-110% on hover and shrink to 95% on press.",
+      "**Do** aim new controls at the tactile and playful feel: bouncy, chunky and responsive, with small surprises.",
+      "**Do** keep animation short on the ordering path, so it never delays a submitted order."
+    ],
+    "donts": [
+      "**Don't** raise surfaces with dark drop shadows. Use a coloured halo or a lighter surface.",
+      "**Don't** let gold or jade replace neon red as the main accent.",
+      "**Don't** let decoration block clicks, or cover the header, cart or dialogs.",
+      "**Don't** treat the 唐人街 brush lettering or the Anton titles as fixed. They may change in a redesign."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "d751f28e076543a971f06d1e6ee61b7121f58de0be3b73936cb2256160a1e008"
+  }
+}
