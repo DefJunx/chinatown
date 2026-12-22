@@ -5,6 +5,43 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] - 2026-12-22
+
+### Added
+
+- **Order Again**
+  - "Ordina di nuovo" in the order history adds a past order to the cart at today's menu prices
+  - Dishes no longer on the menu are skipped and named in a message
+- **Dish Quantity on the Menu**
+  - Dish cards show how many are in the cart, with a minus button next to the add button
+- **Search and Filters**
+  - Button to clear the search, and a button to show every dish when nothing matches
+
+### Changed
+
+- **Checkout in the Cart**
+  - Name and cutlery are now in the cart, with a single "Invia ordine" button instead of a second window
+  - Changes to name and cutlery are kept when the cart is closed and reopened
+- **Order Confirmation**
+  - Stays open until dismissed and lists the dishes, total and cutlery
+  - Explains that the order joins the group order only after payment, as does the order history for unpaid orders
+- **Menu on Phones**
+  - Dishes are compact rows, about five per screen, and the page is about 74% shorter
+  - Search and categories stay in view while scrolling, at every screen size
+- **Accessibility**
+  - The cart and all dialogs, including the admin ones, can be used entirely by keyboard
+  - Clearer text contrast, larger cart buttons and labels for screen readers in the ordering flow
+  - Reduced motion also turns off most animations in the ordering flow
+
+### Fixed
+
+- Fixed quick taps on "Aggiungi" being ignored
+- Fixed orders being accepted with a name made only of spaces
+- Fixed the error for a failed order disappearing after a few seconds; it now stays above the send button
+- Fixed the header being wider than the screen on tablets
+
+---
+
 ## [1.7.1] - 2026-12-22
 
 ### Changed
