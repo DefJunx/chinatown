@@ -15,6 +15,11 @@
   --color-jade: 47 245 176; /* #2ff5b0 */
 }
 
+/* Focus and anchor scrolling land below the sticky header and filter bar (both set their heights in these variables) */
+html {
+  scroll-padding-top: calc(var(--sticky-header, 0px) + var(--sticky-bar, 0px));
+}
+
 body {
   color: rgb(var(--color-ink));
   background-color: rgb(var(--color-bg));

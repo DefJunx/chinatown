@@ -12,6 +12,8 @@ import type { CartItem, MenuItem } from "@/types";
 interface CartContextType {
   items: CartItem[];
   addItem: (item: MenuItem) => void;
+  /** Adds several dishes in one update, such as a past order repeated. */
+  addItems: (lines: { item: MenuItem; quantity: number }[]) => void;
   removeItem: (itemId: string) => void;
   updateQuantity: (itemId: string, quantity: number) => void;
   /** Takes a sent order out of the cart, keeping dishes added while it was sending. */
@@ -77,6 +79,27 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
     setLastItemAdded(Date.now());
   };
 
+  const addItems: CartContextType["addItems"] = (lines) => {
+    const valid = lines.filter((line) => line.quantity > 0);
+    if (valid.length === 0) return;
+    setItems((currentItems: CartItem[]) => {
+      const next = [...currentItems];
+      for (const { item, quantity } of valid) {
+        const index = next.findIndex((i) => i.id === item.id);
+        if (index >= 0) {
+          next[index] = {
+            ...next[index],
+            quantity: next[index].quantity + quantity,
+          };
+        } else {
+          next.push({ ...item, quantity });
+        }
+      }
+      return next;
+    });
+    setLastItemAdded(Date.now());
+  };
+
   const removeItem = (itemId: string) => {
     setItems((currentItems: CartItem[]) =>
       currentItems.filter((i: CartItem) => i.id !== itemId)
@@ -119,6 +142,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   const value: CartContextType = {
     items,
     addItem,
+    addItems,
     removeItem,
     updateQuantity,
     removeSentItems,

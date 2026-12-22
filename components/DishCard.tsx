@@ -61,7 +61,7 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
   return (
     <div
       data-dish-card
-      className="group relative animate-fade-in-up overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-neon-red/50 hover:shadow-neon-red"
+      className="group relative flex animate-fade-in-up overflow-clip rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-neon-red/50 hover:shadow-neon-red sm:block"
     >
       {/* Neon top accent */}
       <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-neon-red to-transparent opacity-40 transition-opacity group-hover:opacity-100" />
@@ -73,30 +73,30 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
         {glyph}
       </span>
 
-      <div className="relative aspect-square overflow-hidden border-b border-border bg-bg">
+      <div className="relative aspect-square w-[104px] shrink-0 self-start overflow-hidden border-r border-border bg-bg sm:w-auto sm:border-b sm:border-r-0">
         <Image
           src={item.image}
           alt={item.name}
           fill
-          sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 104px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
 
-      <div className="relative p-5">
-        <h3 className="mb-2 text-lg font-semibold text-ink transition-colors group-hover:text-neon-red">
+      <div className="relative flex min-w-0 flex-1 flex-col p-2.5 sm:block sm:p-5">
+        <h3 className="mb-2 break-words text-base font-semibold leading-snug text-ink transition-colors group-hover:text-neon-red sm:text-lg">
           {item.name}
         </h3>
-        <div className="mt-5 flex items-center justify-between gap-2">
-          <span className="font-display text-2xl text-gold">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-1.5 gap-y-2 sm:mt-5 sm:gap-x-2">
+          <span className="font-display text-xl text-gold sm:text-2xl">
             €{item.price.toFixed(2)}
           </span>
-          <div className="flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             {inCart && (
               <button
                 type="button"
                 onClick={handleRemove}
-                className={`${controlBase} w-11`}
+                className={`${controlBase} w-10 sm:w-11`}
                 aria-label={`Rimuovi una porzione di ${item.name} dal carrello`}
               >
                 <Minus size={18} aria-hidden="true" />
@@ -117,7 +117,7 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
                 ref={addButtonRef}
                 type="button"
                 onClick={handleAdd}
-                className={`${controlBase} min-w-[7.5rem] gap-1.5 px-3`}
+                className={`${controlBase} min-w-[6.5rem] gap-1 px-1.5 sm:min-w-[7.5rem] sm:gap-1.5 sm:px-3`}
                 aria-label={
                   inCart
                     ? `Aggiungi ${item.name} al carrello, ${quantity} nel carrello`

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { db } from "@/lib/instant";
+import { useTrackHeight } from "@/lib/use-track-height";
 import type { UserProfile } from "@/types";
 
 interface HeaderProps {
@@ -38,6 +39,9 @@ export function Header({ showCart = false }: HeaderProps) {
 
   const [shouldAnimate, setShouldAnimate] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // The sticky filter bar sits under the header, whatever its height is now
+  const [headerEl, setHeaderEl] = useState<HTMLElement | null>(null);
+  useTrackHeight(headerEl, "--sticky-header");
 
   const profile = (profileData?.userProfiles?.[0] as UserProfile) || null;
   const isAdmin = profile?.isAdmin || false;
@@ -64,8 +68,11 @@ export function Header({ showCart = false }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-bg/80 backdrop-blur-md">
-      <div className="container mx-auto px-4 py-4">
+    <header
+      ref={setHeaderEl}
+      className="sticky top-0 z-30 border-b border-border bg-bg/80 backdrop-blur-md"
+    >
+      <div className="container mx-auto px-4 py-3 sm:py-4">
         <div className="flex items-center justify-between">
           <Link href="/" className="group relative">
             {/* Chinese brush watermark */}
@@ -78,7 +85,7 @@ export function Header({ showCart = false }: HeaderProps) {
             <h1 className="relative font-display text-3xl uppercase tracking-wider text-neon-red neon-text neon-red-text animate-flicker sm:text-4xl">
               Ristorante Cinese
             </h1>
-            <p className="relative text-xs uppercase tracking-[0.3em] text-ink-muted">
+            <p className="relative hidden text-xs uppercase tracking-[0.3em] text-ink-muted sm:block">
               Ordina i tuoi piatti preferiti
             </p>
           </Link>

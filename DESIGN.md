@@ -219,11 +219,11 @@ Ma Shan Zheng draws large Chinese characters as watermarks behind the site name,
 
 Pages use a centred container with 16px side padding and 32px above and below the main content. Some content is narrower: sign-in and profile cards are at most 448px wide, order history 896px and statistics 1152px.
 
-The menu grid has one column on phones, two from 640px, three from 1024px and four from 1280px, with 16px gaps. Categories are 40px apart. The full navigation appears from 768px; below that it opens from a menu button. The cart fills the screen on phones and becomes a 384px side panel from 640px.
+The menu grid has one column on phones, where each dish is a compact row, two from 640px, three from 1024px and four from 1280px, with 16px gaps. Categories are 40px apart. The full navigation appears from 768px; below that it opens from a menu button. The cart fills the screen on phones and becomes a 384px side panel from 640px.
 
 Spacing follows 4px steps. Inside components 8, 12 and 16px are the usual gaps. Cards use 16, 20 or 24px of padding, and sign-in cards use 32px.
 
-The header stays at the top while scrolling. The Ravioli Snow button sits in the bottom-left corner and the admin shortcut in the bottom-right, both 24px from the edges.
+The header stays at the top while scrolling, and the search and category bar stays directly under it. Below 640px the header drops its tagline and the bar is one search field above one row of category chips that scrolls sideways. The Ravioli Snow button sits in the bottom-left corner and the admin shortcut in the bottom-right, both 24px from the edges.
 
 ## Elevation & Depth
 
@@ -299,7 +299,7 @@ Dialogs scale in from 90% over 300ms. The cart slides in from the right over 300
 
 ### Dish Card
 The most animated component, and the closest to the intended feel.
-- **Structure:** a square photo above the dish name, a gold price and an outlined red add button, with a faint brush character in the corner.
+- **Structure:** a square photo above the dish name, a gold price and an outlined red add button, with a faint brush character in the corner. Below 640px it is a compact row: a 104px square photo at the left, and the name, gold price and add controls at the right.
 - **Hover:** the card rises 2px, gains a red border and halo, its name turns red and the photo zooms to 105% over 500ms.
 - **Adding:** the button fills with red and its plus sign spins. After 200ms it turns jade, bounces and reads "Aggiunto!" for one second.
 

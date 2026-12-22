@@ -1,18 +1,54 @@
 "use client";
 
 import React from "react";
-import { db } from "@/lib/instant";
-import { ArrowLeft, Package, Clock, CheckCircle2, Loader2 } from "lucide-react";
+import { db, type SystemSettings } from "@/lib/instant";
+import {
+  ArrowLeft,
+  Package,
+  Clock,
+  CheckCircle2,
+  Loader2,
+  RotateCcw,
+} from "lucide-react";
 import Link from "next/link";
+import { toast } from "sonner";
 import type { Order } from "@/types";
+import { useCart } from "@/contexts/CartContext";
+import { getAllItems } from "@/lib/menu-data";
+import { planReorder } from "@/lib/reorder";
 
 export default function OrderHistoryPage() {
   const { user } = db.useAuth();
   const { data: ordersData, isLoading: ordersLoading } = db.useQuery(
     user ? { orders: { $: { where: { userId: user.id } } } } : null
   );
+  const { data: settingsData } = db.useQuery({ systemSettings: {} });
+  const { addItems, setIsCartOpen } = useCart();
 
   const orders = (ordersData?.orders || []) as Order[];
+
+  // Same default as the customer layout: ordering is open unless the admin closed it
+  const allowOrdering =
+    settingsData?.systemSettings && settingsData.systemSettings.length > 0
+      ? ((settingsData.systemSettings[0] as SystemSettings).allowOrdering ??
+        true)
+      : true;
+
+  // Adds the dishes of a past order at today's menu prices, then opens the cart
+  const handleReorder = (order: Order) => {
+    const { lines, skipped } = planReorder(order, getAllItems());
+    if (lines.length === 0) {
+      toast.error("Nessun piatto di questo ordine è più disponibile.");
+      return;
+    }
+    addItems(lines);
+    if (skipped.length > 0) {
+      toast.warning(
+        `Non più disponibili, non aggiunti: ${skipped.join(", ")}.`
+      );
+    }
+    setIsCartOpen(true);
+  };
 
   // Sort orders by date (newest first)
   const sortedOrders = [...orders].sort((a, b) => b.createdAt - a.createdAt);
@@ -171,6 +207,20 @@ export default function OrderHistoryPage() {
                   </div>
                 )}
               </div>
+
+              {allowOrdering && (
+                <div className="mt-4 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => handleReorder(order)}
+                    aria-label={`Ordina di nuovo, ordine del ${formatDate(order.createdAt)}`}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-md border border-neon-red/50 bg-transparent px-4 py-2 text-sm font-semibold uppercase tracking-wide text-neon-red transition-all duration-300 hover:bg-neon-red/10 hover:shadow-neon-red active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
+                  >
+                    <RotateCcw size={18} aria-hidden="true" />
+                    Ordina di nuovo
+                  </button>
+                </div>
+              )}
             </div>
           ))}
         </div>
