@@ -28,12 +28,12 @@
   "26": "CLAUDE.md",
   "27": "postcss.config.js",
   "28": "Product",
-  "29": "app/layout.tsx",
+  "29": "CartContext.tsx",
   "30": "Components",
   "31": "eslint.config.mjs",
   "32": "scripts",
-  "33": "Button",
+  "33": "(customer)/page.tsx",
   "34": "dependencies",
   "35": "tailwind.config.ts",
-  "36": "Funzionalità di Controllo Registrazione Admin"
+  "36": "Spec: delete an Order"
 }

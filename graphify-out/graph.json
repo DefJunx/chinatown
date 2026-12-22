@@ -17,7 +17,7 @@
       "file_type": "code",
       "norm_label": "dishstatcardprops",
       "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L169"
+      "source_location": "L170"
     },
     {
       "id": "app_customer_statistics_page_statcardprops",
@@ -30,46 +30,20 @@
       "file_type": "code",
       "norm_label": "statcardprops",
       "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L143"
+      "source_location": "L144"
     },
     {
-      "id": "components_adminorderlist_consolidatedordercardprops",
-      "label": "ConsolidatedOrderCardProps",
+      "id": "components_cartcheckoutfields_cartcheckoutfieldsprops",
+      "label": "CartCheckoutFieldsProps",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "consolidatedordercardprops",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L421"
-    },
-    {
-      "id": "components_adminorderlist_ordercardprops",
-      "label": "OrderCardProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "ordercardprops",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L349"
-    },
-    {
-      "id": "components_confirmdialog_confirmdialogprops",
-      "label": "ConfirmDialogProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "confirmdialogprops",
-      "source_file": "components/ConfirmDialog.tsx",
-      "source_location": "L8"
+      "norm_label": "cartcheckoutfieldsprops",
+      "source_file": "components/CartCheckoutFields.tsx",
+      "source_location": "L6"
     },
     {
       "id": "components_header_headerprops",
@@ -85,43 +59,69 @@
       "source_location": "L20"
     },
     {
-      "id": "components_orderdetailmodal_orderdetailmodalprops",
-      "label": "OrderDetailModalProps",
+      "id": "components_minicart_minicartprops",
+      "label": "MiniCartProps",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "orderdetailmodalprops",
-      "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L11"
+      "norm_label": "minicartprops",
+      "source_file": "components/MiniCart.tsx",
+      "source_location": "L24"
     },
     {
-      "id": "components_ui_badge_badgeprops",
-      "label": "BadgeProps",
+      "id": "components_minicart_pendingfocus",
+      "label": "PendingFocus",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "badgeprops",
-      "source_file": "components/ui/Badge.tsx",
-      "source_location": "L7"
+      "norm_label": "pendingfocus",
+      "source_file": "components/MiniCart.tsx",
+      "source_location": "L33"
     },
     {
-      "id": "components_ui_badge_variant",
-      "label": "Variant",
+      "id": "components_orderconfirmation_orderconfirmationprops",
+      "label": "OrderConfirmationProps",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "variant",
-      "source_file": "components/ui/Badge.tsx",
-      "source_location": "L5"
+      "norm_label": "orderconfirmationprops",
+      "source_file": "components/OrderConfirmation.tsx",
+      "source_location": "L24"
+    },
+    {
+      "id": "components_orderconfirmation_submittedorder",
+      "label": "SubmittedOrder",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "react",
+      "file_type": "code",
+      "norm_label": "submittedorder",
+      "source_file": "components/OrderConfirmation.tsx",
+      "source_location": "L17"
+    },
+    {
+      "id": "components_orderconfirmation_submittedorderitem",
+      "label": "SubmittedOrderItem",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "react",
+      "file_type": "code",
+      "norm_label": "submittedorderitem",
+      "source_file": "components/OrderConfirmation.tsx",
+      "source_location": "L9"
     },
     {
       "id": "components_ui_button_buttonprops",
@@ -163,32 +163,6 @@
       "source_location": "L6"
     },
     {
-      "id": "components_ui_card_cardprops",
-      "label": "CardProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "cardprops",
-      "source_file": "components/ui/Card.tsx",
-      "source_location": "L7"
-    },
-    {
-      "id": "components_ui_card_glow",
-      "label": "Glow",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "glow",
-      "source_file": "components/ui/Card.tsx",
-      "source_location": "L5"
-    },
-    {
       "id": "components_ui_input_fieldprops",
       "label": "FieldProps",
       "_callable": true,
@@ -202,30 +176,17 @@
       "source_location": "L16"
     },
     {
-      "id": "components_ui_modal_modalprops",
-      "label": "ModalProps",
+      "id": "contexts_userprofilecontext_userprofilecontexttype",
+      "label": "UserProfileContextType",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "modalprops",
-      "source_file": "components/ui/Modal.tsx",
-      "source_location": "L8"
-    },
-    {
-      "id": "components_ui_toggle_toggleprops",
-      "label": "ToggleProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "toggleprops",
-      "source_file": "components/ui/Toggle.tsx",
-      "source_location": "L5"
+      "norm_label": "userprofilecontexttype",
+      "source_file": "contexts/UserProfileContext.tsx",
+      "source_location": "L7"
     },
     {
       "id": "lib_instant_schema",
@@ -241,17 +202,17 @@
       "source_location": "L39"
     },
     {
-      "id": "lib_reorder_reorderplan",
-      "label": "ReorderPlan",
+      "id": "lib_use_order_checkout_checkoutvalues",
+      "label": "CheckoutValues",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "reorderplan",
-      "source_file": "lib/reorder.ts",
-      "source_location": "L3"
+      "norm_label": "checkoutvalues",
+      "source_file": "lib/use-order-checkout.ts",
+      "source_location": "L9"
     },
     {
       "id": "types_index_consolidatedorder",
@@ -265,19 +226,6 @@
       "norm_label": "consolidatedorder",
       "source_file": "types/index.ts",
       "source_location": "L43"
-    },
-    {
-      "id": "types_index_order",
-      "label": "Order",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "order",
-      "source_file": "types/index.ts",
-      "source_location": "L18"
     },
     {
       "id": "types_index_userprofile",
@@ -306,108 +254,290 @@
       "source_location": "L4"
     },
     {
-      "id": "components_cartcheckoutfields_cartcheckoutfieldsprops",
-      "label": "CartCheckoutFieldsProps",
+      "id": "components_adminorderlist_consolidatedordercardprops",
+      "label": "ConsolidatedOrderCardProps",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "cartcheckoutfieldsprops",
-      "source_file": "components/CartCheckoutFields.tsx",
-      "source_location": "L6"
+      "norm_label": "consolidatedordercardprops",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L547"
     },
     {
-      "id": "components_minicart_minicartprops",
-      "label": "MiniCartProps",
+      "id": "components_adminorderlist_deletetarget",
+      "label": "DeleteTarget",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "minicartprops",
-      "source_file": "components/MiniCart.tsx",
-      "source_location": "L24"
+      "norm_label": "deletetarget",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L20"
     },
     {
-      "id": "components_minicart_pendingfocus",
-      "label": "PendingFocus",
+      "id": "components_adminorderlist_focusscope",
+      "label": "FocusScope",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "pendingfocus",
-      "source_file": "components/MiniCart.tsx",
-      "source_location": "L33"
-    },
-    {
-      "id": "components_orderconfirmation_orderconfirmationprops",
-      "label": "OrderConfirmationProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "orderconfirmationprops",
-      "source_file": "components/OrderConfirmation.tsx",
-      "source_location": "L24"
-    },
-    {
-      "id": "components_orderconfirmation_submittedorder",
-      "label": "SubmittedOrder",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "submittedorder",
-      "source_file": "components/OrderConfirmation.tsx",
+      "norm_label": "focusscope",
+      "source_file": "components/AdminOrderList.tsx",
       "source_location": "L17"
     },
     {
-      "id": "components_orderconfirmation_submittedorderitem",
-      "label": "SubmittedOrderItem",
+      "id": "components_adminorderlist_ordercardprops",
+      "label": "OrderCardProps",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "submittedorderitem",
-      "source_file": "components/OrderConfirmation.tsx",
+      "norm_label": "ordercardprops",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L458"
+    },
+    {
+      "id": "components_confirmdialog_confirmdialogprops",
+      "label": "ConfirmDialogProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "confirmdialogprops",
+      "source_file": "components/ConfirmDialog.tsx",
+      "source_location": "L8"
+    },
+    {
+      "id": "components_orderdetailmodal_orderdetailmodalprops",
+      "label": "OrderDetailModalProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "orderdetailmodalprops",
+      "source_file": "components/OrderDetailModal.tsx",
       "source_location": "L9"
     },
     {
-      "id": "contexts_userprofilecontext_userprofilecontexttype",
-      "label": "UserProfileContextType",
+      "id": "components_ui_badge_badgeprops",
+      "label": "BadgeProps",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "userprofilecontexttype",
-      "source_file": "contexts/UserProfileContext.tsx",
+      "norm_label": "badgeprops",
+      "source_file": "components/ui/Badge.tsx",
       "source_location": "L7"
     },
     {
-      "id": "lib_use_order_checkout_checkoutvalues",
-      "label": "CheckoutValues",
+      "id": "components_ui_badge_variant",
+      "label": "Variant",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "checkoutvalues",
-      "source_file": "lib/use-order-checkout.ts",
-      "source_location": "L9"
+      "norm_label": "variant",
+      "source_file": "components/ui/Badge.tsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "components_ui_card_cardprops",
+      "label": "CardProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "cardprops",
+      "source_file": "components/ui/Card.tsx",
+      "source_location": "L7"
+    },
+    {
+      "id": "components_ui_card_glow",
+      "label": "Glow",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "glow",
+      "source_file": "components/ui/Card.tsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "components_ui_modal_modalprops",
+      "label": "ModalProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "modalprops",
+      "source_file": "components/ui/Modal.tsx",
+      "source_location": "L8"
+    },
+    {
+      "id": "components_ui_toggle_toggleprops",
+      "label": "ToggleProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "toggleprops",
+      "source_file": "components/ui/Toggle.tsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "lib_orders_consolidatedvalues",
+      "label": "ConsolidatedValues",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "consolidatedvalues",
+      "source_file": "lib/orders.ts",
+      "source_location": "L10"
+    },
+    {
+      "id": "lib_orders_db",
+      "label": "Db",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "db",
+      "source_file": "lib/orders.ts",
+      "source_location": "L7"
+    },
+    {
+      "id": "lib_orders_deleteresult",
+      "label": "DeleteResult",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "deleteresult",
+      "source_file": "lib/orders.ts",
+      "source_location": "L136"
+    },
+    {
+      "id": "lib_orders_markpaidresult",
+      "label": "MarkPaidResult",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "markpaidresult",
+      "source_file": "lib/orders.ts",
+      "source_location": "L190"
+    },
+    {
+      "id": "lib_orders_orderlines",
+      "label": "OrderLines",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "orderlines",
+      "source_file": "lib/orders.ts",
+      "source_location": "L16"
+    },
+    {
+      "id": "lib_orders_removeresult",
+      "label": "RemoveResult",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "removeresult",
+      "source_file": "lib/orders.ts",
+      "source_location": "L165"
+    },
+    {
+      "id": "lib_use_row_focus_rowfocus",
+      "label": "RowFocus",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "rowfocus",
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L38"
+    },
+    {
+      "id": "lib_use_row_focus_rowfocusoptions",
+      "label": "RowFocusOptions",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "rowfocusoptions",
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L29"
+    },
+    {
+      "id": "lib_use_row_focus_rowfocustarget",
+      "label": "RowFocusTarget",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "rowfocustarget",
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L10"
+    },
+    {
+      "id": "types_index_order",
+      "label": "Order",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "order",
+      "source_file": "types/index.ts",
+      "source_location": "L18"
     },
     {
       "id": "components_raviolisnow_cardrect",
@@ -514,19 +644,6 @@
       "source_location": "L7"
     },
     {
-      "id": "components_dishcard_dishcardprops",
-      "label": "DishCardProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "dishcardprops",
-      "source_file": "components/DishCard.tsx",
-      "source_location": "L9"
-    },
-    {
       "id": "contexts_cartcontext_cartcontexttype",
       "label": "CartContextType",
       "_callable": true,
@@ -553,6 +670,19 @@
       "source_location": "L39"
     },
     {
+      "id": "lib_reorder_reorderplan",
+      "label": "ReorderPlan",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "CartContext.tsx",
+      "file_type": "code",
+      "norm_label": "reorderplan",
+      "source_file": "lib/reorder.ts",
+      "source_location": "L3"
+    },
+    {
       "id": "types_index_cartitem",
       "label": "CartItem",
       "_callable": true,
@@ -577,6 +707,19 @@
       "norm_label": "menuitem",
       "source_file": "types/index.ts",
       "source_location": "L1"
+    },
+    {
+      "id": "components_dishcard_dishcardprops",
+      "label": "DishCardProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "(customer)/page.tsx",
+      "file_type": "code",
+      "norm_label": "dishcardprops",
+      "source_file": "components/DishCard.tsx",
+      "source_location": "L9"
     },
     {
       "id": "components_raviolitoggle_raviolitoggleprops",
@@ -657,18 +800,6 @@
       "source_location": "L19"
     },
     {
-      "id": "app_admin_dashboard_page_admindashboardpage",
-      "label": "AdminDashboardPage()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "admindashboardpage()",
-      "source_file": "app/admin/dashboard/page.tsx",
-      "source_location": "L12"
-    },
-    {
       "id": "app_admin_layout_adminlayout",
       "label": "AdminLayout()",
       "_callable": true,
@@ -717,16 +848,28 @@
       "source_location": "L11"
     },
     {
-      "id": "app_customer_orders_page_orderhistorypage",
-      "label": "OrderHistoryPage()",
+      "id": "app_customer_layout_customerlayout",
+      "label": "CustomerLayout()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "orderhistorypage()",
-      "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L20"
+      "norm_label": "customerlayout()",
+      "source_file": "app/(customer)/layout.tsx",
+      "source_location": "L87"
+    },
+    {
+      "id": "app_customer_layout_customerlayoutcontent",
+      "label": "CustomerLayoutContent()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "react",
+      "file_type": "code",
+      "norm_label": "customerlayoutcontent()",
+      "source_file": "app/(customer)/layout.tsx",
+      "source_location": "L15"
     },
     {
       "id": "app_customer_statistics_page_dishstatcard",
@@ -738,7 +881,7 @@
       "file_type": "code",
       "norm_label": "dishstatcard()",
       "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L181"
+      "source_location": "L182"
     },
     {
       "id": "app_customer_statistics_page_statcard",
@@ -750,7 +893,7 @@
       "file_type": "code",
       "norm_label": "statcard()",
       "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L156"
+      "source_location": "L157"
     },
     {
       "id": "app_customer_statistics_page_statisticspage",
@@ -789,52 +932,52 @@
       "source_location": "L12"
     },
     {
-      "id": "components_adminorderlist_adminorderlist",
-      "label": "AdminOrderList()",
+      "id": "components_adminfloatingbutton_adminfloatingbutton",
+      "label": "AdminFloatingButton()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "adminorderlist()",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L14"
+      "norm_label": "adminfloatingbutton()",
+      "source_file": "components/AdminFloatingButton.tsx",
+      "source_location": "L9"
     },
     {
-      "id": "components_adminorderlist_consolidatedordercard",
-      "label": "ConsolidatedOrderCard()",
+      "id": "components_cartcheckoutfields_cartcheckoutfields",
+      "label": "CartCheckoutFields()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "consolidatedordercard()",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L429"
+      "norm_label": "cartcheckoutfields()",
+      "source_file": "components/CartCheckoutFields.tsx",
+      "source_location": "L31"
     },
     {
-      "id": "components_adminorderlist_ordercard",
-      "label": "OrderCard()",
+      "id": "components_cartcheckoutfields_cutleryrow",
+      "label": "cutleryRow()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "ordercard()",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L354"
+      "norm_label": "cutleryrow()",
+      "source_file": "components/CartCheckoutFields.tsx",
+      "source_location": "L23"
     },
     {
-      "id": "components_confirmdialog_confirmdialog",
-      "label": "ConfirmDialog()",
+      "id": "components_footer_footer",
+      "label": "Footer()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "confirmdialog()",
-      "source_file": "components/ConfirmDialog.tsx",
-      "source_location": "L28"
+      "norm_label": "footer()",
+      "source_file": "components/Footer.tsx",
+      "source_location": "L3"
     },
     {
       "id": "components_header_header",
@@ -861,40 +1004,40 @@
       "source_location": "L25"
     },
     {
-      "id": "components_orderdetailmodal_orderdetailmodal",
-      "label": "OrderDetailModal()",
+      "id": "components_minicart_minicart",
+      "label": "MiniCart()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "orderdetailmodal()",
-      "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L19"
+      "norm_label": "minicart()",
+      "source_file": "components/MiniCart.tsx",
+      "source_location": "L40"
     },
     {
-      "id": "components_ui_badge_badge",
-      "label": "Badge()",
+      "id": "components_orderconfirmation_cutlerylabel",
+      "label": "cutleryLabel()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "badge()",
-      "source_file": "components/ui/Badge.tsx",
-      "source_location": "L19"
+      "norm_label": "cutlerylabel()",
+      "source_file": "components/OrderConfirmation.tsx",
+      "source_location": "L32"
     },
     {
-      "id": "components_ui_card_card",
-      "label": "Card()",
+      "id": "components_orderconfirmation_orderconfirmation",
+      "label": "OrderConfirmation()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "card()",
-      "source_file": "components/ui/Card.tsx",
-      "source_location": "L19"
+      "norm_label": "orderconfirmation()",
+      "source_file": "components/OrderConfirmation.tsx",
+      "source_location": "L47"
     },
     {
       "id": "components_ui_input_field",
@@ -909,28 +1052,40 @@
       "source_location": "L23"
     },
     {
-      "id": "components_ui_modal_modal",
-      "label": "Modal()",
+      "id": "contexts_cartcontext_usecart",
+      "label": "useCart()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "modal()",
-      "source_file": "components/ui/Modal.tsx",
+      "norm_label": "usecart()",
+      "source_file": "contexts/CartContext.tsx",
       "source_location": "L31"
     },
     {
-      "id": "components_ui_toggle_toggle",
-      "label": "Toggle()",
+      "id": "contexts_userprofilecontext_userprofileprovider",
+      "label": "UserProfileProvider()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "toggle()",
-      "source_file": "components/ui/Toggle.tsx",
+      "norm_label": "userprofileprovider()",
+      "source_file": "contexts/UserProfileContext.tsx",
       "source_location": "L19"
+    },
+    {
+      "id": "contexts_userprofilecontext_useuserprofile",
+      "label": "useUserProfile()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "react",
+      "file_type": "code",
+      "norm_label": "useuserprofile()",
+      "source_file": "contexts/UserProfileContext.tsx",
+      "source_location": "L48"
     },
     {
       "id": "lib_admin_registration_isadminregistrationallowed",
@@ -945,180 +1100,12 @@
       "source_location": "L6"
     },
     {
-      "id": "lib_menu_data_getallitems",
-      "label": "getAllItems()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "getallitems()",
-      "source_file": "lib/menu-data.ts",
-      "source_location": "L505"
-    },
-    {
-      "id": "lib_reorder_planreorder",
-      "label": "planReorder()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "planreorder()",
-      "source_file": "lib/reorder.ts",
-      "source_location": "L14"
-    },
-    {
-      "id": "app_customer_layout_customerlayout",
-      "label": "CustomerLayout()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "customerlayout()",
-      "source_file": "app/(customer)/layout.tsx",
-      "source_location": "L87"
-    },
-    {
-      "id": "app_customer_layout_customerlayoutcontent",
-      "label": "CustomerLayoutContent()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "customerlayoutcontent()",
-      "source_file": "app/(customer)/layout.tsx",
-      "source_location": "L15"
-    },
-    {
-      "id": "components_adminfloatingbutton_adminfloatingbutton",
-      "label": "AdminFloatingButton()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "adminfloatingbutton()",
-      "source_file": "components/AdminFloatingButton.tsx",
-      "source_location": "L9"
-    },
-    {
-      "id": "components_cartcheckoutfields_cartcheckoutfields",
-      "label": "CartCheckoutFields()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "cartcheckoutfields()",
-      "source_file": "components/CartCheckoutFields.tsx",
-      "source_location": "L31"
-    },
-    {
-      "id": "components_cartcheckoutfields_cutleryrow",
-      "label": "cutleryRow()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "cutleryrow()",
-      "source_file": "components/CartCheckoutFields.tsx",
-      "source_location": "L23"
-    },
-    {
-      "id": "components_footer_footer",
-      "label": "Footer()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "footer()",
-      "source_file": "components/Footer.tsx",
-      "source_location": "L3"
-    },
-    {
-      "id": "components_minicart_minicart",
-      "label": "MiniCart()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "minicart()",
-      "source_file": "components/MiniCart.tsx",
-      "source_location": "L40"
-    },
-    {
-      "id": "components_orderconfirmation_cutlerylabel",
-      "label": "cutleryLabel()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "cutlerylabel()",
-      "source_file": "components/OrderConfirmation.tsx",
-      "source_location": "L32"
-    },
-    {
-      "id": "components_orderconfirmation_orderconfirmation",
-      "label": "OrderConfirmation()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "orderconfirmation()",
-      "source_file": "components/OrderConfirmation.tsx",
-      "source_location": "L47"
-    },
-    {
-      "id": "contexts_cartcontext_usecart",
-      "label": "useCart()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "usecart()",
-      "source_file": "contexts/CartContext.tsx",
-      "source_location": "L31"
-    },
-    {
-      "id": "contexts_userprofilecontext_userprofileprovider",
-      "label": "UserProfileProvider()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "userprofileprovider()",
-      "source_file": "contexts/UserProfileContext.tsx",
-      "source_location": "L19"
-    },
-    {
-      "id": "contexts_userprofilecontext_useuserprofile",
-      "label": "useUserProfile()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
-      "file_type": "code",
-      "norm_label": "useuserprofile()",
-      "source_file": "contexts/UserProfileContext.tsx",
-      "source_location": "L48"
-    },
-    {
       "id": "lib_use_dialog_skipfocusreturnonce",
       "label": "skipFocusReturnOnce()",
       "_callable": true,
       "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community": 0,
+      "community_name": "react",
       "file_type": "code",
       "norm_label": "skipfocusreturnonce()",
       "source_file": "lib/use-dialog.ts",
@@ -1129,12 +1116,360 @@
       "label": "useOrderCheckout()",
       "_callable": true,
       "_origin": "ast",
-      "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community": 0,
+      "community_name": "react",
       "file_type": "code",
       "norm_label": "useordercheckout()",
       "source_file": "lib/use-order-checkout.ts",
       "source_location": "L26"
+    },
+    {
+      "id": "app_admin_dashboard_page_admindashboardpage",
+      "label": "AdminDashboardPage()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "admindashboardpage()",
+      "source_file": "app/admin/dashboard/page.tsx",
+      "source_location": "L12"
+    },
+    {
+      "id": "app_customer_orders_page_orderhistorypage",
+      "label": "OrderHistoryPage()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "orderhistorypage()",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L24"
+    },
+    {
+      "id": "components_adminorderlist_adminorderlist",
+      "label": "AdminOrderList()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "adminorderlist()",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L40"
+    },
+    {
+      "id": "components_adminorderlist_consolidatedordercard",
+      "label": "ConsolidatedOrderCard()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "consolidatedordercard()",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L555"
+    },
+    {
+      "id": "components_adminorderlist_deletemessage",
+      "label": "deleteMessage()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "deletemessage()",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L32"
+    },
+    {
+      "id": "components_adminorderlist_ispaid",
+      "label": "isPaid()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "ispaid()",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L30"
+    },
+    {
+      "id": "components_adminorderlist_ordercard",
+      "label": "OrderCard()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "ordercard()",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L464"
+    },
+    {
+      "id": "components_confirmdialog_confirmdialog",
+      "label": "ConfirmDialog()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "confirmdialog()",
+      "source_file": "components/ConfirmDialog.tsx",
+      "source_location": "L41"
+    },
+    {
+      "id": "components_orderdetailmodal_orderdetailmodal",
+      "label": "OrderDetailModal()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "orderdetailmodal()",
+      "source_file": "components/OrderDetailModal.tsx",
+      "source_location": "L24"
+    },
+    {
+      "id": "components_ui_badge_badge",
+      "label": "Badge()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "badge()",
+      "source_file": "components/ui/Badge.tsx",
+      "source_location": "L19"
+    },
+    {
+      "id": "components_ui_card_card",
+      "label": "Card()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "card()",
+      "source_file": "components/ui/Card.tsx",
+      "source_location": "L19"
+    },
+    {
+      "id": "components_ui_modal_modal",
+      "label": "Modal()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "modal()",
+      "source_file": "components/ui/Modal.tsx",
+      "source_location": "L33"
+    },
+    {
+      "id": "components_ui_toggle_toggle",
+      "label": "Toggle()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "toggle()",
+      "source_file": "components/ui/Toggle.tsx",
+      "source_location": "L19"
+    },
+    {
+      "id": "lib_menu_data_getallitems",
+      "label": "getAllItems()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "getallitems()",
+      "source_file": "lib/menu-data.ts",
+      "source_location": "L505"
+    },
+    {
+      "id": "lib_orders_addorder",
+      "label": "addOrder()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "addorder()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L76"
+    },
+    {
+      "id": "lib_orders_copyitems",
+      "label": "copyItems()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "copyitems()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L25"
+    },
+    {
+      "id": "lib_orders_deleteorder",
+      "label": "deleteOrder()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "deleteorder()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L147"
+    },
+    {
+      "id": "lib_orders_istoday",
+      "label": "isToday()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "istoday()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L34"
+    },
+    {
+      "id": "lib_orders_loadorderstate",
+      "label": "loadOrderState()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "loadorderstate()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L127"
+    },
+    {
+      "id": "lib_orders_markorderpaid",
+      "label": "markOrderPaid()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "markorderpaid()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L200"
+    },
+    {
+      "id": "lib_orders_nonnegative",
+      "label": "nonNegative()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "nonnegative()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L22"
+    },
+    {
+      "id": "lib_orders_readorders",
+      "label": "readOrders()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "readorders()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L110"
+    },
+    {
+      "id": "lib_orders_removeorder",
+      "label": "removeOrder()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "removeorder()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L174"
+    },
+    {
+      "id": "lib_orders_roundcents",
+      "label": "roundCents()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "roundcents()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L21"
+    },
+    {
+      "id": "lib_orders_subtractorder",
+      "label": "subtractOrder()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "subtractorder()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L47"
+    },
+    {
+      "id": "lib_orders_writeconsolidated",
+      "label": "writeConsolidated()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "writeconsolidated()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L100"
+    },
+    {
+      "id": "lib_reorder_planreorder",
+      "label": "planReorder()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "planreorder()",
+      "source_file": "lib/reorder.ts",
+      "source_location": "L14"
+    },
+    {
+      "id": "lib_use_row_focus_capturerow",
+      "label": "captureRow()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "capturerow()",
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L19"
+    },
+    {
+      "id": "lib_use_row_focus_userowfocus",
+      "label": "useRowFocus()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "userowfocus()",
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L50"
     },
     {
       "id": "components_raviolisnow_cardfor",
@@ -1893,17 +2228,6 @@
       "source_location": "L236"
     },
     {
-      "id": "app_admin_dashboard_page",
-      "label": "dashboard/page.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "dashboard/page.tsx",
-      "source_file": "app/admin/dashboard/page.tsx",
-      "source_location": "L1"
-    },
-    {
       "id": "app_admin_layout",
       "label": "admin/layout.tsx",
       "_origin": "ast",
@@ -1948,14 +2272,14 @@
       "source_location": "L1"
     },
     {
-      "id": "app_customer_orders_page",
-      "label": "orders/page.tsx",
+      "id": "app_customer_layout",
+      "label": "(customer)/layout.tsx",
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "orders/page.tsx",
-      "source_file": "app/(customer)/orders/page.tsx",
+      "norm_label": "(customer)/layout.tsx",
+      "source_file": "app/(customer)/layout.tsx",
       "source_location": "L1"
     },
     {
@@ -1978,7 +2302,7 @@
       "file_type": "code",
       "norm_label": "accentmap",
       "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L150"
+      "source_location": "L151"
     },
     {
       "id": "app_login_page",
@@ -2014,37 +2338,26 @@
       "source_location": "L1"
     },
     {
-      "id": "components_adminorderlist",
-      "label": "AdminOrderList.tsx",
+      "id": "components_cartcheckoutfields",
+      "label": "CartCheckoutFields.tsx",
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "adminorderlist.tsx",
-      "source_file": "components/AdminOrderList.tsx",
+      "norm_label": "cartcheckoutfields.tsx",
+      "source_file": "components/CartCheckoutFields.tsx",
       "source_location": "L1"
     },
     {
-      "id": "components_confirmdialog",
-      "label": "ConfirmDialog.tsx",
+      "id": "components_footer",
+      "label": "Footer.tsx",
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "confirmdialog.tsx",
-      "source_file": "components/ConfirmDialog.tsx",
+      "norm_label": "footer.tsx",
+      "source_file": "components/Footer.tsx",
       "source_location": "L1"
-    },
-    {
-      "id": "components_confirmdialog_variantstyles",
-      "label": "variantStyles",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "variantstyles",
-      "source_file": "components/ConfirmDialog.tsx",
-      "source_location": "L19"
     },
     {
       "id": "components_header",
@@ -2058,37 +2371,26 @@
       "source_location": "L1"
     },
     {
-      "id": "components_orderdetailmodal",
-      "label": "OrderDetailModal.tsx",
+      "id": "components_minicart",
+      "label": "MiniCart.tsx",
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "orderdetailmodal.tsx",
-      "source_file": "components/OrderDetailModal.tsx",
+      "norm_label": "minicart.tsx",
+      "source_file": "components/MiniCart.tsx",
       "source_location": "L1"
     },
     {
-      "id": "components_ui_badge",
-      "label": "Badge.tsx",
+      "id": "components_orderconfirmation",
+      "label": "OrderConfirmation.tsx",
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "badge.tsx",
-      "source_file": "components/ui/Badge.tsx",
+      "norm_label": "orderconfirmation.tsx",
+      "source_file": "components/OrderConfirmation.tsx",
       "source_location": "L1"
-    },
-    {
-      "id": "components_ui_badge_variantstyles",
-      "label": "variantStyles",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "variantstyles",
-      "source_file": "components/ui/Badge.tsx",
-      "source_location": "L12"
     },
     {
       "id": "components_ui_button",
@@ -2100,17 +2402,6 @@
       "norm_label": "button.tsx",
       "source_file": "components/ui/Button.tsx",
       "source_location": "L1"
-    },
-    {
-      "id": "components_ui_button_button",
-      "label": "Button",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "button",
-      "source_file": "components/ui/Button.tsx",
-      "source_location": "L34"
     },
     {
       "id": "components_ui_button_sizestyles",
@@ -2135,39 +2426,6 @@
       "source_location": "L16"
     },
     {
-      "id": "components_ui_card",
-      "label": "Card.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "card.tsx",
-      "source_file": "components/ui/Card.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "components_ui_card_glowstyles",
-      "label": "glowStyles",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "glowstyles",
-      "source_file": "components/ui/Card.tsx",
-      "source_location": "L12"
-    },
-    {
-      "id": "components_ui_index",
-      "label": "ui/index.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "ui/index.ts",
-      "source_file": "components/ui/index.ts",
-      "source_location": "L1"
-    },
-    {
       "id": "components_ui_input",
       "label": "Input.tsx",
       "_origin": "ast",
@@ -2190,48 +2448,26 @@
       "source_location": "L8"
     },
     {
-      "id": "components_ui_input_inputclass",
-      "label": "inputClass",
+      "id": "contexts_userprofilecontext",
+      "label": "UserProfileContext.tsx",
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "inputclass",
-      "source_file": "components/ui/Input.tsx",
-      "source_location": "L5"
-    },
-    {
-      "id": "components_ui_modal",
-      "label": "Modal.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "modal.tsx",
-      "source_file": "components/ui/Modal.tsx",
+      "norm_label": "userprofilecontext.tsx",
+      "source_file": "contexts/UserProfileContext.tsx",
       "source_location": "L1"
     },
     {
-      "id": "components_ui_toggle",
-      "label": "Toggle.tsx",
+      "id": "contexts_userprofilecontext_userprofilecontext",
+      "label": "UserProfileContext",
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "toggle.tsx",
-      "source_file": "components/ui/Toggle.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "components_ui_toggle_accenttrack",
-      "label": "accentTrack",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "accenttrack",
-      "source_file": "components/ui/Toggle.tsx",
-      "source_location": "L13"
+      "norm_label": "userprofilecontext",
+      "source_file": "contexts/UserProfileContext.tsx",
+      "source_location": "L15"
     },
     {
       "id": "lib_admin_registration",
@@ -2267,15 +2503,37 @@
       "source_location": "L31"
     },
     {
-      "id": "lib_reorder",
-      "label": "reorder.ts",
+      "id": "lib_use_order_checkout",
+      "label": "use-order-checkout.ts",
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "reorder.ts",
-      "source_file": "lib/reorder.ts",
+      "norm_label": "use-order-checkout.ts",
+      "source_file": "lib/use-order-checkout.ts",
       "source_location": "L1"
+    },
+    {
+      "id": "lib_use_order_checkout_name_required_message",
+      "label": "NAME_REQUIRED_MESSAGE",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "react",
+      "file_type": "code",
+      "norm_label": "name_required_message",
+      "source_file": "lib/use-order-checkout.ts",
+      "source_location": "L15"
+    },
+    {
+      "id": "lib_use_order_checkout_send_failed_message",
+      "label": "SEND_FAILED_MESSAGE",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "react",
+      "file_type": "code",
+      "norm_label": "send_failed_message",
+      "source_file": "lib/use-order-checkout.ts",
+      "source_location": "L16"
     },
     {
       "id": "types_index",
@@ -4845,114 +5103,237 @@
       "source_location": "L7"
     },
     {
-      "id": "app_customer_layout",
-      "label": "(customer)/layout.tsx",
+      "id": "app_admin_dashboard_page",
+      "label": "dashboard/page.tsx",
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "(customer)/layout.tsx",
-      "source_file": "app/(customer)/layout.tsx",
+      "norm_label": "dashboard/page.tsx",
+      "source_file": "app/admin/dashboard/page.tsx",
       "source_location": "L1"
     },
     {
-      "id": "components_cartcheckoutfields",
-      "label": "CartCheckoutFields.tsx",
+      "id": "app_customer_orders_page",
+      "label": "orders/page.tsx",
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "cartcheckoutfields.tsx",
-      "source_file": "components/CartCheckoutFields.tsx",
+      "norm_label": "orders/page.tsx",
+      "source_file": "app/(customer)/orders/page.tsx",
       "source_location": "L1"
     },
     {
-      "id": "components_footer",
-      "label": "Footer.tsx",
+      "id": "components_adminorderlist",
+      "label": "AdminOrderList.tsx",
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "footer.tsx",
-      "source_file": "components/Footer.tsx",
+      "norm_label": "adminorderlist.tsx",
+      "source_file": "components/AdminOrderList.tsx",
       "source_location": "L1"
     },
     {
-      "id": "components_minicart",
-      "label": "MiniCart.tsx",
+      "id": "components_confirmdialog",
+      "label": "ConfirmDialog.tsx",
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "minicart.tsx",
-      "source_file": "components/MiniCart.tsx",
+      "norm_label": "confirmdialog.tsx",
+      "source_file": "components/ConfirmDialog.tsx",
       "source_location": "L1"
     },
     {
-      "id": "components_orderconfirmation",
-      "label": "OrderConfirmation.tsx",
+      "id": "components_confirmdialog_variantstyles",
+      "label": "variantStyles",
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "orderconfirmation.tsx",
-      "source_file": "components/OrderConfirmation.tsx",
+      "norm_label": "variantstyles",
+      "source_file": "components/ConfirmDialog.tsx",
+      "source_location": "L32"
+    },
+    {
+      "id": "components_orderdetailmodal",
+      "label": "OrderDetailModal.tsx",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "orderdetailmodal.tsx",
+      "source_file": "components/OrderDetailModal.tsx",
       "source_location": "L1"
     },
     {
-      "id": "contexts_userprofilecontext",
-      "label": "UserProfileContext.tsx",
+      "id": "components_ui_badge",
+      "label": "Badge.tsx",
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "userprofilecontext.tsx",
-      "source_file": "contexts/UserProfileContext.tsx",
+      "norm_label": "badge.tsx",
+      "source_file": "components/ui/Badge.tsx",
       "source_location": "L1"
     },
     {
-      "id": "contexts_userprofilecontext_userprofilecontext",
-      "label": "UserProfileContext",
+      "id": "components_ui_badge_variantstyles",
+      "label": "variantStyles",
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "userprofilecontext",
-      "source_file": "contexts/UserProfileContext.tsx",
-      "source_location": "L15"
+      "norm_label": "variantstyles",
+      "source_file": "components/ui/Badge.tsx",
+      "source_location": "L12"
     },
     {
-      "id": "lib_use_order_checkout",
-      "label": "use-order-checkout.ts",
+      "id": "components_ui_button_button",
+      "label": "Button",
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "use-order-checkout.ts",
-      "source_file": "lib/use-order-checkout.ts",
+      "norm_label": "button",
+      "source_file": "components/ui/Button.tsx",
+      "source_location": "L34"
+    },
+    {
+      "id": "components_ui_card",
+      "label": "Card.tsx",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "card.tsx",
+      "source_file": "components/ui/Card.tsx",
       "source_location": "L1"
     },
     {
-      "id": "lib_use_order_checkout_name_required_message",
-      "label": "NAME_REQUIRED_MESSAGE",
+      "id": "components_ui_card_glowstyles",
+      "label": "glowStyles",
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "name_required_message",
-      "source_file": "lib/use-order-checkout.ts",
-      "source_location": "L15"
+      "norm_label": "glowstyles",
+      "source_file": "components/ui/Card.tsx",
+      "source_location": "L12"
     },
     {
-      "id": "lib_use_order_checkout_send_failed_message",
-      "label": "SEND_FAILED_MESSAGE",
+      "id": "components_ui_index",
+      "label": "ui/index.ts",
       "_origin": "ast",
       "community": 18,
-      "community_name": "MiniCart.tsx",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "send_failed_message",
-      "source_file": "lib/use-order-checkout.ts",
-      "source_location": "L16"
+      "norm_label": "ui/index.ts",
+      "source_file": "components/ui/index.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_ui_input_inputclass",
+      "label": "inputClass",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "inputclass",
+      "source_file": "components/ui/Input.tsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "components_ui_modal",
+      "label": "Modal.tsx",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "modal.tsx",
+      "source_file": "components/ui/Modal.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_ui_toggle",
+      "label": "Toggle.tsx",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "toggle.tsx",
+      "source_file": "components/ui/Toggle.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_ui_toggle_accenttrack",
+      "label": "accentTrack",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "accenttrack",
+      "source_file": "components/ui/Toggle.tsx",
+      "source_location": "L13"
+    },
+    {
+      "id": "lib_orders",
+      "label": "orders.ts",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "orders.ts",
+      "source_file": "lib/orders.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_orders_not_today_refusal",
+      "label": "NOT_TODAY_REFUSAL",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "not_today_refusal",
+      "source_file": "lib/orders.ts",
+      "source_location": "L19"
+    },
+    {
+      "id": "lib_use_row_focus",
+      "label": "use-row-focus.ts",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "use-row-focus.ts",
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "scratch_delete_order_issues_01_shared_order_logic",
+      "label": "01-shared-order-logic.md",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "01-shared-order-logic.md",
+      "source_file": ".scratch/delete-order/issues/01-shared-order-logic.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "scratch_delete_order_issues_01_shared_order_logic_01_shared_order_logic_safe_remove_and_mark_as_paid",
+      "label": "01: Shared order logic, safe Remove and mark-as-paid",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "01: shared order logic, safe remove and mark-as-paid",
+      "source_file": ".scratch/delete-order/issues/01-shared-order-logic.md",
+      "source_location": "L1"
     },
     {
       "id": "agents",
@@ -5694,28 +6075,6 @@
       "source_location": "L22"
     },
     {
-      "id": "components_dishcard",
-      "label": "DishCard.tsx",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "dishcard.tsx",
-      "source_file": "components/DishCard.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "components_dishcard_categoryglyph",
-      "label": "categoryGlyph",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "categoryglyph",
-      "source_file": "components/DishCard.tsx",
-      "source_location": "L14"
-    },
-    {
       "id": "contexts_cartcontext",
       "label": "CartContext.tsx",
       "_origin": "ast",
@@ -5736,6 +6095,17 @@
       "norm_label": "cartcontext",
       "source_file": "contexts/CartContext.tsx",
       "source_location": "L29"
+    },
+    {
+      "id": "lib_reorder",
+      "label": "reorder.ts",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "CartContext.tsx",
+      "file_type": "code",
+      "norm_label": "reorder.ts",
+      "source_file": "lib/reorder.ts",
+      "source_location": "L1"
     },
     {
       "id": "docs_features",
@@ -6675,6 +7045,28 @@
       "source_location": "L1"
     },
     {
+      "id": "components_dishcard",
+      "label": "DishCard.tsx",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "(customer)/page.tsx",
+      "file_type": "code",
+      "norm_label": "dishcard.tsx",
+      "source_file": "components/DishCard.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_dishcard_categoryglyph",
+      "label": "categoryGlyph",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "(customer)/page.tsx",
+      "file_type": "code",
+      "norm_label": "categoryglyph",
+      "source_file": "components/DishCard.tsx",
+      "source_location": "L14"
+    },
+    {
       "id": "components_menugrid",
       "label": "MenuGrid.tsx",
       "_origin": "ast",
@@ -7026,6 +7418,78 @@
       "norm_label": "user stories",
       "source_file": ".scratch/delete-order/spec.md",
       "source_location": "L22"
+    },
+    {
+      "id": "scratch_delete_order_issues_02_browser_harness",
+      "label": "02-browser-harness.md",
+      "_origin": "ast",
+      "community": 37,
+      "community_name": "02-browser-harness.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "02-browser-harness.md",
+      "source_file": ".scratch/delete-order/issues/02-browser-harness.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "scratch_delete_order_issues_02_browser_harness_02_browser_harness_with_an_in_memory_database",
+      "label": "02: Browser harness with an in-memory database",
+      "_origin": "ast",
+      "community": 37,
+      "community_name": "02-browser-harness.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "02: browser harness with an in-memory database",
+      "source_file": ".scratch/delete-order/issues/02-browser-harness.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "scratch_delete_order_issues_03_colleague_delete",
+      "label": "03-colleague-delete.md",
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "03-colleague-delete.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "03-colleague-delete.md",
+      "source_file": ".scratch/delete-order/issues/03-colleague-delete.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "scratch_delete_order_issues_03_colleague_delete_03_colleague_deletes_their_own_order",
+      "label": "03: Colleague Deletes their own Order",
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "03-colleague-delete.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "03: colleague deletes their own order",
+      "source_file": ".scratch/delete-order/issues/03-colleague-delete.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "scratch_delete_order_issues_04_admin_delete",
+      "label": "04-admin-delete.md",
+      "_origin": "ast",
+      "community": 39,
+      "community_name": "04-admin-delete.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "04-admin-delete.md",
+      "source_file": ".scratch/delete-order/issues/04-admin-delete.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "scratch_delete_order_issues_04_admin_delete_04_admin_deletes_any_of_today_s_orders",
+      "label": "04: Admin Deletes any of today's Orders",
+      "_origin": "ast",
+      "community": 39,
+      "community_name": "04-admin-delete.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "04: admin deletes any of today's orders",
+      "source_file": ".scratch/delete-order/issues/04-admin-delete.md",
+      "source_location": "L1"
     },
     {
       "id": "docs_features_it",
@@ -9225,6 +9689,18 @@
     },
     {
       "source": "app_customer_orders_page_orderhistorypage",
+      "target": "lib_orders_deleteorder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L101",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page_orderhistorypage",
       "target": "contexts_cartcontext_usecart",
       "relation": "calls",
       "_origin": "ast",
@@ -9232,7 +9708,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L26",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page_orderhistorypage",
+      "target": "components_confirmdialog_confirmdialog",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L305",
       "weight": 1.0
     },
     {
@@ -9244,7 +9732,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L39",
+      "source_location": "L49",
       "weight": 1.0
     },
     {
@@ -9256,7 +9744,43 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L39",
+      "source_location": "L49",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page_orderhistorypage",
+      "target": "lib_orders_istoday",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L73",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page_orderhistorypage",
+      "target": "lib_use_row_focus_userowfocus",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L76",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page_orderhistorypage",
+      "target": "lib_use_row_focus_capturerow",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L86",
       "weight": 1.0
     },
     {
@@ -9328,7 +9852,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L129",
+      "source_location": "L130",
       "weight": 1.0
     },
     {
@@ -9340,7 +9864,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L95",
+      "source_location": "L96",
       "weight": 1.0
     },
     {
@@ -9429,6 +9953,78 @@
     },
     {
       "source": "components_adminorderlist_adminorderlist",
+      "target": "lib_orders_istoday",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L110",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist_adminorderlist",
+      "target": "lib_orders_markorderpaid",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L123",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist_adminorderlist",
+      "target": "components_adminorderlist_ispaid",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L248",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist_adminorderlist",
+      "target": "lib_use_row_focus_capturerow",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L249",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist_adminorderlist",
+      "target": "lib_orders_deleteorder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L266",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist_adminorderlist",
+      "target": "lib_orders_removeorder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L309",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist_adminorderlist",
       "target": "components_ui_button_button",
       "relation": "calls",
       "_origin": "ast",
@@ -9436,7 +10032,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L263",
+      "source_location": "L345",
       "weight": 1.0
     },
     {
@@ -9448,7 +10044,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L277",
+      "source_location": "L363",
       "weight": 1.0
     },
     {
@@ -9460,7 +10056,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L287",
+      "source_location": "L373",
       "weight": 1.0
     },
     {
@@ -9472,7 +10068,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L310",
+      "source_location": "L401",
       "weight": 1.0
     },
     {
@@ -9484,7 +10080,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L324",
+      "source_location": "L415",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist_adminorderlist",
+      "target": "components_adminorderlist_deletemessage",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L432",
       "weight": 1.0
     },
     {
@@ -9496,7 +10104,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L337",
+      "source_location": "L443",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist_adminorderlist",
+      "target": "lib_use_row_focus_userowfocus",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -9508,7 +10128,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L497",
+      "source_location": "L623",
       "weight": 1.0
     },
     {
@@ -9520,7 +10140,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L412",
+      "source_location": "L527",
       "weight": 1.0
     },
     {
@@ -9561,18 +10181,6 @@
     },
     {
       "source": "components_confirmdialog_confirmdialog",
-      "target": "components_ui_modal_modal",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "components/ConfirmDialog.tsx",
-      "source_location": "L50",
-      "weight": 1.0
-    },
-    {
-      "source": "components_confirmdialog_confirmdialog",
       "target": "components_ui_button_button",
       "relation": "calls",
       "_origin": "ast",
@@ -9580,7 +10188,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/ConfirmDialog.tsx",
-      "source_location": "L76",
+      "source_location": "L112",
+      "weight": 1.0
+    },
+    {
+      "source": "components_confirmdialog_confirmdialog",
+      "target": "components_ui_modal_modal",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/ConfirmDialog.tsx",
+      "source_location": "L84",
       "weight": 1.0
     },
     {
@@ -9796,7 +10416,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L128",
+      "source_location": "L47",
       "weight": 1.0
     },
     {
@@ -9808,7 +10428,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L220",
+      "source_location": "L87",
       "weight": 1.0
     },
     {
@@ -10300,7 +10920,187 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/ui/Modal.tsx",
-      "source_location": "L44",
+      "source_location": "L47",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_addorder",
+      "target": "lib_orders_copyitems",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L80",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_addorder",
+      "target": "lib_orders_roundcents",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L93",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_deleteorder",
+      "target": "lib_orders_loadorderstate",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L152",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_deleteorder",
+      "target": "lib_orders_subtractorder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L158",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_deleteorder",
+      "target": "lib_orders_writeconsolidated",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L158",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_loadorderstate",
+      "target": "lib_orders_readorders",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L131",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_markorderpaid",
+      "target": "lib_orders_readorders",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L205",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_markorderpaid",
+      "target": "lib_orders_istoday",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L210",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_markorderpaid",
+      "target": "lib_orders_addorder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L215",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_removeorder",
+      "target": "lib_orders_loadorderstate",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L175",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_removeorder",
+      "target": "lib_orders_subtractorder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L181",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_removeorder",
+      "target": "lib_orders_writeconsolidated",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L183",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_subtractorder",
+      "target": "lib_orders_copyitems",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L54",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_subtractorder",
+      "target": "lib_orders_nonnegative",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L66",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders_subtractorder",
+      "target": "lib_orders_roundcents",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "lib/orders.ts",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -10736,6 +11536,18 @@
       "weight": 1.0
     },
     {
+      "source": "components_adminorderlist_deletetarget",
+      "target": "lib_use_row_focus_rowfocustarget",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
       "source": "components_adminorderlist_ordercardprops",
       "target": "types_index_order",
       "relation": "references",
@@ -10744,7 +11556,7 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L350",
+      "source_location": "L459",
       "weight": 1.0
     },
     {
@@ -10768,7 +11580,7 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L15",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -10780,7 +11592,7 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L16",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -11248,7 +12060,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
@@ -11260,7 +12072,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -11272,7 +12084,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -11284,7 +12096,91 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page",
+      "target": "lib_orders_deleteorder",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page",
+      "target": "lib_orders_istoday",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page",
+      "target": "lib_orders_not_today_refusal",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page",
+      "target": "lib_use_row_focus_capturerow",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page",
+      "target": "lib_use_row_focus_rowfocustarget",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page",
+      "target": "lib_use_row_focus_userowfocus",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page",
+      "target": "components_confirmdialog_confirmdialog",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -11589,7 +12485,7 @@
     },
     {
       "source": "components_adminorderlist",
-      "target": "components_orderdetailmodal_orderdetailmodal",
+      "target": "lib_use_row_focus_capturerow",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -11601,7 +12497,31 @@
     },
     {
       "source": "components_adminorderlist",
-      "target": "components_ui_button_button",
+      "target": "lib_use_row_focus_rowfocustarget",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
+      "target": "lib_use_row_focus_userowfocus",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
+      "target": "components_confirmdialog_confirmdialog",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -11613,7 +12533,7 @@
     },
     {
       "source": "components_adminorderlist",
-      "target": "components_ui_badge_badge",
+      "target": "components_orderdetailmodal_orderdetailmodal",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -11625,19 +12545,31 @@
     },
     {
       "source": "components_adminorderlist",
-      "target": "lib_instant_db",
+      "target": "components_ui_button_button",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L4",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
       "source": "components_adminorderlist",
-      "target": "lib_instant_id",
+      "target": "components_ui_badge_badge",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
+      "target": "lib_instant_db",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -11661,7 +12593,55 @@
     },
     {
       "source": "components_adminorderlist",
-      "target": "components_confirmdialog_confirmdialog",
+      "target": "lib_orders_deleteorder",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
+      "target": "lib_orders_istoday",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
+      "target": "lib_orders_markorderpaid",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
+      "target": "lib_orders_not_today_refusal",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
+      "target": "lib_orders_removeorder",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -11973,7 +12953,7 @@
     },
     {
       "source": "components_orderdetailmodal",
-      "target": "lib_instant_db",
+      "target": "types_index_consolidatedorder",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -11985,18 +12965,6 @@
     },
     {
       "source": "components_orderdetailmodal",
-      "target": "types_index_consolidatedorder",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L7",
-      "weight": 1.0
-    },
-    {
-      "source": "components_orderdetailmodal",
       "target": "types_index_order",
       "relation": "imports",
       "_origin": "ast",
@@ -12004,7 +12972,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L7",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -12016,7 +12984,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L8",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -12028,7 +12996,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L9",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -12545,6 +13513,42 @@
       "context": "import",
       "source_file": "lib/menu-data.ts",
       "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "types_index_consolidatedorder",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "lib/orders.ts",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "types_index_order",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "lib/orders.ts",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_instant_db",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "lib/orders.ts",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -13434,7 +14438,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -13446,7 +14450,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -13458,7 +14462,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "type_only": true,
       "weight": 1.0
     },
@@ -13471,7 +14475,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -13483,7 +14487,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -13495,7 +14499,43 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page",
+      "target": "lib_orders",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page",
+      "target": "lib_use_row_focus",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "app_customer_orders_page",
+      "target": "components_confirmdialog",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -13971,7 +15011,7 @@
     },
     {
       "source": "components_adminorderlist",
-      "target": "components_orderdetailmodal",
+      "target": "lib_use_row_focus",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -13983,7 +15023,7 @@
     },
     {
       "source": "components_adminorderlist",
-      "target": "components_ui_button",
+      "target": "components_confirmdialog",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -13995,7 +15035,7 @@
     },
     {
       "source": "components_adminorderlist",
-      "target": "components_ui_badge",
+      "target": "components_orderdetailmodal",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -14003,6 +15043,30 @@
       "context": "import",
       "source_file": "components/AdminOrderList.tsx",
       "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
+      "target": "components_ui_button",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
+      "target": "components_ui_badge",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -14080,7 +15144,7 @@
     },
     {
       "source": "components_adminorderlist",
-      "target": "components_confirmdialog",
+      "target": "lib_orders",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -14574,30 +15638,6 @@
     },
     {
       "source": "components_orderdetailmodal",
-      "target": "lib_instant",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L5",
-      "weight": 1.0
-    },
-    {
-      "source": "components_orderdetailmodal",
-      "target": "ref_sonner",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L6",
-      "weight": 1.0
-    },
-    {
-      "source": "components_orderdetailmodal",
       "target": "types_index",
       "relation": "imports_from",
       "_origin": "ast",
@@ -14605,7 +15645,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L7",
+      "source_location": "L5",
       "type_only": true,
       "weight": 1.0
     },
@@ -14618,7 +15658,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L8",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -14630,7 +15670,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L9",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -14974,6 +16014,44 @@
       "weight": 1.0
     },
     {
+      "source": "lib_orders",
+      "target": "ref_instantdb_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "lib/orders.ts",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "types_index",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "lib/orders.ts",
+      "source_location": "L2",
+      "type_only": true,
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_instant",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "lib/orders.ts",
+      "source_location": "L5",
+      "type_only": true,
+      "weight": 1.0
+    },
+    {
       "source": "lib_ravioli_preference",
       "target": "ref_react",
       "relation": "imports_from",
@@ -15105,6 +16183,18 @@
       "source_file": "lib/use-order-checkout.ts",
       "source_location": "L7",
       "type_only": true,
+      "weight": 1.0
+    },
+    {
+      "source": "lib_use_row_focus",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L3",
       "weight": 1.0
     },
     {
@@ -15415,7 +16505,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L20",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -15437,7 +16527,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L143",
+      "source_location": "L144",
       "weight": 1.0
     },
     {
@@ -15448,7 +16538,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L150",
+      "source_location": "L151",
       "weight": 1.0
     },
     {
@@ -15459,7 +16549,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L156",
+      "source_location": "L157",
       "weight": 1.0
     },
     {
@@ -15470,7 +16560,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L169",
+      "source_location": "L170",
       "weight": 1.0
     },
     {
@@ -15481,7 +16571,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L181",
+      "source_location": "L182",
       "weight": 1.0
     },
     {
@@ -16113,13 +17203,57 @@
     },
     {
       "source": "components_adminorderlist",
+      "target": "components_adminorderlist_focusscope",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
+      "target": "components_adminorderlist_deletetarget",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
+      "target": "components_adminorderlist_ispaid",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
+      "target": "components_adminorderlist_deletemessage",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "components_adminorderlist",
       "target": "components_adminorderlist_adminorderlist",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L14",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -16130,7 +17264,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L349",
+      "source_location": "L458",
       "weight": 1.0
     },
     {
@@ -16141,7 +17275,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L354",
+      "source_location": "L464",
       "weight": 1.0
     },
     {
@@ -16152,7 +17286,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L421",
+      "source_location": "L547",
       "weight": 1.0
     },
     {
@@ -16163,7 +17297,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L429",
+      "source_location": "L555",
       "weight": 1.0
     },
     {
@@ -16207,7 +17341,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/ConfirmDialog.tsx",
-      "source_location": "L19",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -16218,7 +17352,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/ConfirmDialog.tsx",
-      "source_location": "L28",
+      "source_location": "L41",
       "weight": 1.0
     },
     {
@@ -16410,24 +17544,24 @@
     },
     {
       "source": "components_orderdetailmodal",
-      "target": "components_orderdetailmodal_orderdetailmodalprops",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L11",
-      "weight": 1.0
-    },
-    {
-      "source": "components_orderdetailmodal",
       "target": "components_orderdetailmodal_orderdetailmodal",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L19",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "components_orderdetailmodal",
+      "target": "components_orderdetailmodal_orderdetailmodalprops",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/OrderDetailModal.tsx",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -16878,7 +18012,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/ui/Modal.tsx",
-      "source_location": "L31",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -20413,6 +21547,215 @@
       "weight": 1.0
     },
     {
+      "source": "lib_orders",
+      "target": "lib_orders_consolidatedvalues",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_writeconsolidated",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L100",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_readorders",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L110",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_loadorderstate",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L127",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_deleteresult",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L136",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_deleteorder",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L147",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_orderlines",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_removeresult",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L165",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_removeorder",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L174",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_not_today_refusal",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_markpaidresult",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L190",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_markorderpaid",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L200",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_roundcents",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_nonnegative",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_copyitems",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_istoday",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_subtractorder",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L47",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_db",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_orders",
+      "target": "lib_orders_addorder",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orders.ts",
+      "source_location": "L76",
+      "weight": 1.0
+    },
+    {
       "source": "lib_ravioli_preference",
       "target": "lib_ravioli_preference_writeraviolipreference",
       "relation": "contains",
@@ -21191,6 +22534,61 @@
       "confidence_score": 1.0,
       "source_file": "lib/use-order-checkout.ts",
       "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_use_row_focus",
+      "target": "lib_use_row_focus_rowfocustarget",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_use_row_focus",
+      "target": "lib_use_row_focus_capturerow",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_use_row_focus",
+      "target": "lib_use_row_focus_rowfocusoptions",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_use_row_focus",
+      "target": "lib_use_row_focus_rowfocus",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L38",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_use_row_focus",
+      "target": "lib_use_row_focus_userowfocus",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L50",
       "weight": 1.0
     },
     {
@@ -22030,6 +23428,50 @@
       "weight": 1.0
     },
     {
+      "source": "scratch_delete_order_issues_01_shared_order_logic",
+      "target": "scratch_delete_order_issues_01_shared_order_logic_01_shared_order_logic_safe_remove_and_mark_as_paid",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".scratch/delete-order/issues/01-shared-order-logic.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "scratch_delete_order_issues_02_browser_harness",
+      "target": "scratch_delete_order_issues_02_browser_harness_02_browser_harness_with_an_in_memory_database",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".scratch/delete-order/issues/02-browser-harness.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "scratch_delete_order_issues_03_colleague_delete",
+      "target": "scratch_delete_order_issues_03_colleague_delete_03_colleague_deletes_their_own_order",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".scratch/delete-order/issues/03-colleague-delete.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "scratch_delete_order_issues_04_admin_delete",
+      "target": "scratch_delete_order_issues_04_admin_delete_04_admin_deletes_any_of_today_s_orders",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".scratch/delete-order/issues/04-admin-delete.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
       "source": "scratch_delete_order_spec",
       "target": "scratch_delete_order_spec_spec_delete_an_order",
       "relation": "contains",
@@ -22526,6 +23968,42 @@
       "weight": 1.0
     },
     {
+      "source": "scratch_delete_order_issues_01_shared_order_logic_01_shared_order_logic_safe_remove_and_mark_as_paid",
+      "target": "components_adminorderlist_adminorderlist",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "context": "AdminOrderList",
+      "source_file": ".scratch/delete-order/issues/01-shared-order-logic.md",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "scratch_delete_order_issues_01_shared_order_logic_01_shared_order_logic_safe_remove_and_mark_as_paid",
+      "target": "components_confirmdialog_confirmdialog",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "context": "ConfirmDialog",
+      "source_file": ".scratch/delete-order/issues/01-shared-order-logic.md",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "scratch_delete_order_issues_01_shared_order_logic_01_shared_order_logic_safe_remove_and_mark_as_paid",
+      "target": "components_orderdetailmodal_orderdetailmodal",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "context": "OrderDetailModal",
+      "source_file": ".scratch/delete-order/issues/01-shared-order-logic.md",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
       "source": "docs_admin_registration_feature_1_database_schema_lib_instant_ts",
       "target": "lib_instant_systemsettings",
       "relation": "references",
@@ -22560,8 +24038,32 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L145",
       "weight": 1.0
+    },
+    {
+      "source": "scratch_delete_order_issues_01_shared_order_logic_01_shared_order_logic_safe_remove_and_mark_as_paid",
+      "target": "lib_orders_deleteorder",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "context": "deleteOrder",
+      "source_file": ".scratch/delete-order/issues/01-shared-order-logic.md",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "scratch_delete_order_issues_01_shared_order_logic_01_shared_order_logic_safe_remove_and_mark_as_paid",
+      "target": "lib_orders_removeorder",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "context": "removeOrder",
+      "source_file": ".scratch/delete-order/issues/01-shared-order-logic.md",
+      "source_location": "L13",
+      "weight": 1.0
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "ab7001775b58bc018c258c0773dcd6940f89edd5"
+  "built_at_commit": "e2ed412e6f95eecfe00f531b7863eca146270d96"
 }

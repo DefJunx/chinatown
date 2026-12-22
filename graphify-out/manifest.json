@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "app/(customer)/orders/page.tsx": {
-    "mtime": 1797954892.2621222,
-    "seen": 1797955175.6781242,
-    "ast_hash": "3afd541e9561c9098f5b97ac5e2590e8",
+    "mtime": 1797958679.8969138,
+    "seen": 1797958688.2728286,
+    "ast_hash": "d326f50cb14b2f8ffbc9b8d96bc94910",
     "semantic_hash": ""
   },
   "app/(customer)/page.tsx": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "app/(customer)/statistics/page.tsx": {
-    "mtime": 1797940281.5746102,
-    "seen": 1797941563.7884629,
-    "ast_hash": "d211f0b22767dfa18a7d11dde5bdc5bb",
+    "mtime": 1797958679.8971002,
+    "seen": 1797958688.2728322,
+    "ast_hash": "e6c11280cf270c971e8617db1893f336",
     "semantic_hash": ""
   },
   "app/admin/dashboard/page.tsx": {
@@ -96,15 +96,15 @@
     "semantic_hash": ""
   },
   "components/AdminOrderList.tsx": {
-    "mtime": 1797940281.5754068,
-    "seen": 1797941563.7884693,
-    "ast_hash": "732d35497f5448fe5b0adac5850d1c92",
+    "mtime": 1797958679.8971002,
+    "seen": 1797958688.272844,
+    "ast_hash": "0556cdc990bd54662969a658e9d2c36e",
     "semantic_hash": ""
   },
   "components/ConfirmDialog.tsx": {
-    "mtime": 1797951227.9582508,
-    "seen": 1797952333.4592135,
-    "ast_hash": "b286bc93f489744f2b3a4febe290d482",
+    "mtime": 1797958679.8974383,
+    "seen": 1797958688.2728474,
+    "ast_hash": "a54e5aaa1d91e198a494d327604bbc1a",
     "semantic_hash": ""
   },
   "components/DishCard.tsx": {
@@ -138,9 +138,9 @@
     "semantic_hash": ""
   },
   "components/OrderDetailModal.tsx": {
-    "mtime": 1797951922.880614,
-    "seen": 1797952333.4592218,
-    "ast_hash": "5e455b2cdcc5102ffa5af60a7e653a69",
+    "mtime": 1797958679.8974383,
+    "seen": 1797958688.272855,
+    "ast_hash": "94ee756f1c508b32b88eee07fbd46e06",
     "semantic_hash": ""
   },
   "components/RavioliSnow.tsx": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "components/ui/Modal.tsx": {
-    "mtime": 1797954357.4210422,
-    "seen": 1797955175.6781452,
-    "ast_hash": "bca410e5193ee933b5f7ac0ac9da8609",
+    "mtime": 1797958679.8974383,
+    "seen": 1797958688.272863,
+    "ast_hash": "b3ef963dbcdc46a41b3fb265dbf9529c",
     "semantic_hash": ""
   },
   "components/ui/Toggle.tsx": {
@@ -909,6 +909,42 @@
     "mtime": 1797955280.988064,
     "seen": 1797955345.839948,
     "ast_hash": "18506bbfbc872f1085907bb3648a69d3",
+    "semantic_hash": ""
+  },
+  "lib/orders.ts": {
+    "mtime": 1797958679.8974383,
+    "seen": 1797958688.2728722,
+    "ast_hash": "c2b4576066d16090c4f2850bec78f7a8",
+    "semantic_hash": ""
+  },
+  "lib/use-row-focus.ts": {
+    "mtime": 1797958679.8974383,
+    "seen": 1797958688.2728806,
+    "ast_hash": "a7ef711aae4413f7e1f421c73304b551",
+    "semantic_hash": ""
+  },
+  ".scratch/delete-order/issues/01-shared-order-logic.md": {
+    "mtime": 1797958679.8959165,
+    "seen": 1797958688.2728906,
+    "ast_hash": "2f4257c003964f95d8142889ae34b8b2",
+    "semantic_hash": ""
+  },
+  ".scratch/delete-order/issues/02-browser-harness.md": {
+    "mtime": 1797958679.896694,
+    "seen": 1797958688.272892,
+    "ast_hash": "fbe6cb3294ad31ce38f5b93f851ad091",
+    "semantic_hash": ""
+  },
+  ".scratch/delete-order/issues/03-colleague-delete.md": {
+    "mtime": 1797958679.896694,
+    "seen": 1797958688.2728927,
+    "ast_hash": "1cdd57d047f3f314f56e5c608c1750b7",
+    "semantic_hash": ""
+  },
+  ".scratch/delete-order/issues/04-admin-delete.md": {
+    "mtime": 1797958679.896807,
+    "seen": 1797958688.2728937,
+    "ast_hash": "6af99d763f689f60da26f6823a2de838",
     "semantic_hash": ""
   }
 }

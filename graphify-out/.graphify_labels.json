@@ -17,7 +17,7 @@
   "15": "compilerOptions",
   "16": "devDependencies",
   "17": ".prettierrc.json",
-  "18": "MiniCart.tsx",
+  "18": "AdminOrderList.tsx",
   "19": "Agent skills",
   "20": "Issue tracker: Local Markdown",
   "21": "Domain Docs",
@@ -35,5 +35,8 @@
   "33": "(customer)/page.tsx",
   "34": "dependencies",
   "35": "tailwind.config.ts",
-  "36": "Spec: delete an Order"
+  "36": "Spec: delete an Order",
+  "37": "02-browser-harness.md",
+  "38": "03-colleague-delete.md",
+  "39": "04-admin-delete.md"
 }
