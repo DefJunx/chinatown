@@ -11,15 +11,11 @@ interface ModalProps {
   children: React.ReactNode;
   /** max-width utility class, e.g. "max-w-md" */
   size?: string;
-  /** align panel: center (default) or right-side drawer */
-  variant?: "center" | "drawer";
   showClose?: boolean;
   className?: string;
   labelClose?: string;
   /** id of the visible title; becomes the dialog's accessible name */
   labelledBy?: string;
-  /** accessible name when there is no visible title */
-  label?: string;
   /** id of the message that explains the dialog */
   describedBy?: string;
   role?: "dialog" | "alertdialog";
@@ -37,12 +33,10 @@ export const Modal: React.FC<ModalProps> = ({
   onClose,
   children,
   size = "max-w-md",
-  variant = "center",
   showClose = true,
   className = "",
   labelClose = "Chiudi",
   labelledBy,
-  label,
   describedBy,
   role = "dialog",
   initialFocusRef,
@@ -55,21 +49,16 @@ export const Modal: React.FC<ModalProps> = ({
 
   if (!present || typeof document === "undefined") return null;
 
-  const isDrawer = variant === "drawer";
   const overlayAnim = closing
     ? "motion-safe:animate-fade-out pointer-events-none"
     : "motion-safe:animate-fade-in";
   const panelAnim = closing
-    ? isDrawer
-      ? "motion-safe:animate-slide-out"
-      : "motion-safe:animate-fade-out"
-    : isDrawer
-      ? "motion-safe:animate-slide-in"
-      : "motion-safe:animate-scale-in";
+    ? "motion-safe:animate-fade-out"
+    : "motion-safe:animate-scale-in";
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-50 flex ${isDrawer ? "justify-end" : "items-center justify-center p-4"} bg-black/70 backdrop-blur-sm ${overlayAnim}`}
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm ${overlayAnim}`}
       onClick={onClose}
     >
       <div
@@ -77,17 +66,16 @@ export const Modal: React.FC<ModalProps> = ({
         role={role}
         aria-modal="true"
         aria-labelledby={labelledBy}
-        aria-label={labelledBy ? undefined : label}
         aria-describedby={describedBy}
         tabIndex={-1}
-        className={`relative border border-border bg-surface text-ink outline-none ${isDrawer ? "h-full w-full max-w-md border-y-0 border-r-0" : `w-full rounded-xl ${size} p-6 shadow-neon-red`} ${panelAnim} ${className}`}
+        className={`relative w-full rounded-xl border border-border bg-surface p-6 text-ink shadow-neon-red outline-none ${size} ${panelAnim} ${className}`}
         onClick={(e) => e.stopPropagation()}
       >
         {showClose && (
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-4 top-4 z-10 rounded-md p-1 text-ink-muted transition-all hover:rotate-90 hover:scale-110 hover:text-neon-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
+            className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-md text-ink-muted transition-all hover:rotate-90 hover:scale-110 hover:text-neon-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
             aria-label={labelClose}
           >
             <X size={24} aria-hidden="true" />

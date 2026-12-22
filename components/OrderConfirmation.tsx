@@ -79,7 +79,7 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
         <ul className="space-y-2 rounded-lg border border-border bg-surface-raised p-4">
           {order.items.map((item) => (
             <li key={item.id} className="flex justify-between gap-3 text-ink">
-              <span>
+              <span className="min-w-0 break-words">
                 {item.quantity}x {item.name}
               </span>
               <span className="shrink-0 font-medium text-gold">

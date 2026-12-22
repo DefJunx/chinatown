@@ -174,20 +174,20 @@ Three neon lights on dark lacquer, with warm off-white text.
 - **Jade Tube** (#2ff5b0): success and completion, such as a dish added, an order paid or an order completed.
 
 ### Neutral
-- **Lacquer Black** (#0d0709): the page background, and the text on gold and jade buttons.
+- **Lacquer Black** (#0d0709): the page background, and the text on gold and jade buttons and on the ordering flow's red buttons.
 - **Back-Alley Brown** (#1a1013): cards, dialogs, the cart and text fields.
 - **Doorway Brown** (#241519): panels inside cards, filter chips, the search field and the cart's header and footer.
 - **Hairline Plum** (#3a2329): borders and dividers. It is faint against the surfaces (1.29:1 on Back-Alley Brown).
 - **Rice Paper** (#f5e9e0): main text (15.62:1 on Back-Alley Brown).
 - **Smoke** (#a8938b): secondary text, labels and inactive navigation (6.40:1 on Back-Alley Brown).
-- **White** (#ffffff): text on neon red buttons and the knob of the switches.
+- **White** (#ffffff): text on the shared neon red button, and the knob of the switches.
 
 Status colours share one tint recipe: the accent at 10-15% opacity as the fill, the same accent at 40-60% as the border, and the full accent as the text.
 
 **Known contrast gaps.** These ship today and are not patterns to copy:
-- White on Neon Sign Red is 3.65:1, below the 4.5:1 needed for button text at 14-16px. Lacquer Black on the same red is 5.48:1.
-- Neon Sign Red on its own 15% tint over Back-Alley Brown is 4.38:1.
-- Smoke at 60% opacity (placeholders) is 3.06:1 and at 70% (order dates) is 3.73:1 on Back-Alley Brown.
+- White on Neon Sign Red is 3.65:1, below the 4.5:1 needed for button text at 14-16px. The shared neon button still uses it outside the ordering flow (sign-in, profile, setup and some admin screens). The ordering flow uses Lacquer Black on red instead, at 5.48:1.
+
+The ordering flow meets 4.5:1 for its text: search placeholders use full Smoke (6.03:1 on Doorway Brown), order dates use full Smoke (6.40:1 on Back-Alley Brown), and the active chip uses Neon Sign Red on a 10% tint (5.08:1).
 
 ### Named Rules
 **The Red Leads Rule.** Neon red is the main accent. Gold and jade support it and keep their own meanings.
@@ -223,7 +223,7 @@ The menu grid has one column on phones, where each dish is a compact row, two fr
 
 Spacing follows 4px steps. Inside components 8, 12 and 16px are the usual gaps. Cards use 16, 20 or 24px of padding, and sign-in cards use 32px.
 
-The header stays at the top while scrolling, and the search and category bar stays directly under it. Below 640px the header drops its tagline and the bar is one search field above one row of category chips that scrolls sideways. The Ravioli Snow button sits in the bottom-left corner and the admin shortcut in the bottom-right, both 24px from the edges.
+The header stays at the top while scrolling, and the search and category bar stays directly under it. The bar's background and hairline run the full width of the screen, while its content stays in the page container. The header drops its tagline below 640px and between 768px and 1023px. The category chips sit in one row that scrolls sideways, under the search field below 640px and beside it from there up. The site name is 20px below 360px, 24px from 360px, 30px from 390px and 36px from 640px, except 24px from 768px to 1023px, where the full navigation needs the room. The Ravioli Snow button sits in the bottom-left corner and the admin shortcut in the bottom-right, both 24px from the edges.
 
 ## Elevation & Depth
 
@@ -247,7 +247,7 @@ Dialogs and the cart sit over a black layer at 70% opacity with a 4px blur. The 
 Corners are gently rounded and grow with the size of the element:
 - **Controls** (6px): buttons, text fields, alerts and choice rows.
 - **Nested panels** (8px): cart items and dish lists inside orders.
-- **Cards and dialogs** (12px): dish cards, order cards, the search panel and dialogs.
+- **Cards and dialogs** (12px): dish cards, order cards, the no-results and closed-ordering panels and dialogs.
 - **Sign-in cards** (16px): sign-in, setup and profile.
 - **Pills and circles** (9999px): filter chips, status chips, switches, icon discs and floating buttons.
 
@@ -263,13 +263,13 @@ Solid, compact signs that light up when touched.
 - **Variants:** neon red for the main action, gold for admin actions, jade for payment and confirmation, ghost for secondary actions and danger for destructive ones.
 - **Hover:** grows to 103% over 300ms. Solid buttons gain a halo in their own colour, ghost buttons turn red, and danger buttons fill with red.
 - **Active:** shrinks to 95%.
-- **Focus:** the browser's default outline; there is no custom style.
-- **Disabled and loading:** 50% opacity. Loading adds a spinning icon.
+- **Focus:** a 2px Neon Sign Red outline, 2px from the edge, on buttons, chips, links and dish add controls. Fields use the red border and ring instead.
+- **Disabled and loading:** 50% opacity. Loading adds a spinning icon. The cart's send button stays focusable while an order sends: it reads "Invio in corso..." with a spinner rather than fading.
 - **Gap to the intended feel:** press and hover respond, but the movement is a plain ease without bounce, and the size is compact, not chunky.
 
 ### Chips
 Small pills that carry a filter or a status.
-- **Filter chips:** Doorway Brown with Smoke text. Active chips use the red tint, red text and a red halo. They grow to 105% on hover and shrink to 95% on press.
+- **Filter chips:** 40px tall, Doorway Brown with Smoke text. The active chip uses a 10% red tint, red text and a red halo. They grow to 105% on hover and shrink to 95% on press. Each chip reports its state with `aria-pressed`, inside a group labelled "Categorie".
 - **Status chips:** the tint recipe in gold (waiting), red (in progress) or jade (completed), with a 14px icon. They do not respond to touch.
 
 ### Cards / Containers
@@ -281,10 +281,10 @@ Dark panels that glow when the pointer reaches them.
 
 ### Inputs / Fields
 Quiet dark fields that light up in red.
-- **Style:** Back-Alley Brown, 6px corners, a 1px border and 10px by 16px of padding, under an uppercase Smoke label.
+- **Style:** Back-Alley Brown (the menu search uses Doorway Brown), 6px corners, a 1px border and 10px by 16px of padding, under an uppercase Smoke label. The menu search has the label "Cerca piatti" and a 40px clear button that appears only when it has text. Clearing applies at once and returns focus to the field.
 - **Focus:** red border with a 2px red ring at 40% opacity.
 - **Disabled:** 60% opacity.
-- **Error:** there is no field-level style. Errors appear in a red tinted box above the form.
+- **Error:** a blank name gets a red ring and a message under the field. A failed send shows a red tinted box above the cart's send button, which clears on the next attempt.
 - **Choice rows:** the cutlery options are bordered rows that turn red when selected, or gold on the admin side.
 - **Gap to the intended feel:** fields change colour but do not move.
 
@@ -295,23 +295,23 @@ A 56px by 32px pill with a white 24px knob that slides in 300ms. When on, the tr
 A sticky, translucent bar under the site name. Links are uppercase Smoke labels that turn Rice Paper on hover. The active link is red with a neon glow. The round cart button grows to 110% on hover, and it wiggles while its gold count bounces when a dish is added.
 
 ### Dialogs and Cart
-Dialogs scale in from 90% over 300ms. The cart slides in from the right over 300ms. Confirmation dialogs add a small surprise: the icon bounces in and wiggles. The cart's quantity buttons are about 26px square, the furthest from chunky in the ordering path.
+Dialogs scale in from 90% over 300ms. The cart slides in from the right over 300ms. The cart holds the whole checkout: the dishes with their quantity and remove buttons, the name and cutlery fields, the total and one send button. Its quantity, remove and close buttons are 44px. Escape closes the top dialog or the cart, Tab stays inside it, and focus returns to the control that opened it. After an order is sent, a confirmation dialog stays until it is dismissed. It lists the dishes and total, says that the organiser must be paid before the order joins the group, and offers "I Miei Ordini" and "Chiudi". Its icon scales in.
 
 ### Dish Card
 The most animated component, and the closest to the intended feel.
 - **Structure:** a square photo above the dish name, a gold price and an outlined red add button, with a faint brush character in the corner. Below 640px it is a compact row: a 104px square photo at the left, and the name, gold price and add controls at the right.
 - **Hover:** the card rises 2px, gains a red border and halo, its name turns red and the photo zooms to 105% over 500ms.
-- **Adding:** the button fills with red and its plus sign spins. After 200ms it turns jade, bounces and reads "Aggiunto!" for one second.
+- **Adding:** every tap adds one dish; the button is never locked. Once a dish is in the cart, a 40px minus button appears to the left of the add button, which keeps its place. The add button then shows the count, which bounces, with a short "+1" rising above it. Screen readers hear the new count. On the narrowest phones (up to 360px) these controls drop under the price.
 
 ### Ravioli Snow
 The signature element. Small dumplings, 22-32px wide, fall over the menu page with a gentle sway and tilt.
 - **Amount:** about 25 fall at once from 640px, and 12 on phones.
 - **Landing:** some land on the top edge of a dish card, squash, wobble and rest for 3-8 seconds. Then they tip off and fall again. Hovering or pressing a card shakes them loose.
-- **Layering:** they fall behind the cards and text, and rest in front of the cards. They stay below the header, the cart and dialogs.
+- **Layering:** they fall behind the cards and text, and rest in front of the cards. They stay below the header, the cart and dialogs. Text that must read over the snow, such as the no-results and closed-ordering messages, sits on a Back-Alley Brown panel.
 - **Control:** a 48px round button turns them on or off and remembers the choice. It has a gold focus ring. The admin can switch the feature off for everyone, and it does not run when the visitor asks for reduced motion.
 
 ### Motion
-Most changes take 200-300ms with a standard ease. Lists rise 20px into place over 500ms, and the site name flickers once like a sign warming up. Bounce is kept for a few moments: a dish added, an order copied, a confirmation icon and the admin shortcut appearing. Reduced motion currently stops only the Ravioli Snow; the other animations still run.
+Most changes take 200-300ms with a standard ease. Lists rise 20px into place over 500ms, and the site name flickers once like a sign warming up. Bounce is kept for a few moments: the count on a dish card, the cart badge, an order copied and the admin shortcut appearing. Reduced motion stops the Ravioli Snow and the entrance, flicker, wiggle and bounce animations of the page; hover and press movements and the loading spinners still run.
 
 ### Named Rules
 **The Passing Ravioli Rule.** Ravioli Snow is decoration. It never blocks a click, never covers the header, cart or dialogs, and can always be turned off.

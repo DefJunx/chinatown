@@ -66,7 +66,8 @@ export default function HomePage() {
         >
           休
         </span>
-        <div className="relative animate-fade-in">
+        {/* Surface behind the message, so the falling ravioli never sit on bare text */}
+        <div className="relative mx-4 rounded-xl border border-border bg-surface/90 px-6 py-10 motion-safe:animate-fade-in">
           <div className="mb-4 text-6xl">🍜</div>
           <h2 className="mb-4 font-display text-4xl uppercase tracking-wide text-neon-red neon-text neon-red-text sm:text-6xl">
             Ordinazioni chiuse!

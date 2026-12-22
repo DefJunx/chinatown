@@ -211,12 +211,12 @@
       {
         "name": "success-bounce",
         "value": "0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
-        "purpose": "Dish added and order copied."
+        "purpose": "Success marks on the admin side."
       },
       {
         "name": "bounce-in",
         "value": "0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
-        "purpose": "Confirmation icon, order success and admin shortcut entrance."
+        "purpose": "Admin confirmation icon and admin shortcut entrance."
       },
       {
         "name": "fade-in-up",
@@ -241,7 +241,7 @@
       {
         "name": "wiggle",
         "value": "0.5s ease-in-out",
-        "purpose": "Cart button when a dish is added, and the confirmation icon."
+        "purpose": "Cart button wiggle when a dish is added."
       },
       {
         "name": "cart-badge-bounce",
@@ -323,7 +323,7 @@
       "refersTo": "filter-chip",
       "description": "Menu category filter, shown active and inactive.",
       "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-active\" type=\"button\">Tutti</button><button class=\"ds-chip\" type=\"button\">Antipasti</button></div>",
-      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { padding: 8px 16px; border: 1px solid rgb(var(--color-border, 58 35 41)); border-radius: 9999px; background: rgb(var(--color-surface-raised, 36 21 25)); color: rgb(var(--color-ink-muted, 168 147 139)); font-family: var(--font-body, 'Hanken Grotesk'), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.025em; text-transform: uppercase; cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); } .ds-chip:hover { transform: scale(1.05); border-color: rgb(var(--color-neon-red, 255 45 85) / 0.4); color: rgb(var(--color-ink, 245 233 224)); } .ds-chip:focus-visible { outline: auto; } .ds-chip:active { transform: scale(0.95); } .ds-chip-active, .ds-chip-active:hover { border-color: rgb(var(--color-neon-red, 255 45 85)); background: rgb(var(--color-neon-red, 255 45 85) / 0.15); color: rgb(var(--color-neon-red, 255 45 85)); box-shadow: 0 0 12px rgb(var(--color-neon-red, 255 45 85) / 0.55), 0 0 32px rgb(var(--color-neon-red, 255 45 85) / 0.28); }"
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { height: 40px; padding: 0 14px; border: 1px solid rgb(var(--color-border, 58 35 41)); border-radius: 9999px; background: rgb(var(--color-surface-raised, 36 21 25)); color: rgb(var(--color-ink-muted, 168 147 139)); font-family: var(--font-body, 'Hanken Grotesk'), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.025em; text-transform: uppercase; cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); } .ds-chip:hover { transform: scale(1.05); border-color: rgb(var(--color-neon-red, 255 45 85) / 0.4); color: rgb(var(--color-ink, 245 233 224)); } .ds-chip:focus-visible { outline: auto; } .ds-chip:active { transform: scale(0.95); } .ds-chip-active, .ds-chip-active:hover { border-color: rgb(var(--color-neon-red, 255 45 85)); background: rgb(var(--color-neon-red, 255 45 85) / 0.1); color: rgb(var(--color-neon-red, 255 45 85)); box-shadow: 0 0 12px rgb(var(--color-neon-red, 255 45 85) / 0.55), 0 0 32px rgb(var(--color-neon-red, 255 45 85) / 0.28); }"
     },
     {
       "name": "Navigation Link",

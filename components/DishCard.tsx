@@ -61,7 +61,7 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
   return (
     <div
       data-dish-card
-      className="group relative flex animate-fade-in-up overflow-clip rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-neon-red/50 hover:shadow-neon-red sm:block"
+      className="group relative flex overflow-clip rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-neon-red/50 hover:shadow-neon-red motion-safe:animate-fade-in-up sm:block"
     >
       {/* Neon top accent */}
       <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-neon-red to-transparent opacity-40 transition-opacity group-hover:opacity-100" />
@@ -92,7 +92,8 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
             €{item.price.toFixed(2)}
           </span>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            {inCart && (
+            {/* The slot keeps the add button in place when the minus button appears */}
+            {inCart ? (
               <button
                 type="button"
                 onClick={handleRemove}
@@ -101,6 +102,8 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
               >
                 <Minus size={18} aria-hidden="true" />
               </button>
+            ) : (
+              <span aria-hidden="true" className="h-11 w-10 shrink-0 sm:w-11" />
             )}
             <div className="relative">
               {/* Decorative feedback, not announced: the live region below covers it */}
@@ -117,7 +120,7 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
                 ref={addButtonRef}
                 type="button"
                 onClick={handleAdd}
-                className={`${controlBase} min-w-[6.5rem] gap-1 px-1.5 sm:min-w-[7.5rem] sm:gap-1.5 sm:px-3`}
+                className={`${controlBase} w-28 gap-1 px-1.5 sm:w-[7.5rem] sm:gap-1.5 sm:px-3`}
                 aria-label={
                   inCart
                     ? `Aggiungi ${item.name} al carrello, ${quantity} nel carrello`

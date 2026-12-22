@@ -112,7 +112,7 @@ export default function OrderHistoryPage() {
       <div className="mb-8">
         <Link
           href="/"
-          className="mb-4 inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-neon-red"
+          className={`mb-4 inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-neon-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red`}
         >
           <ArrowLeft size={20} />
           Torna al Menu
@@ -132,12 +132,12 @@ export default function OrderHistoryPage() {
           <h2 className="mb-2 font-display text-xl uppercase tracking-wide text-ink">
             Nessun ordine ancora
           </h2>
-          <p className="mb-6 text-ink-muted">
+          <p className="mb-6 text-pretty text-ink-muted">
             Non hai ancora effettuato nessun ordine.
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-md border border-neon-red/60 bg-neon-red px-6 py-3 font-semibold uppercase tracking-wide text-white transition-all hover:scale-105 hover:shadow-neon-red active:scale-95"
+            className="inline-flex items-center gap-2 rounded-md border border-neon-red/60 bg-neon-red px-6 py-3 font-semibold uppercase tracking-wide text-bg transition-all hover:scale-105 hover:shadow-neon-red active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
           >
             Sfoglia il Menu
           </Link>
@@ -147,16 +147,16 @@ export default function OrderHistoryPage() {
           {sortedOrders.map((order) => (
             <div
               key={order.id}
-              className="rounded-xl border border-border bg-surface p-6 transition-all animate-fade-in-up hover:border-neon-red/50 hover:shadow-neon-red"
+              className="rounded-xl border border-border bg-surface p-6 transition-all motion-safe:animate-fade-in-up hover:border-neon-red/50 hover:shadow-neon-red"
             >
               <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-sm text-ink-muted/70">
+                  <p className="text-sm text-ink-muted">
                     {formatDate(order.createdAt)}
                   </p>
-                  <p className="font-medium text-ink">
+                  <h2 className="font-medium text-ink">
                     Ordine per: {order.customerName}
-                  </p>
+                  </h2>
                 </div>
                 <div className="flex items-center gap-4">
                   {getStatusBadge(getDisplayStatus(order))}

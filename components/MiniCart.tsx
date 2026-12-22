@@ -180,7 +180,7 @@ export const MiniCart: React.FC<MiniCartProps> = ({ canOrder = true }) => {
                 <button
                   type="button"
                   onClick={handleClose}
-                  className={`rounded-md p-1 text-ink-muted transition-all hover:rotate-90 hover:text-neon-red ${controlFocus}`}
+                  className={`-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-ink-muted transition-all hover:rotate-90 hover:text-neon-red ${controlFocus}`}
                   aria-label="Chiudi carrello"
                 >
                   <X size={24} aria-hidden="true" />
@@ -195,7 +195,7 @@ export const MiniCart: React.FC<MiniCartProps> = ({ canOrder = true }) => {
                 {/* Dishes, then name and cutlery */}
                 <div className="min-h-0 flex-1 overflow-y-auto p-4">
                   {items.length === 0 ? (
-                    <div className="mt-8 animate-fade-in text-center text-ink-muted">
+                    <div className="mt-8 text-center text-ink-muted motion-safe:animate-fade-in">
                       <ShoppingBag
                         size={48}
                         className="mx-auto mb-4 text-border"
@@ -214,7 +214,7 @@ export const MiniCart: React.FC<MiniCartProps> = ({ canOrder = true }) => {
                             style={{ animationDelay: `${index * 50}ms` }}
                           >
                             <div className="mb-2 flex items-start justify-between">
-                              <h3 className="flex-1 font-semibold text-ink">
+                              <h3 className="flex-1 break-words font-semibold text-ink">
                                 {item.name}
                               </h3>
                               <button
@@ -222,7 +222,7 @@ export const MiniCart: React.FC<MiniCartProps> = ({ canOrder = true }) => {
                                 data-cart-control="remove"
                                 onClick={() => removeDish(index, "remove")}
                                 aria-disabled={isSending || undefined}
-                                className={`ml-2 text-ink-muted transition-all hover:scale-110 hover:text-neon-red active:scale-95 aria-disabled:pointer-events-none aria-disabled:opacity-50 ${controlFocus}`}
+                                className={`-mr-2 -mt-2 ml-1 flex h-11 w-11 shrink-0 items-center justify-center text-ink-muted transition-all hover:scale-110 hover:text-neon-red active:scale-95 aria-disabled:pointer-events-none aria-disabled:opacity-50 ${controlFocus}`}
                                 aria-label={`Rimuovi ${item.name}`}
                               >
                                 <X size={18} aria-hidden="true" />
@@ -243,7 +243,7 @@ export const MiniCart: React.FC<MiniCartProps> = ({ canOrder = true }) => {
                                         )
                                   }
                                   aria-disabled={isSending || undefined}
-                                  className={`rounded-md border border-border bg-surface p-1 text-ink transition-all hover:scale-110 hover:border-neon-red/50 active:scale-95 aria-disabled:pointer-events-none aria-disabled:opacity-50 ${controlFocus}`}
+                                  className={`flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-ink transition-all hover:scale-110 hover:border-neon-red/50 active:scale-95 aria-disabled:pointer-events-none aria-disabled:opacity-50 ${controlFocus}`}
                                   aria-label={`Diminuisci quantità di ${item.name}`}
                                 >
                                   <Minus size={16} aria-hidden="true" />
@@ -258,7 +258,7 @@ export const MiniCart: React.FC<MiniCartProps> = ({ canOrder = true }) => {
                                     updateQuantity(item.id, item.quantity + 1)
                                   }
                                   aria-disabled={isSending || undefined}
-                                  className={`rounded-md border border-border bg-surface p-1 text-ink transition-all hover:scale-110 hover:border-neon-red/50 active:scale-95 aria-disabled:pointer-events-none aria-disabled:opacity-50 ${controlFocus}`}
+                                  className={`flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-ink transition-all hover:scale-110 hover:border-neon-red/50 active:scale-95 aria-disabled:pointer-events-none aria-disabled:opacity-50 ${controlFocus}`}
                                   aria-label={`Aumenta quantità di ${item.name}`}
                                 >
                                   <Plus size={16} aria-hidden="true" />
@@ -290,7 +290,7 @@ export const MiniCart: React.FC<MiniCartProps> = ({ canOrder = true }) => {
 
                 {/* Footer: total, error and the single submit stay visible */}
                 {items.length > 0 && (
-                  <div className="shrink-0 animate-fade-in-up space-y-3 border-t border-border bg-surface-raised p-4">
+                  <div className="shrink-0 space-y-3 border-t border-border bg-surface-raised p-4 motion-safe:animate-fade-in-up">
                     <p className="truncate text-sm text-ink-muted">
                       Per <span className="text-ink">{trimmedName || "—"}</span>
                       {" · posate: "}
