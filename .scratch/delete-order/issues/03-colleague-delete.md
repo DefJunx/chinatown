@@ -1,6 +1,6 @@
 # 03: Colleague Deletes their own Order
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 01, 02
 Spec: ../spec.md (stories 1-12, 24-27; "Interface"; "Copy")
 
