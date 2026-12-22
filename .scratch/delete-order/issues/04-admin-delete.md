@@ -1,6 +1,6 @@
 # 04: Admin Deletes any of today's Orders
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 01, 02
 Spec: ../spec.md (stories 13-23, 25-26; "Interface"; "Copy")
 
