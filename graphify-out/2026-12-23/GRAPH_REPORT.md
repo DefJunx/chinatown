@@ -1,17 +1,17 @@
 # Graph Report - chinatown  (2026-12-23)
 
 ## Corpus Check
-- 100 files · ~329,251 words
+- 101 files · ~331,085 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .example 1, .css 1)
 
 ## Summary
-- 845 nodes · 1420 edges · 55 communities (40 shown, 15 thin omitted)
+- 849 nodes · 1451 edges · 55 communities (40 shown, 15 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `33c1129f`
+- Built from commit: `d00e36dc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -43,7 +43,7 @@
 - triage-labels.md
 - check-menu-images.mjs
 - Product
-- MenuGrid.tsx
+- CartContext.tsx
 - Components
 - eslint.config.mjs
 - scripts
@@ -71,7 +71,7 @@
 - 05-review.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `react` - 44 edges
+1. `react` - 45 edges
 2. `RavioliSnow()` - 27 edges
 3. `formatPrice()` - 25 edges
 4. `Button` - 24 edges
@@ -100,8 +100,8 @@
 ## Communities (55 total, 15 thin omitted)
 
 ### Community 0 - "react"
-Cohesion: 0.08
-Nodes (50): AdminDashboardPage(), AdminLayout(), AdminLoginPage(), AdminProfileSetupPage(), AdminSetupPage(), CustomerLayout(), CustomerLayoutContent(), LoginPage() (+42 more)
+Cohesion: 0.09
+Nodes (45): AdminDashboardPage(), AdminLayout(), AdminLoginPage(), AdminProfileSetupPage(), AdminSetupPage(), LoginPage(), ProfilePage(), CartCheckoutFields() (+37 more)
 
 ### Community 1 - "Project Summary: Chinese Takeaway Ordering Website"
 Cohesion: 0.05
@@ -128,16 +128,16 @@ Cohesion: 0.04
 Nodes (48): [1.0.0] - 2025-11-24, [1.1.0] - 2025-11-25, [1.2.0] - 2025-11-25, [1.3.0] - 2025-11-28, [1.3.1] - 2025-11-28, [1.4.0] - 2025-12-03, [1.5.0] - 2025-12-05, [1.6.0] - 2026-01-22 (+40 more)
 
 ### Community 7 - "package.json"
-Cohesion: 0.13
-Nodes (14): name, private, version, autoprefixer, eslint, eslint-config-next, @instantdb/react, postcss (+6 more)
+Cohesion: 0.12
+Nodes (15): name, private, version, autoprefixer, eslint, eslint-config-next, @instantdb/react, postcss (+7 more)
 
 ### Community 8 - "Quick Start Guide"
 Cohesion: 0.17
 Nodes (10): As a Customer, As an Admin, Change Colors, Customize the Menu, Delete the Setup Page (Security), 📞 Need Help?, 🎯 Next Steps, Quick Start Guide (+2 more)
 
 ### Community 9 - "use-dialog.ts"
-Cohesion: 0.09
-Nodes (34): MenuTabs(), MenuTabsProps, ModalProps, RavioliSnowContext, RavioliSnowProvider(), RavioliSnowState, unavailable, readRavioliPreference() (+26 more)
+Cohesion: 0.18
+Nodes (20): activeElement(), DIALOG_CLOSE_MS, DialogOptions, DialogState, Entry, focusablesIn(), inertTouched, isUsable() (+12 more)
 
 ### Community 10 - "🎯 Key Animation Features"
 Cohesion: 0.08
@@ -173,7 +173,7 @@ Nodes (11): arrowParens, bracketSpacing, endOfLine, jsxSingleQuote, plugins, pri
 
 ### Community 18 - "AdminOrderList.tsx"
 Cohesion: 0.09
-Nodes (43): OrderHistoryPage(), AdminOrderList(), ConsolidatedOrderCard(), ConsolidatedOrderCardProps, deleteMessage(), DeleteTarget, FocusScope, isPaid() (+35 more)
+Nodes (42): OrderHistoryPage(), AdminOrderList(), ConsolidatedOrderCard(), ConsolidatedOrderCardProps, deleteMessage(), DeleteTarget, FocusScope, isPaid() (+34 more)
 
 ### Community 19 - "Agent skills"
 Cohesion: 0.29
@@ -195,9 +195,9 @@ Nodes (3): ids, missing, source
 Cohesion: 0.18
 Nodes (10): Brand Commitments, Capabilities and Constraints, Evidence on Hand, Operating Context, Platform, Positioning, Product, Product Principles (+2 more)
 
-### Community 29 - "MenuGrid.tsx"
-Cohesion: 0.09
-Nodes (34): HomePage(), body, brush, display, metadata, RootLayout(), DishCard(), DishCardProps (+26 more)
+### Community 29 - "CartContext.tsx"
+Cohesion: 0.06
+Nodes (55): CustomerLayout(), CustomerLayoutContent(), HomePage(), body, brush, display, metadata, RootLayout() (+47 more)
 
 ### Community 30 - "Components"
 Cohesion: 0.06
@@ -212,8 +212,8 @@ Cohesion: 0.25
 Nodes (8): scripts, build, dev, format, format:check, lint, lint:fix, start
 
 ### Community 33 - "OrderTray.tsx"
-Cohesion: 0.11
-Nodes (30): accentMap, DishStatCard(), DishStatCardProps, StatCard(), StatCardProps, StatisticsPage(), firstDishButton(), Mode (+22 more)
+Cohesion: 0.10
+Nodes (31): accentMap, DishStatCard(), DishStatCardProps, StatCard(), StatCardProps, StatisticsPage(), firstDishButton(), Mode (+23 more)
 
 ### Community 34 - "dependencies"
 Cohesion: 0.29
@@ -260,20 +260,20 @@ Cohesion: 0.67
 Nodes (3): First-Time Admin Setup, Option 1: Using the Setup Page, Option 2: Using InstantDB Dashboard
 
 ## Knowledge Gaps
-- **459 isolated node(s):** `semi`, `trailingComma`, `singleQuote`, `printWidth`, `tabWidth` (+454 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 496 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **456 isolated node(s):** `semi`, `trailingComma`, `singleQuote`, `printWidth`, `tabWidth` (+451 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 493 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `OrderTray.tsx`, `RavioliSnow.tsx`, `package.json`, `use-dialog.ts`, `AdminOrderList.tsx`, `MenuGrid.tsx`?**
+- **Why does `react` connect `react` to `OrderTray.tsx`, `RavioliSnow.tsx`, `package.json`, `use-dialog.ts`, `AdminOrderList.tsx`, `CartContext.tsx`?**
   _High betweenness centrality (0.102) - this node is a cross-community bridge._
 - **What connects `semi`, `trailingComma`, `singleQuote` to the rest of the system?**
-  _459 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _456 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `react` be split into smaller, more focused modules?**
-  _Cohesion score 0.08485540334855403 - nodes in this community are weakly interconnected._
-- **Why does `UserProfile` connect `react` to `Changelog`?**
+  _Cohesion score 0.0913613749434645 - nodes in this community are weakly interconnected._
+- **Why does `UserProfile` connect `react` to `OrderTray.tsx`, `Changelog`?**
   _High betweenness centrality (0.053) - this node is a cross-community bridge._
 - **Should `Project Summary: Chinese Takeaway Ordering Website` be split into smaller, more focused modules?**
   _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._
