@@ -12,6 +12,7 @@ import { ConfirmDialog } from "./ConfirmDialog";
 import { OrderDetailModal } from "./OrderDetailModal";
 import { Button } from "./ui/Button";
 import { Badge } from "./ui/Badge";
+import { formatPrice } from "@/lib/format-price";
 
 /** Where a row's control was: the dashboard's pending list, or the details of a Consolidated Order. */
 type FocusScope = "pending" | "detail";
@@ -30,7 +31,7 @@ interface DeleteTarget {
 const isPaid = (order: Order) => order.status !== "pending";
 
 const deleteMessage = (target: DeleteTarget) => {
-  const amount = `€${target.totalPrice.toFixed(2)}`;
+  const amount = formatPrice(target.totalPrice);
   const base = `Stai per eliminare l'ordine di ${target.customerName} da ${amount}. Non potrai recuperarlo.`;
   return target.paid
     ? `${base} Ricordati di restituire ${amount} a ${target.customerName}. Se hai già inviato la lista al ristorante, avvisali.`
@@ -188,7 +189,7 @@ export const AdminOrderList: React.FC = () => {
     }
     const utensilsText = utensils.length > 0 ? `\n\n*Posate:*\n${utensils.join("\n")}` : "";
 
-    const message = `*Ordine Consolidato*\n${consolidatedOrder.orderIds.length} ordini\nTotale: €${consolidatedOrder.totalPrice.toFixed(2)}\n\n*Piatti:*\n${orderText}${utensilsText}`;
+    const message = `*Ordine Consolidato*\n${consolidatedOrder.orderIds.length} ordini\nTotale: ${formatPrice(consolidatedOrder.totalPrice)}\n\n*Piatti:*\n${orderText}${utensilsText}`;
 
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
@@ -490,7 +491,7 @@ const OrderCard: React.FC<OrderCardProps> = ({
             </p>
           </div>
           <span className="font-display text-xl text-gold">
-            €{order.totalPrice.toFixed(2)}
+            {formatPrice(order.totalPrice)}
           </span>
         </div>
 
@@ -503,7 +504,7 @@ const OrderCard: React.FC<OrderCardProps> = ({
                   {item.quantity}x {item.name}
                 </span>
                 <span className="font-medium text-gold">
-                  €{(item.price * item.quantity).toFixed(2)}
+                  {formatPrice(item.price * item.quantity)}
                 </span>
               </li>
             ))}
@@ -586,7 +587,7 @@ const ConsolidatedOrderCard: React.FC<ConsolidatedOrderCardProps> = ({
             </p>
           </div>
           <span className="font-display text-xl text-gold">
-            €{consolidatedOrder.totalPrice.toFixed(2)}
+            {formatPrice(consolidatedOrder.totalPrice)}
           </span>
         </div>
 
@@ -599,7 +600,7 @@ const ConsolidatedOrderCard: React.FC<ConsolidatedOrderCardProps> = ({
                   {item.quantity}x {item.name}
                 </span>
                 <span className="font-medium text-gold">
-                  €{(item.price * item.quantity).toFixed(2)}
+                  {formatPrice(item.price * item.quantity)}
                 </span>
               </li>
             ))}
@@ -619,7 +620,8 @@ const ConsolidatedOrderCard: React.FC<ConsolidatedOrderCardProps> = ({
           ) : null}
         </div>
 
-        <div className="flex gap-2">
+        {/* On phones WhatsApp takes its own row: three buttons do not fit side by side */}
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           <Button variant="jade" fullWidth onClick={() => onDetail(consolidatedOrder)}>
             <Eye size={18} />
             Dettagli
@@ -635,7 +637,12 @@ const ConsolidatedOrderCard: React.FC<ConsolidatedOrderCardProps> = ({
             <Copy size={18} />
             {isCopied ? "Copiato!" : "Copia"}
           </button>
-          <Button variant="gold" fullWidth onClick={() => onWhatsApp(consolidatedOrder)}>
+          <Button
+            variant="gold"
+            fullWidth
+            className="col-span-2 sm:col-span-1"
+            onClick={() => onWhatsApp(consolidatedOrder)}
+          >
             <MessageCircle size={18} />
             WhatsApp
           </Button>
