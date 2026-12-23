@@ -76,19 +76,12 @@ export default function HomePage() {
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="relative flex min-h-[60vh] flex-col items-center justify-center text-center">
-          <span
-            className="pointer-events-none absolute select-none font-brush text-[10rem] leading-none text-neon-red/10 sm:text-[14rem]"
-            aria-hidden="true"
-          >
-            休
-          </span>
           {/* Surface behind the message, so the falling ravioli never sit on bare text */}
-          <div className="relative mx-4 rounded-xl border border-border bg-surface/90 px-6 py-10 motion-safe:animate-fade-in">
-            <div className="mb-4 text-6xl">🍜</div>
-            <h2 className="neon-text neon-red-text mb-4 font-display text-4xl uppercase tracking-wide text-neon-red sm:text-6xl">
+          <div className="relative mx-4 rounded-xl bg-surface-raised px-6 py-8 motion-safe:animate-fade-in">
+            <h2 className="mb-3 font-display text-[28px] uppercase leading-8 tracking-wide text-ink">
               Ordinazioni chiuse!
             </h2>
-            <p className="text-lg text-ink-muted sm:text-xl">
+            <p className="text-base text-ink-muted">
               Ci scusiamo per il disagio. Torneremo presto con nuovi sapori!
             </p>
             {totalItems > 0 && (

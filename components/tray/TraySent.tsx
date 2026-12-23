@@ -111,7 +111,7 @@ export const TraySent: React.FC<TraySentProps> = ({
             skipFocusReturnOnce();
             onDismiss();
           }}
-          className={`inline-flex min-h-[52px] flex-1 items-center justify-center rounded-[14px] border border-neon-red/60 bg-neon-red px-4 text-[15px] font-extrabold text-bg transition-all duration-200 hover:shadow-neon-red motion-reduce:transition-none ${controlFocus}`}
+          className={`inline-flex min-h-[52px] flex-1 items-center justify-center rounded-[14px] border border-neon-red/60 bg-neon-red px-4 text-[15px] font-extrabold text-bg transition-colors duration-200 hover:bg-neon-red/90 motion-reduce:transition-none ${controlFocus}`}
         >
           I Miei Ordini
         </Link>
