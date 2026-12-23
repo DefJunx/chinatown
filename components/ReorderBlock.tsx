@@ -5,6 +5,8 @@ import Image from "next/image";
 import { useCart } from "@/contexts/CartContext";
 import { formatPrice } from "@/lib/format-price";
 import type { UsualOrder } from "@/lib/reorder";
+import { LARGE_SCREEN_QUERY } from "@/lib/use-media-query";
+import { ORDER_TRAY_TITLE_ID } from "./OrderTray";
 
 /** Most dish photos shown before the "+N" badge */
 const MAX_PHOTOS = 4;
@@ -23,6 +25,12 @@ export function ReorderBlock({ usual }: { usual: UsualOrder }) {
   const addUsual = () => {
     addItems(usual.lines);
     setIsCartOpen(true);
+    // On large screens the column is already on the page: focus moves to it, nothing is sent
+    if (window.matchMedia(LARGE_SCREEN_QUERY).matches) {
+      window.requestAnimationFrame(() =>
+        document.getElementById(ORDER_TRAY_TITLE_ID)?.focus()
+      );
+    }
   };
 
   return (
@@ -65,7 +73,7 @@ export function ReorderBlock({ usual }: { usual: UsualOrder }) {
           </p>
         </div>
 
-        <div className="flex items-center justify-between gap-4 sm:shrink-0 sm:justify-end">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:shrink-0 sm:justify-end">
           <span className="text-lg font-bold text-gold">
             {formatPrice(usual.total)}
           </span>

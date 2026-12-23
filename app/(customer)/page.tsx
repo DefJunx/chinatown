@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { MenuGrid } from "@/components/MenuGrid";
 import { MenuSkeleton } from "@/components/MenuSkeleton";
 import { RavioliSnow } from "@/components/RavioliSnow";
+import { RetryNotice } from "@/components/RetryNotice";
 import { useCart } from "@/contexts/CartContext";
 import { useRavioliSnow } from "@/contexts/RavioliSnowContext";
 import { db, type SystemSettings } from "@/lib/instant";
@@ -17,12 +18,20 @@ export default function HomePage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user } = db.useAuth();
-  const { data, isLoading } = db.useQuery({ systemSettings: {} });
+  const {
+    data,
+    isLoading,
+    error: settingsError,
+  } = db.useQuery({ systemSettings: {} });
   // Same query as the order history: only the signed-in colleague's Orders
-  const { data: ordersData, isLoading: ordersLoading } = db.useQuery(
+  const {
+    data: ordersData,
+    isLoading: ordersLoading,
+    error: ordersError,
+  } = db.useQuery(
     user ? { orders: { $: { where: { userId: user.id } } } } : null
   );
-  const { isHydrated } = useCart();
+  const { isHydrated, totalItems } = useCart();
   const { available, enabled } = useRavioliSnow();
 
   // The menu is plain lacquer black: no grain and no pools of light. Other pages keep them.
@@ -50,11 +59,17 @@ export default function HomePage() {
     return <MenuSkeleton />;
   }
 
+  // A failed settings query leaves the menu out: it is not known whether ordering is open
+  if (settingsError) {
+    return <RetryNotice message="Non riusciamo a caricare il menu. Riprova." />;
+  }
+
   // Get allowOrdering setting, default to true if no settings exist
   const settings = data?.systemSettings?.[0] as SystemSettings | undefined;
   const allowOrdering = settings?.allowOrdering ?? true;
 
-  const orders = (ordersData?.orders ?? []) as Order[];
+  // A failed order query only leaves out "Il solito?"
+  const orders = (ordersError ? [] : (ordersData?.orders ?? [])) as Order[];
   const usual = usualOrder(orders, getAllItems());
 
   if (!allowOrdering) {
@@ -76,6 +91,12 @@ export default function HomePage() {
             <p className="text-lg text-ink-muted sm:text-xl">
               Ci scusiamo per il disagio. Torneremo presto con nuovi sapori!
             </p>
+            {totalItems > 0 && (
+              <p className="mt-4 text-base text-ink">
+                I piatti scelti restano nel vassoio e ci saranno quando le
+                ordinazioni riapriranno.
+              </p>
+            )}
           </div>
           {available && enabled && <RavioliSnow />}
         </div>

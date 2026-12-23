@@ -168,7 +168,7 @@ export const MenuGrid: React.FC<MenuGridProps> = ({ usual }) => {
         onCloseSearch={closeSearch}
       />
 
-      <div ref={resultsRef} className="container mx-auto px-4">
+      <div ref={resultsRef} className="container mx-auto px-4 lg:px-0">
         {/* Hidden while searching, so the results start right under the field */}
         {usualAtLoad && !searchOpen && <ReorderBlock usual={usualAtLoad} />}
 
@@ -200,7 +200,8 @@ export const MenuGrid: React.FC<MenuGridProps> = ({ usual }) => {
               <h2 className="pb-5 font-display text-[28px] uppercase leading-8 tracking-wide text-ink">
                 {category.name}
               </h2>
-              <ul className="-mx-4 sm:mx-0">
+              {/* Two columns of rows from 1024px, read left to right */}
+              <ul className="-mx-4 sm:mx-0 lg:grid lg:grid-cols-2 lg:gap-x-8">
                 {category.items.map((item) => (
                   <DishCard key={item.id} item={item} />
                 ))}

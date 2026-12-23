@@ -71,7 +71,8 @@ export function Header() {
     >
       <div className="container mx-auto flex h-12 items-center justify-between px-4">
         <Link href="/" className={`rounded-md ${focusRing}`}>
-          <h1 className="text-sm font-extrabold uppercase tracking-[0.18em] text-ink min-[360px]:text-base">
+          {/* Narrower tracking below 360px, so the wordmark and the menu button still fit at 200% text */}
+          <h1 className="text-sm font-extrabold uppercase tracking-[0.06em] text-ink min-[360px]:text-base min-[360px]:tracking-[0.18em]">
             CHINATOWN
           </h1>
         </Link>

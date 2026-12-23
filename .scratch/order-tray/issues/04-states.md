@@ -1,6 +1,6 @@
 # 04: States and larger screens
 
-Status: ready-for-agent
+Status: resolved
 Spec: ../spec.md
 Blocked by: 03
 

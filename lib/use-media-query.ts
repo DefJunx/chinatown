@@ -14,3 +14,6 @@ export function useMediaQuery(query: string): boolean {
     () => false
   );
 }
+
+/** From 1024px the order column sits beside the dish list; below it the tray is the bottom sheet */
+export const LARGE_SCREEN_QUERY = "(min-width: 1024px)";

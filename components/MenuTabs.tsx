@@ -67,11 +67,12 @@ export const MenuTabs: React.FC<MenuTabsProps> = ({
   };
 
   return (
+    // From 1024px the strip at the left hides the red edges of rows scrolling under the bar
     <div
       ref={setBarEl}
-      className="sticky top-[var(--sticky-header,0px)] z-20 border-b border-border bg-bg"
+      className="sticky top-[var(--sticky-header,0px)] z-20 border-b border-border bg-bg lg:before:absolute lg:before:inset-y-0 lg:before:-left-4 lg:before:w-4 lg:before:bg-bg lg:before:content-['']"
     >
-      <div className="container mx-auto flex h-11 items-center gap-2 px-4">
+      <div className="container mx-auto flex h-11 items-center gap-2 px-4 lg:px-0">
         {searchOpen ? (
           <div role="search" className="flex min-w-0 flex-1 items-center gap-1">
             <div className="relative min-w-0 flex-1">
@@ -148,7 +149,7 @@ export const MenuTabs: React.FC<MenuTabsProps> = ({
               type="button"
               onClick={onOpenSearch}
               aria-label="Cerca piatti"
-              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink transition-colors hover:text-neon-red ${focusRing}`}
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink transition-colors hover:text-neon-red lg:-mr-3 ${focusRing}`}
             >
               <Search size={20} aria-hidden="true" />
             </button>

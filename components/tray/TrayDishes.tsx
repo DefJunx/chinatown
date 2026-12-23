@@ -82,7 +82,7 @@ export const TrayDishes: React.FC<TrayDishesProps> = ({
               {/* Below about 88px of name the stepper wraps under it: at 320px the name keeps 88px and the stepper stays beside it */}
               <div className="min-w-[88px] flex-1">
                 <h3
-                  className={`break-words text-base font-semibold leading-5 ${
+                  className={`hyphens-auto break-words text-base font-semibold leading-5 ${
                     held ? "text-ink-muted" : "text-ink"
                   }`}
                 >

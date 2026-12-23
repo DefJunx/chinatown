@@ -54,7 +54,7 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
       {inCart && (
         <span
           aria-hidden="true"
-          className="absolute inset-y-0 left-0 w-[3px] bg-neon-red"
+          className="absolute inset-y-0 left-0 w-[3px] bg-neon-red sm:-left-3"
         />
       )}
 
@@ -76,7 +76,8 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
           than its content: photo, two gaps, stepper), so the row is already as tall as it gets with a stepper */}
       <div className="grid min-w-0 grow basis-[88px]">
         <div className="col-start-1 row-start-1 min-w-0 self-center">
-          <h3 className="text-base font-semibold leading-5 text-ink">
+          {/* break-words: a long single word wraps inside the column at large text sizes instead of running past the row */}
+          <h3 className="hyphens-auto break-words text-base font-semibold leading-5 text-ink">
             {item.name}
           </h3>
           <p className="text-[15px] font-bold leading-5 text-gold">
@@ -87,15 +88,17 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
           aria-hidden="true"
           className="invisible col-start-1 row-start-1 self-start [width:calc(100cqw_-_198px)]"
         >
-          <h3 className="text-base font-semibold leading-5">{item.name}</h3>
+          <h3 className="hyphens-auto break-words text-base font-semibold leading-5">
+            {item.name}
+          </h3>
           <p className="text-[15px] font-bold leading-5">
             {formatPrice(item.price)}
           </p>
         </div>
       </div>
 
-      {/* One pill: the add button is always the rightmost control. Pinned 14px from the top, so it stays put when a row grows */}
-      <div className="ml-auto mt-2 flex h-11 shrink-0 items-center self-start rounded-full border border-border bg-surface">
+      {/* One pill: the add button is always the rightmost control. Centred in the row; the row height is reserved for the stepper, so it stays put when the stepper appears */}
+      <div className="ml-auto flex h-11 shrink-0 items-center self-center rounded-full border border-border bg-surface">
         {inCart && (
           <>
             <button

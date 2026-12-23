@@ -15,6 +15,8 @@ interface TraySentProps {
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   /** Dismisses the confirmation */
   onDismiss: () => void;
+  /** Dishes started on the menu while the confirmation shows: kept in the cart, named here */
+  queued: { count: number; total: number } | null;
 }
 
 const controlFocus =
@@ -29,6 +31,7 @@ export const TraySent: React.FC<TraySentProps> = ({
   titleId,
   headingRef,
   onDismiss,
+  queued,
 }) => {
   // Focus the heading so screen readers announce the confirmation
   useEffect(() => {
@@ -60,7 +63,7 @@ export const TraySent: React.FC<TraySentProps> = ({
         <ul className="space-y-2 rounded-lg border border-border bg-surface p-4">
           {order.items.map((item) => (
             <li key={item.id} className="flex justify-between gap-3 text-ink">
-              <span className="min-w-0 break-words">
+              <span className="min-w-0 hyphens-auto break-words">
                 {item.quantity}x {item.name}
               </span>
               <span className="shrink-0 font-medium text-gold">
@@ -85,6 +88,15 @@ export const TraySent: React.FC<TraySentProps> = ({
           Ora paga di persona chi organizza l&apos;ordine. Il tuo ordine entra
           nell&apos;ordine di gruppo solo dopo il pagamento.
         </p>
+
+        {queued && (
+          <p className="text-ink-muted">
+            Nel vassoio ci sono già{" "}
+            {queued.count === 1 ? "1 piatto" : `${queued.count} piatti`},{" "}
+            {formatPrice(queued.total)}: li ritrovi quando chiudi questa
+            conferma.
+          </p>
+        )}
       </div>
 
       <div className="flex shrink-0 gap-3 px-4 pt-3">

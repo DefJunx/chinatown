@@ -2,7 +2,6 @@
 
 import React, {
   useEffect,
-  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -15,6 +14,7 @@ import { toast } from "sonner";
 import { useCart } from "@/contexts/CartContext";
 import { useOrderCheckout } from "@/lib/use-order-checkout";
 import { skipFocusReturnOnce, useDialog } from "@/lib/use-dialog";
+import { LARGE_SCREEN_QUERY, useMediaQuery } from "@/lib/use-media-query";
 import { cutleryLabel, type SubmittedOrder } from "@/lib/submitted-order";
 import { formatPrice } from "@/lib/format-price";
 import { CartCheckoutFields } from "./CartCheckoutFields";
@@ -34,6 +34,9 @@ const CLOSED_HEIGHT = "calc(150px + env(safe-area-inset-bottom))";
 /** The open tray is as tall as its content, never taller than this */
 const OPEN_HEIGHT = "90dvh";
 
+/** Title of the order tray: the dialog's name below 1024px, the column's name beside the list. ReorderBlock focuses it. */
+export const ORDER_TRAY_TITLE_ID = "order-tray-title";
+
 /** The first "Aggiungi" button of the menu: where focus goes when the tray closes with no opener left */
 const firstDishButton = () =>
   document.querySelector<HTMLElement>(
@@ -47,12 +50,17 @@ interface OrderTrayProps {
   active: boolean;
 }
 
-type Mode = "closed" | "open" | "sent";
+/**
+ * closed: the summary strip (below 1024px only); open: the dish list and checkout (the bottom
+ * tray below 1024px, the column from 1024px); column: the open contents as the desktop column;
+ * sent: the confirmation, in the tray or the column.
+ */
+type Mode = "closed" | "open" | "column" | "sent";
 
 /**
- * The order tray: one element at the bottom of the menu that grows from the
- * closed summary to the open dish list, and turns into the confirmation once
- * an order is sent. Below 1024px it is the only way to order.
+ * The order tray: one element that is the bottom tray below 1024px (closed summary, then the
+ * open dish list, then the confirmation) and the order column beside the menu from 1024px. Both
+ * read the same checkout state, which lives here, so resizing never loses it.
  */
 export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
   const {
@@ -64,13 +72,14 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
     isHydrated,
     updateQuantity,
   } = useCart();
+  const large = useMediaQuery(LARGE_SCREEN_QUERY);
   const [sent, setSent] = useState<SubmittedOrder | null>(null);
   const [popIds, setPopIds] = useState<string[]>([]);
   const [keyboard, setKeyboard] = useState<{
     lift: number;
     height: number;
   } | null>(null);
-  const titleId = useId();
+  const titleId = ORDER_TRAY_TITLE_ID;
   const headingRef = useRef<HTMLHeadingElement>(null);
   const openedAtRef = useRef(0);
   // Presses in progress: a press that opened the tray has been released before the tray opens
@@ -96,15 +105,26 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
     else toast.error(message);
   };
   const checkout = useOrderCheckout(handleSubmitted, handleFailed);
-  const { values, isSending } = checkout;
+  const { values, isSending, clearSendError } = checkout;
+  // Ordering reopening starts clean: a refusal from the closed shop is not shown as if it were still true
+  useEffect(() => {
+    if (canOrder) clearSendError();
+  }, [canOrder, clearSendError]);
 
-  const mode: Mode = sent
-    ? "sent"
-    : active && canOrder && isCartOpen
-      ? "open"
-      : "closed";
-  const expanded = mode !== "closed";
-  const dialogOpen = active && expanded;
+  const mode: Mode = !active
+    ? "closed"
+    : sent
+      ? "sent"
+      : canOrder && large
+        ? "column"
+        : canOrder && isCartOpen
+          ? "open"
+          : "closed";
+  const expanded = mode === "open" || mode === "sent";
+  // The bottom tray is a dialog; the column from 1024px is a labelled region, not a dialog
+  const dialogOpen = active && expanded && !large;
+  // The column shows from 1024px while ordering is open, or while a confirmation shows
+  const column = large && isHydrated && (mode === "column" || mode === "sent");
 
   // Escape, backdrop, handle and swipe all come through here
   const dismiss = () => {
@@ -150,11 +170,13 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
     if (!canOrder && isCartOpen) setIsCartOpen(false);
   }, [canOrder, isCartOpen, setIsCartOpen]);
 
+  // The column has no closing step, so a send needs no arming delay
   useEffect(() => {
     if (mode === "open") openedAtRef.current = Date.now();
+    else if (mode === "column") openedAtRef.current = 0;
   }, [mode]);
 
-  // The panel is as tall as its content, up to the screen limit. Its natural height is the padding,
+  // The bottom tray is as tall as its content. Its natural height is the padding,
   // the heading and the foot (fixed), plus the content of the scrolling region. The region itself is
   // not read: it shrinks to nothing while the panel is still at its closed height.
   const regionRef = useRef<HTMLDivElement>(null);
@@ -162,7 +184,7 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
   const footRef = useRef<HTMLDivElement>(null);
   const [contentHeight, setContentHeight] = useState<number | null>(null);
   useLayoutEffect(() => {
-    if (!expanded) return;
+    if (!expanded || large) return;
     const panel = dialog.panelRef.current;
     const inner = innerRef.current;
     if (!panel || !inner) return;
@@ -187,7 +209,23 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
       if (footRef.current) observer.observe(footRef.current);
     }
     return () => observer.disconnect();
-  }, [expanded, mode, dialog.panelRef]);
+  }, [expanded, mode, dialog.panelRef, large]);
+
+  // The closed tray's real height, so the footer clears it even when it grows at large text sizes
+  useLayoutEffect(() => {
+    const panel = dialog.panelRef.current;
+    if (!panel || large) return;
+    const root = document.documentElement;
+    const write = () =>
+      root.style.setProperty("--tray-height", `${panel.offsetHeight}px`);
+    write();
+    const observer = new ResizeObserver(write);
+    observer.observe(panel);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--tray-height");
+    };
+  }, [dialog.panelRef, large, active]);
 
   // Presses are tracked on the window so they are seen before any button handles them
   useEffect(() => {
@@ -220,7 +258,7 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
   // The phone keyboard covers the bottom of the layout viewport: lift the tray above it
   useEffect(() => {
     const viewport = window.visualViewport;
-    if (!viewport || !expanded) return;
+    if (!viewport || !expanded || large) return;
     const update = () => {
       const lift = Math.max(
         0,
@@ -236,7 +274,7 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
       viewport.removeEventListener("scroll", update);
       setKeyboard(null);
     };
-  }, [expanded]);
+  }, [expanded, large]);
 
   // Photos of dishes chosen just now pop in; the dishes already there only change their count
   const trayIds = items
@@ -259,7 +297,7 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
 
   // A send needs a deliberate press: not during the opening, not while a press or key is held
   const sendAllowed = () =>
-    mode === "open" &&
+    (mode === "open" || mode === "column") &&
     totalItems > 0 &&
     !isSending &&
     Date.now() >= openedAtRef.current + SEND_ARM_MS &&
@@ -302,17 +340,148 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
 
   const visible = isHydrated && (dialogOpen || (canOrder && items.length > 0));
   const trayDishes = items.filter((item) => item.quantity > 0);
-  const open = mode === "open";
+  // The form is open in the bottom tray's "open" mode and always in the column
+  const open = mode === "open" || mode === "column";
+  // The column with nothing in it: the heading and a hint, no name, cutlery or total
+  const emptyColumn = large && items.length === 0;
   const lift = keyboard?.lift ?? 0;
   const limit = keyboard
     ? `min(${OPEN_HEIGHT}, ${keyboard.height * 0.9}px)`
     : OPEN_HEIGHT;
-  const height = !expanded
-    ? CLOSED_HEIGHT
-    : contentHeight === null
-      ? limit
-      : `min(${contentHeight}px, ${limit})`;
+  // Closed, the tray is at least about 150px and grows with its content at large text sizes
+  const sizeStyle = !expanded
+    ? { minHeight: CLOSED_HEIGHT }
+    : {
+        height:
+          contentHeight === null ? limit : `min(${contentHeight}px, ${limit})`,
+      };
 
+  const sentBody = sent && (
+    <div ref={regionRef} className="min-h-0 flex-1 overflow-y-auto">
+      <div ref={innerRef}>
+        <TraySent
+          order={sent}
+          titleId={titleId}
+          headingRef={headingRef}
+          onDismiss={dismiss}
+          queued={
+            totalItems > 0 ? { count: totalItems, total: totalPrice } : null
+          }
+        />
+      </div>
+    </div>
+  );
+
+  // One form and one foot for both modes, so the red button is the same element when its label changes
+  const formBody = (
+    <form
+      onSubmit={sendTray}
+      noValidate
+      className="flex min-h-0 min-w-0 flex-1 flex-col px-4"
+    >
+      {open && (
+        // Just under the handle bar; the handle's touch area runs behind it, and taps on the title do nothing
+        <h2
+          id={titleId}
+          ref={headingRef}
+          tabIndex={-1}
+          className="relative z-20 inline-flex h-8 shrink-0 items-center self-start text-base font-bold text-ink outline-none"
+        >
+          Il tuo vassoio
+        </h2>
+      )}
+
+      <div
+        ref={regionRef}
+        className={open ? "min-h-0 flex-1 overflow-y-auto" : "shrink-0"}
+      >
+        <div ref={innerRef}>
+          {open ? (
+            emptyColumn ? (
+              <p className="py-2 text-base leading-6 text-ink-muted">
+                Aggiungi i piatti dal menu: li vedi qui, con il totale e il
+                pulsante per inviare.
+              </p>
+            ) : (
+              <>
+                {items.length === 0 ? (
+                  <p className="py-6 text-center text-ink-muted">
+                    Il tuo vassoio è vuoto
+                  </p>
+                ) : (
+                  <TrayDishes
+                    items={items}
+                    onQuantityChange={updateQuantity}
+                    sending={isSending}
+                  />
+                )}
+                <div className="mt-4">
+                  <CartCheckoutFields
+                    customerName={values.customerName}
+                    onCustomerNameChange={checkout.setCustomerName}
+                    nameError={checkout.nameError}
+                    nameInputRef={checkout.nameInputRef}
+                    forks={values.forks}
+                    chopsticks={values.chopsticks}
+                    onCutleryChange={checkout.setCutlery}
+                    sending={isSending}
+                  />
+                </div>
+              </>
+            )
+          ) : (
+            // At least 48px, and taller when the total wraps at large text sizes
+            <div className="flex min-h-[48px] items-center justify-between gap-3">
+              <TrayPhotos items={trayDishes} popIds={popSet} />
+              <div className="shrink-0 text-right">
+                <p className="text-sm leading-4 text-ink-muted">
+                  {totalItems === 1 ? "1 piatto" : `${totalItems} piatti`}
+                </p>
+                <p className="whitespace-nowrap font-display text-[28px] tabular-nums leading-8 text-gold">
+                  {formatPrice(totalPrice)}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {!emptyColumn && (
+        <div
+          ref={footRef}
+          className={`min-w-0 shrink-0 ${open ? "pt-3" : "pt-2"}`}
+        >
+          <TrayFoot
+            open={open}
+            totalPrice={totalPrice}
+            totalItems={totalItems}
+            customerName={values.customerName.trim()}
+            cutlery={cutleryLabel(values)}
+            sendError={checkout.sendError}
+            sending={isSending}
+            onOpen={() => setIsCartOpen(true)}
+          />
+        </div>
+      )}
+    </form>
+  );
+
+  // From 1024px: the column beside the list. Its own region, not a dialog: no backdrop, focus trap, handle or scroll lock.
+  // Its sticky top is under the header, and only the dish list inside it scrolls.
+  if (large) {
+    if (!column) return null;
+    return (
+      <section
+        aria-labelledby={titleId}
+        data-tray-mode={mode}
+        className="sticky top-[calc(var(--sticky-header,0px)+16px)] z-20 mt-4 flex max-h-[calc(100dvh_-_var(--sticky-header,0px)_-_32px)] w-80 shrink-0 flex-col self-start overflow-hidden rounded-xl bg-surface-raised pb-4 pt-4 text-ink xl:w-[360px]"
+      >
+        {mode === "sent" && sent ? sentBody : formBody}
+      </section>
+    );
+  }
+
+  // Below 1024px: the bottom tray
   return createPortal(
     <div className="pointer-events-none fixed inset-0 z-40">
       <div
@@ -332,7 +501,7 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
         aria-modal={expanded || undefined}
         aria-labelledby={titleId}
         tabIndex={-1}
-        style={{ height, bottom: lift }}
+        style={{ ...sizeStyle, bottom: lift }}
         className={`pointer-events-auto absolute inset-x-0 bottom-0 mx-auto flex w-full max-w-[640px] flex-col overflow-hidden rounded-t-2xl border-t border-border bg-surface-raised pb-[calc(20px+env(safe-area-inset-bottom))] text-ink outline-none transition-[height,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${
           visible ? "translate-y-0" : "invisible translate-y-full"
         } ${expanded ? "pt-3" : "pt-[22px]"}`}
@@ -354,100 +523,7 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
           />
         </button>
 
-        {mode === "sent" && sent ? (
-          <div ref={regionRef} className="min-h-0 flex-1 overflow-y-auto">
-            <div ref={innerRef}>
-              <TraySent
-                order={sent}
-                titleId={titleId}
-                headingRef={headingRef}
-                onDismiss={dismiss}
-              />
-            </div>
-          </div>
-        ) : (
-          // One form and one foot for both modes, so the red button is the same element when its label changes
-          <form
-            onSubmit={sendTray}
-            noValidate
-            className="flex min-h-0 min-w-0 flex-1 flex-col px-4"
-          >
-            {open && (
-              // Just under the handle bar; the handle's touch area runs behind it, and taps on the title do nothing
-              <h2
-                id={titleId}
-                ref={headingRef}
-                tabIndex={-1}
-                className="relative z-20 inline-flex h-8 shrink-0 items-center self-start text-base font-bold text-ink outline-none"
-              >
-                Il tuo vassoio
-              </h2>
-            )}
-
-            <div
-              ref={regionRef}
-              className={open ? "min-h-0 flex-1 overflow-y-auto" : "shrink-0"}
-            >
-              <div ref={innerRef}>
-                {open ? (
-                  <>
-                    {items.length === 0 ? (
-                      <p className="py-6 text-center text-ink-muted">
-                        Il tuo vassoio è vuoto
-                      </p>
-                    ) : (
-                      <TrayDishes
-                        items={items}
-                        onQuantityChange={updateQuantity}
-                        sending={isSending}
-                      />
-                    )}
-                    <div className="mt-4">
-                      <CartCheckoutFields
-                        customerName={values.customerName}
-                        onCustomerNameChange={checkout.setCustomerName}
-                        nameError={checkout.nameError}
-                        nameInputRef={checkout.nameInputRef}
-                        forks={values.forks}
-                        chopsticks={values.chopsticks}
-                        onCutleryChange={checkout.setCutlery}
-                        sending={isSending}
-                      />
-                    </div>
-                  </>
-                ) : (
-                  <div className="flex h-12 items-center justify-between gap-3">
-                    <TrayPhotos items={trayDishes} popIds={popSet} />
-                    <div className="shrink-0 text-right">
-                      <p className="text-sm leading-4 text-ink-muted">
-                        {totalItems === 1 ? "1 piatto" : `${totalItems} piatti`}
-                      </p>
-                      <p className="whitespace-nowrap font-display text-[28px] tabular-nums leading-8 text-gold">
-                        {formatPrice(totalPrice)}
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div
-              ref={footRef}
-              className={`min-w-0 shrink-0 ${open ? "pt-3" : "pt-2"}`}
-            >
-              <TrayFoot
-                open={open}
-                totalPrice={totalPrice}
-                totalItems={totalItems}
-                customerName={values.customerName.trim()}
-                cutlery={cutleryLabel(values)}
-                sendError={checkout.sendError}
-                sending={isSending}
-                onOpen={() => setIsCartOpen(true)}
-              />
-            </div>
-          </form>
-        )}
+        {mode === "sent" && sent ? sentBody : formBody}
       </div>
     </div>,
     document.body

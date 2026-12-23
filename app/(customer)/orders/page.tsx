@@ -28,7 +28,9 @@ export default function OrderHistoryPage() {
   const { data: ordersData, isLoading: ordersLoading } = db.useQuery(
     user ? { orders: { $: { where: { userId: user.id } } } } : null
   );
-  const { data: settingsData } = db.useQuery({ systemSettings: {} });
+  const { data: settingsData, error: settingsError } = db.useQuery({
+    systemSettings: {},
+  });
   const { addItems, setIsCartOpen } = useCart();
   const router = useRouter();
 
@@ -40,12 +42,13 @@ export default function OrderHistoryPage() {
 
   const orders = (ordersData?.orders || []) as Order[];
 
-  // Same default as the customer layout: ordering is open unless the admin closed it
+  // Same default as the customer layout: ordering is open unless the admin closed it. A failed query is not open.
   const allowOrdering =
-    settingsData?.systemSettings && settingsData.systemSettings.length > 0
+    !settingsError &&
+    (settingsData?.systemSettings && settingsData.systemSettings.length > 0
       ? ((settingsData.systemSettings[0] as SystemSettings).allowOrdering ??
         true)
-      : true;
+      : true);
 
   // Adds the dishes of a past order at today's menu prices, then opens the tray on the menu
   const handleReorder = (order: Order) => {

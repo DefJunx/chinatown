@@ -11,6 +11,7 @@ import React, {
 } from "react";
 import type { CartItem, MenuItem } from "@/types";
 import { getAllItems } from "@/lib/menu-data";
+import { LARGE_SCREEN_QUERY, useMediaQuery } from "@/lib/use-media-query";
 
 interface CartContextType {
   items: CartItem[];
@@ -56,6 +57,13 @@ interface CartLine {
 const menuById = new Map(getAllItems().map((item) => [item.id, item]));
 
 /**
+ * Large screens have no closing step for the order column, so a dish held at
+ * zero leaves when another dish changes. Below that it stays until the tray closes.
+ */
+const dropHeld = (lines: CartLine[], keep: ReadonlySet<string>) =>
+  lines.filter((line) => line.quantity > 0 || keep.has(line.id));
+
+/**
  * Reads the saved cart. Reads only the id and quantity of each entry, so the
  * older format, which also stored names and prices, is migrated as it loads.
  * Dishes that left the menu are dropped.
@@ -87,6 +95,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [isCartOpen, setIsCartOpenState] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
+  const large = useMediaQuery(LARGE_SCREEN_QUERY);
 
   // Load cart from localStorage on mount
   useEffect(() => {
@@ -115,13 +124,14 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
 
   const addItem = (item: MenuItem) => {
     setLines((current) => {
-      const existing = current.find((line) => line.id === item.id);
+      const base = large ? dropHeld(current, new Set([item.id])) : current;
+      const existing = base.find((line) => line.id === item.id);
       if (existing) {
-        return current.map((line) =>
+        return base.map((line) =>
           line.id === item.id ? { ...line, quantity: line.quantity + 1 } : line
         );
       }
-      return [...current, { id: item.id, quantity: 1 }];
+      return [...base, { id: item.id, quantity: 1 }];
     });
   };
 
@@ -129,7 +139,9 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
     const valid = requested.filter((line) => line.quantity > 0);
     if (valid.length === 0) return;
     setLines((current) => {
-      const next = [...current];
+      const next = large
+        ? dropHeld(current, new Set(valid.map((line) => line.item.id)))
+        : [...current];
       for (const { item, quantity } of valid) {
         const index = next.findIndex((line) => line.id === item.id);
         if (index >= 0) {
@@ -152,7 +164,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   const updateQuantity = (itemId: string, quantity: number) => {
     const next = Math.max(0, quantity);
     setLines((current) =>
-      current.map((line) =>
+      (large ? dropHeld(current, new Set([itemId])) : current).map((line) =>
         line.id === itemId ? { ...line, quantity: next } : line
       )
     );
