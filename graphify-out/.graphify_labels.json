@@ -1,5 +1,5 @@
 {
-  "0": "react",
+  "0": "Button",
   "1": "Project Summary: Chinese Takeaway Ordering Website",
   "2": "RavioliSnow.tsx",
   "3": "Admin Features",
@@ -28,11 +28,11 @@
   "26": "CLAUDE.md",
   "27": "postcss.config.js",
   "28": "Product",
-  "29": "CartContext.tsx",
+  "29": "react",
   "30": "Components",
   "31": "eslint.config.mjs",
   "32": "scripts",
-  "33": "OrderTray.tsx",
+  "33": "use-dialog.ts",
   "34": "dependencies",
   "35": "tailwind.config.ts",
   "36": "Spec: delete an Order",
@@ -54,5 +54,6 @@
   "52": "03-tray.md",
   "53": "04-states.md",
   "54": "05-review.md",
-  "55": "Admin Registration Control Feature"
+  "55": "Admin Registration Control Feature",
+  "56": "app/layout.tsx"
 }

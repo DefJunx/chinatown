@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "components/DishCard.tsx": {
-    "mtime": 1798020773.544211,
-    "seen": 1798021863.107134,
-    "ast_hash": "724aaa240597b9feb2dd4f7868da6387",
+    "mtime": 1798021994.0614653,
+    "seen": 1798023290.6036549,
+    "ast_hash": "9cb758594570133cb54bbb5e163da826",
     "semantic_hash": ""
   },
   "components/Footer.tsx": {
@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "components/MenuGrid.tsx": {
-    "mtime": 1798019304.891424,
-    "seen": 1798021863.107136,
-    "ast_hash": "d07fd2dee625343e8647aa534aae1d6f",
+    "mtime": 1798021994.0618713,
+    "seen": 1798023290.6036603,
+    "ast_hash": "ab03c4e5aec5be98072e5cb8a123011e",
     "semantic_hash": ""
   },
   "components/OrderDetailModal.tsx": {
@@ -858,9 +858,9 @@
     "semantic_hash": ""
   },
   "lib/use-order-checkout.ts": {
-    "mtime": 1798021393.053466,
-    "seen": 1798021863.1071599,
-    "ast_hash": "8e5f5fbcc22a65243521c5b1678e517d",
+    "mtime": 1798022720.9612997,
+    "seen": 1798023290.6037302,
+    "ast_hash": "6020a74fee5b2a93f02b96bc500c60b4",
     "semantic_hash": ""
   },
   "lib/use-dialog.ts": {
@@ -924,15 +924,15 @@
     "semantic_hash": ""
   },
   "components/MenuSkeleton.tsx": {
-    "mtime": 1798021393.040466,
-    "seen": 1798021863.1071374,
-    "ast_hash": "0893485608c18c36974d3385faf4ebb2",
+    "mtime": 1798021994.0622983,
+    "seen": 1798023290.6036625,
+    "ast_hash": "fd9d42de92248131a9413c7be774ac6c",
     "semantic_hash": ""
   },
   "components/MenuTabs.tsx": {
-    "mtime": 1798013569.7218444,
-    "seen": 1798014671.2767549,
-    "ast_hash": "15c2d3d2861e6404c1214fe5911194de",
+    "mtime": 1798022356.1958845,
+    "seen": 1798023290.6036644,
+    "ast_hash": "1041387023fbb94491cc9e264f24ee50",
     "semantic_hash": ""
   },
   "components/ReorderBlock.tsx": {
@@ -1008,15 +1008,15 @@
     "semantic_hash": ""
   },
   "components/OrderTray.tsx": {
-    "mtime": 1798021393.025466,
-    "seen": 1798021863.1071396,
-    "ast_hash": "07c6635a176be83b0bbab71967c90539",
+    "mtime": 1798022003.1095676,
+    "seen": 1798023290.6036675,
+    "ast_hash": "4e19bef9e0f10cb5f3d00920f32f8d5c",
     "semantic_hash": ""
   },
   "components/tray/TrayDishes.tsx": {
-    "mtime": 1798018359.8319273,
-    "seen": 1798018978.0453117,
-    "ast_hash": "901fe3716bf044e29adb08fd4349aae2",
+    "mtime": 1798021994.061521,
+    "seen": 1798023290.6036756,
+    "ast_hash": "381158324ece7f44762f873ba29dea32",
     "semantic_hash": ""
   },
   "components/tray/TrayFoot.tsx": {
@@ -1032,9 +1032,9 @@
     "semantic_hash": ""
   },
   "components/tray/TraySent.tsx": {
-    "mtime": 1798019376.034902,
-    "seen": 1798021863.1071455,
-    "ast_hash": "cb81004516c6f8e9a027036e762b7f48",
+    "mtime": 1798022720.9982996,
+    "seen": 1798023290.6036797,
+    "ast_hash": "94204fa72ed6ab1667a1a11da0c15c3a",
     "semantic_hash": ""
   },
   "lib/submitted-order.ts": {
