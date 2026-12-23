@@ -216,6 +216,11 @@ export interface DialogOptions {
   initialFocusRef?: RefObject<HTMLElement | null>;
   /** Focus target on close when the opener is gone. Defaults to the page's main region. */
   fallbackFocus?: () => HTMLElement | null;
+  /**
+   * Route change closes the dialog. On by default; off for a dialog that stays
+   * mounted across routes and may be opened by the route it lands on.
+   */
+  closeOnRouteChange?: boolean;
 }
 
 export interface DialogState {
@@ -238,6 +243,7 @@ export function useDialog({
   onClose,
   initialFocusRef,
   fallbackFocus,
+  closeOnRouteChange = true,
 }: DialogOptions): DialogState {
   const reduceMotion = useMediaQuery(REDUCED_MOTION_QUERY);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -323,8 +329,8 @@ export function useDialog({
   useEffect(() => {
     if (lastPath.current === pathname) return;
     lastPath.current = pathname;
-    if (latest.current.open) latest.current.onClose();
-  }, [pathname]);
+    if (closeOnRouteChange && latest.current.open) latest.current.onClose();
+  }, [pathname, closeOnRouteChange]);
 
   return { present: open || closing, closing, panelRef };
 }

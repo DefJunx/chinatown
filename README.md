@@ -93,7 +93,7 @@ china-menu/
 ├── components/           # React components
 │   ├── DishCard.tsx
 │   ├── MenuGrid.tsx
-│   ├── SearchBar.tsx
+│   ├── MenuTabs.tsx
 │   ├── MiniCart.tsx      # Cart drawer and checkout
 │   ├── CartCheckoutFields.tsx
 │   ├── OrderConfirmation.tsx

@@ -7,6 +7,7 @@ import {
   CARD_SELECTOR,
   DESKTOP_QUERY,
   MAX_PERCHED_PER_CARD,
+  PERCH_ZONE_SELECTOR,
   POOL_SIZE,
   ROW_GAP_PX,
   SPAWN_INTERVAL_MS,
@@ -59,6 +60,8 @@ interface LayoutBox {
 interface CardRect {
   el: HTMLElement;
   rect: DOMRectReadOnly;
+  /** Where a raviolo may perch on this card, or null when the card has no perch zone. */
+  zone: DOMRectReadOnly | null;
 }
 
 /**
@@ -87,6 +90,9 @@ interface Slot {
   /** Cards this raviolo has already rolled for. One decision per card. */
   decided: WeakSet<Element>;
   card: HTMLElement | null;
+  /** Left edge of the perch zone, from the left edge of the card. */
+  zoneInset: number;
+  /** Centre of the raviolo, from the left edge of the perch zone. */
   cardOffset: number;
   layoutBox: LayoutBox | null;
   edgeY: number;
@@ -124,6 +130,7 @@ function createSlot(
     activateAt: now + between(rng, 0, INITIAL_STAGGER_MS),
     decided: new WeakSet(),
     card: null,
+    zoneInset: 0,
     cardOffset: 0,
     layoutBox: null,
     edgeY: 0,
@@ -189,19 +196,6 @@ function sameLayout(a: LayoutBox, b: LayoutBox | null): boolean {
     Math.abs(a.width - b.width) < eps &&
     Math.abs(a.height - b.height) < eps
   );
-}
-
-/** True while the card or one of its nearby ancestors runs its own CSS animation (entry fade-in). */
-function isEntryAnimating(el: HTMLElement): boolean {
-  let node: HTMLElement | null = el;
-  for (let depth = 0; node && depth < 4; depth++) {
-    const running = node
-      .getAnimations({ subtree: false })
-      .some((a) => a instanceof CSSAnimation && a.playState === "running");
-    if (running) return true;
-    node = node.parentElement;
-  }
-  return false;
 }
 
 function cardFor(target: EventTarget | null): Element | null {
@@ -320,7 +314,14 @@ export function RavioliSnow() {
       // Reads first: one rect per card, before any transform is written this frame.
       const cards: CardRect[] = Array.from(
         document.querySelectorAll<HTMLElement>(CARD_SELECTOR),
-        (el) => ({ el, rect: el.getBoundingClientRect() })
+        (el) => ({
+          el,
+          rect: el.getBoundingClientRect(),
+          zone:
+            el
+              .querySelector<HTMLElement>(PERCH_ZONE_SELECTOR)
+              ?.getBoundingClientRect() ?? null,
+        })
       );
       const rectOf = new Map<Element, DOMRectReadOnly>(
         cards.map((c) => [c.el, c.rect])
@@ -335,13 +336,19 @@ export function RavioliSnow() {
       const airborneNow = () =>
         slots.reduce((n, s) => (s.state === "falling" ? n + 1 : n), 0);
 
-      const perchOn = (slot: Slot, card: CardRect, offset: number) => {
+      const perchOn = (
+        slot: Slot,
+        card: CardRect,
+        zone: DOMRectReadOnly,
+        offset: number
+      ) => {
         slot.state = "perched";
         slot.layer = "front";
         slot.card = card.el;
+        slot.zoneInset = zone.left - card.rect.left;
         slot.cardOffset = offset;
         slot.layoutBox = readLayoutBox(card.el, card.rect);
-        slot.x = card.rect.left + offset;
+        slot.x = zone.left + offset;
         slot.y = card.rect.top;
         slot.edgeY = card.rect.top;
         slot.rot = 0;
@@ -385,12 +392,11 @@ export function RavioliSnow() {
         slot.x = swayX(slot.motion, seconds);
 
         for (const card of visible) {
+          const zone = card.zone;
+          if (!zone) continue;
           if (!crossesEdge(previousY, slot.y, card.rect.top)) continue;
-          if (!coversHorizontally(slot.x, card.rect.left, card.rect.right))
-            continue;
+          if (!coversHorizontally(slot.x, zone.left, zone.right)) continue;
           if (slot.decided.has(card.el)) continue;
-          // Entry animation still running: pass without rolling, the card is not ready.
-          if (isEntryAnimating(card.el)) continue;
           slot.decided.add(card.el);
           if (rng() >= landingChance(isDesktop)) continue;
 
@@ -409,13 +415,13 @@ export function RavioliSnow() {
             continue;
           const offset = pickPerchOffset(
             rng,
-            card.rect.width,
+            zone.width,
             slot.width,
             occupied,
-            slot.x - card.rect.left
+            slot.x - zone.left
           );
           if (offset === null) continue;
-          perchOn(slot, card, offset);
+          perchOn(slot, card, zone, offset);
           return;
         }
       };
@@ -438,7 +444,7 @@ export function RavioliSnow() {
           return;
         }
 
-        slot.x = edge.left + slot.cardOffset;
+        slot.x = edge.left + slot.zoneInset + slot.cardOffset;
         slot.y = edge.top;
         slot.edgeY = edge.top;
         const elapsed = now - slot.phaseStart;
@@ -544,12 +550,12 @@ export function RavioliSnow() {
 
   return (
     <>
-      {/* Behind the cards and text, above the page background. */}
+      {/* Behind the cards and text, above the page background. Faded so names stay legible. */}
       <div
         ref={backRef}
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden"
-        style={{ zIndex: -1 }}
+        style={{ zIndex: -1, opacity: 0.45 }}
       >
         {Array.from({ length: POOL_SIZE }, (_, i) => (
           <RavioliSlot

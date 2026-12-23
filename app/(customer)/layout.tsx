@@ -3,19 +3,21 @@
 import React, { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { Header } from "@/components/Header";
-import { MiniCart } from "@/components/MiniCart";
-import { AdminFloatingButton } from "@/components/AdminFloatingButton";
+import { OrderTray } from "@/components/OrderTray";
 import { Footer } from "@/components/Footer";
-import { db } from "@/lib/instant";
+import { db, type SystemSettings } from "@/lib/instant";
 import {
   UserProfileProvider,
   useUserProfile,
 } from "@/contexts/UserProfileContext";
+import { RavioliSnowProvider } from "@/contexts/RavioliSnowContext";
+import { useCart } from "@/contexts/CartContext";
 
 function CustomerLayoutContent({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { isLoading, isAuthenticated, hasProfile } = useUserProfile();
+  const { items } = useCart();
   const { data } = db.useQuery({ systemSettings: {} });
   const [isMounted, setIsMounted] = useState(false);
 
@@ -41,11 +43,13 @@ function CustomerLayoutContent({ children }: { children: React.ReactNode }) {
     }
   }, [isMounted, isLoading, isAuthenticated, hasProfile, router, pathname]);
 
-  // Get allowOrdering setting, default to true if no settings exist
-  const allowOrdering =
-    data?.systemSettings && data.systemSettings.length > 0
-      ? (data.systemSettings[0] as any).allowOrdering ?? true
-      : true;
+  // Missing settings count as the defaults: ordering open, snow shown
+  const settings = data?.systemSettings?.[0] as SystemSettings | undefined;
+  const allowOrdering = settings?.allowOrdering ?? true;
+  // Admin switch for Ravioli Snow (default on)
+  const showRavioliSnow = settings?.showRavioliSnow ?? true;
+  // The closed tray covers the bottom of the menu: the footer clears it while it shows
+  const trayShown = pathname === "/" && allowOrdering && items.length > 0;
 
   // Show loading state
   if (!isMounted || isLoading) {
@@ -53,7 +57,9 @@ function CustomerLayoutContent({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-neon-red/30 border-t-neon-red" />
-          <div className="uppercase tracking-widest text-ink-muted">Caricamento...</div>
+          <div className="uppercase tracking-widest text-ink-muted">
+            Caricamento...
+          </div>
         </div>
       </div>
     );
@@ -65,22 +71,33 @@ function CustomerLayoutContent({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
-      {/* Header */}
-      <Header showCart={allowOrdering} />
+    <RavioliSnowProvider allowed={showRavioliSnow}>
+      <div className="flex min-h-screen flex-col">
+        {/* Header */}
+        <Header />
 
-      {/* Main Content */}
-      <main className="container mx-auto px-4 py-8 flex-grow">{children}</main>
+        {/* Main Content: the menu runs edge to edge and brings its own container */}
+        <main
+          className={
+            pathname === "/"
+              ? "flex-grow"
+              : "container mx-auto flex-grow px-4 py-8"
+          }
+        >
+          {children}
+        </main>
 
-      {/* Footer */}
-      <Footer />
+        {/* Footer, with room for the closed tray below it */}
+        <div
+          className={`mt-auto ${trayShown ? "pb-[calc(150px+env(safe-area-inset-bottom))]" : ""}`}
+        >
+          <Footer />
+        </div>
 
-      {/* Cart Sidebar: always mounted so a confirmation survives ordering closing */}
-      <MiniCart canOrder={allowOrdering} />
-
-      {/* Admin Floating Button */}
-      <AdminFloatingButton />
-    </div>
+        {/* Order tray: mounted for the whole visit, shown on the menu only, so a confirmation and the typed name survive */}
+        <OrderTray canOrder={allowOrdering} active={pathname === "/"} />
+      </div>
+    </RavioliSnowProvider>
   );
 }
 

@@ -31,3 +31,39 @@ export function planReorder(
 
   return { lines, skipped: Array.from(skipped) };
 }
+
+export interface UsualOrder extends ReorderPlan {
+  /** The Order the usual is taken from */
+  order: Order;
+  /** Total at today's menu prices */
+  total: number;
+}
+
+/**
+ * The most recent of the given Orders, planned at today's menu prices, for the
+ * "Il solito?" block. Null when there is no Order, or none of its dishes is
+ * still on the menu.
+ */
+export function usualOrder(
+  orders: Order[],
+  menu: MenuItem[]
+): UsualOrder | null {
+  let latest: Order | undefined;
+  for (const order of orders) {
+    if (!latest || order.createdAt > latest.createdAt) latest = order;
+  }
+  if (!latest) return null;
+
+  const plan = planReorder(latest, menu);
+  if (plan.lines.length === 0) return null;
+
+  const total = plan.lines.reduce(
+    (sum, { item, quantity }) => sum + item.price * quantity,
+    0
+  );
+  return {
+    ...plan,
+    order: latest,
+    total: Math.round(total * 100) / 100,
+  };
+}

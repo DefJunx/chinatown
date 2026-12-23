@@ -17,14 +17,22 @@ interface FieldProps {
   label: string;
   htmlFor?: string;
   hint?: string;
+  /** Label in sentence case instead of the default uppercase */
+  sentenceCase?: boolean;
   children: React.ReactNode;
 }
 
-export const Field: React.FC<FieldProps> = ({ label, htmlFor, hint, children }) => (
+export const Field: React.FC<FieldProps> = ({
+  label,
+  htmlFor,
+  hint,
+  sentenceCase,
+  children,
+}) => (
   <div className="space-y-1.5">
     <label
       htmlFor={htmlFor}
-      className="block text-sm font-medium uppercase tracking-wide text-ink-muted"
+      className={`block text-sm font-medium text-ink-muted ${sentenceCase ? "" : "uppercase tracking-wide"}`}
     >
       {label}
     </label>

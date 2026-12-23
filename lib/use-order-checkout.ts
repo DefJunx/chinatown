@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { useCart } from "@/contexts/CartContext";
 import { useUserProfile } from "@/contexts/UserProfileContext";
 import { db, id } from "@/lib/instant";
-import type { SubmittedOrder } from "@/components/OrderConfirmation";
+import type { SubmittedOrder } from "@/lib/submitted-order";
 
 export interface CheckoutValues {
   customerName: string;
@@ -12,19 +12,23 @@ export interface CheckoutValues {
   chopsticks: boolean;
 }
 
-export const NAME_REQUIRED_MESSAGE = "Inserisci il tuo nome per l'ordine.";
-export const SEND_FAILED_MESSAGE =
-  "Ordine non inviato. I piatti sono ancora nel carrello: riprova.";
+const NAME_REQUIRED_MESSAGE = "Inserisci il tuo nome per l'ordine.";
+const SEND_FAILED_MESSAGE =
+  "Ordine non inviato. I piatti sono ancora nel vassoio: riprova.";
 
 /**
- * Name and cutlery for the cart checkout, plus the submit itself.
+ * Name and cutlery for the tray checkout, plus the submit itself.
  *
  * Values come from the profile until the colleague edits them. Edits are kept
  * for the open cart and are never replaced by prefill or a profile refresh; a
  * successful order resets them so the next one is prefilled again.
  */
-export function useOrderCheckout(onSubmitted: (order: SubmittedOrder) => void) {
-  const { items, totalPrice, removeSentItems } = useCart();
+export function useOrderCheckout(
+  onSubmitted: (order: SubmittedOrder) => void,
+  /** Told the message whenever a send fails, so the failure is seen even when the tray is closed */
+  onFailed?: (message: string) => void
+) {
+  const { items: trayItems, totalPrice, removeSentItems } = useCart();
   const { user, profile } = useUserProfile();
   const [edits, setEdits] = useState<Partial<CheckoutValues>>({});
   const [isSending, setIsSending] = useState(false);
@@ -68,6 +72,10 @@ export function useOrderCheckout(onSubmitted: (order: SubmittedOrder) => void) {
       nameInputRef.current?.scrollIntoView({ block: "center" });
       return;
     }
+
+    // Dishes held at zero are not part of the order
+    const items = trayItems.filter((item) => item.quantity > 0);
+    if (items.length === 0) return;
 
     sendingRef.current = true;
     setIsSending(true);
@@ -125,6 +133,7 @@ export function useOrderCheckout(onSubmitted: (order: SubmittedOrder) => void) {
     } catch (error) {
       console.error("Failed to submit order:", error);
       setSendError(SEND_FAILED_MESSAGE);
+      onFailed?.(SEND_FAILED_MESSAGE);
     } finally {
       sendingRef.current = false;
       setIsSending(false);

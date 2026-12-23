@@ -1,154 +1,212 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useMemo } from "react";
-import { SearchBar } from "./SearchBar";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { DishCard } from "./DishCard";
+import { MenuTabs } from "./MenuTabs";
+import { ReorderBlock } from "./ReorderBlock";
+import { useCart } from "@/contexts/CartContext";
 import { menuData, getAllCategories } from "@/lib/menu-data";
+import { searchMenu } from "@/lib/menu-search";
+import type { UsualOrder } from "@/lib/reorder";
 import { REDUCED_MOTION_QUERY } from "@/lib/use-media-query";
 
-export const MenuGrid: React.FC = () => {
-  // What the field shows, and the search the menu is filtered by (debounced)
+interface MenuGridProps {
+  /** The colleague's usual Order as the page loaded, or null */
+  usual: UsualOrder | null;
+}
+
+const categoryNames = getAllCategories();
+
+/** Id of a category's section, used by the tab jumps */
+const sectionId = (category: string) =>
+  `menu-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+const countLabel = (count: number) =>
+  count === 0
+    ? "Nessun piatto trovato"
+    : `${count} ${count === 1 ? "piatto trovato" : "piatti trovati"}`;
+
+export const MenuGrid: React.FC<MenuGridProps> = ({ usual }) => {
+  const { items } = useCart();
+  // Decided once, as the page loads: the block never appears late or leaves during the visit
+  const [usualAtLoad] = useState(() => (items.length === 0 ? usual : null));
+
+  const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
   const [announcement, setAnnouncement] = useState("");
+  const [activeCategory, setActiveCategory] = useState(categoryNames[0]);
+  // The results block: the search puts its top right under the tab row
   const resultsRef = useRef<HTMLDivElement>(null);
-  const lastFilters = useRef({ searchQuery, selectedCategory });
+  // A tab tap pins its tab until the visitor scrolls by hand, so the tabs in between do not flicker
+  const pinnedRef = useRef(false);
+  // Scroll position when the search opened, restored when it closes
+  const savedScrollRef = useRef<number | null>(null);
 
-  const categories = getAllCategories();
-
-  // Typing waits 300ms before filtering
+  // Current tab follows the scroll, except while searching (no tabs then)
   useEffect(() => {
-    const timer = setTimeout(() => setSearchQuery(query), 300);
-    return () => clearTimeout(timer);
-  }, [query]);
-
-  // Emptying the field applies at once, from the clear button or from the keyboard
-  const handleQueryChange = (value: string) => {
-    setQuery(value);
-    if (value === "") setSearchQuery("");
-  };
-
-  const resetFilters = () => {
-    setQuery("");
-    setSearchQuery("");
-    setSelectedCategory("All");
-  };
-
-  // Filter menu items based on search and category
-  const filteredMenuData = useMemo(() => {
-    return menuData
-      .map((category) => {
-        // Filter by category
-        if (selectedCategory !== "All" && category.name !== selectedCategory) {
-          return null;
+    if (searchOpen) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (pinnedRef.current) return;
+      // The sticky header and tab row together: the scroll padding of the page
+      const stickyBottom =
+        parseFloat(
+          getComputedStyle(document.documentElement).scrollPaddingTop
+        ) || 0;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      let current = categoryNames[0];
+      if (atBottom) {
+        // A short last section can never reach the top of the screen
+        current = categoryNames[categoryNames.length - 1];
+      } else {
+        for (const name of categoryNames) {
+          const section = document.getElementById(sectionId(name));
+          if (
+            section &&
+            section.getBoundingClientRect().top <= stickyBottom + 1
+          ) {
+            current = name;
+          }
         }
+      }
+      setActiveCategory(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [searchOpen]);
 
-        // Filter items by search query
-        const filteredItems = category.items.filter((item) =>
-          item.name.toLowerCase().includes(searchQuery.toLowerCase())
-        );
-
-        if (filteredItems.length === 0) {
-          return null;
-        }
-
-        return {
-          ...category,
-          items: filteredItems,
-        };
-      })
-      .filter(Boolean);
-  }, [searchQuery, selectedCategory]);
-
-  const dishCount = filteredMenuData.reduce(
-    (total, category) => total + category!.items.length,
-    0
-  );
-
-  // A new category or search: announce the count, and when scrolled down bring
-  // the results to the top, just below the sticky header and filter bar.
-  // At the top of the page nothing moves. Nothing runs on page load.
+  // Any input from the visitor hands the tabs back to the scroll
   useEffect(() => {
-    const last = lastFilters.current;
-    if (
-      last.searchQuery === searchQuery &&
-      last.selectedCategory === selectedCategory
-    ) {
-      return;
+    const unpin = () => {
+      pinnedRef.current = false;
+    };
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    for (const event of events) {
+      window.addEventListener(event, unpin, { passive: true });
     }
-    lastFilters.current = { searchQuery, selectedCategory };
-    setAnnouncement(
-      dishCount === 0
-        ? "Nessun piatto trovato"
-        : `${dishCount} ${dishCount === 1 ? "piatto trovato" : "piatti trovati"}`
-    );
-    const results = resultsRef.current;
-    if (!results) return;
-    // Scroll padding is header + filter bar, the height the sticky stack covers
+    return () => {
+      for (const event of events) {
+        window.removeEventListener(event, unpin);
+      }
+    };
+  }, []);
+
+  // Results start right under the search field: on opening and on every query change
+  useLayoutEffect(() => {
+    if (!searchOpen || !resultsRef.current) return;
     const stickyBottom =
       parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) ||
       0;
-    const delta = results.getBoundingClientRect().top - stickyBottom;
-    if (delta >= -0.5) return;
+    const top =
+      resultsRef.current.getBoundingClientRect().top +
+      window.scrollY -
+      stickyBottom;
+    window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+  }, [searchOpen, query]);
+
+  // Closing the search puts the list back where it was, before the browser paints
+  useLayoutEffect(() => {
+    if (searchOpen || savedScrollRef.current === null) return;
+    window.scrollTo({ top: savedScrollRef.current, behavior: "auto" });
+    savedScrollRef.current = null;
+  }, [searchOpen]);
+
+  const jumpTo = (category: string) => {
+    pinnedRef.current = true;
+    setActiveCategory(category);
     const reduced = window.matchMedia(REDUCED_MOTION_QUERY).matches;
-    window.scrollBy({ top: delta, behavior: reduced ? "auto" : "smooth" });
-  }, [searchQuery, selectedCategory, dishCount]);
+    document.getElementById(sectionId(category))?.scrollIntoView({
+      behavior: reduced ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+
+  const openSearch = () => {
+    savedScrollRef.current = window.scrollY;
+    setSearchOpen(true);
+  };
+
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setQuery("");
+    setAnnouncement("");
+  };
+
+  const changeQuery = (value: string) => {
+    setQuery(value);
+    const count = searchMenu(menuData, value).reduce(
+      (total, category) => total + category.items.length,
+      0
+    );
+    setAnnouncement(countLabel(count));
+  };
+
+  const visible = searchOpen ? searchMenu(menuData, query) : menuData;
 
   return (
-    <div>
-      <SearchBar
+    <div className="pb-8">
+      <MenuTabs
+        categories={categoryNames}
+        activeCategory={activeCategory}
+        onSelectCategory={jumpTo}
+        searchOpen={searchOpen}
         query={query}
-        onQueryChange={handleQueryChange}
-        selectedCategory={selectedCategory}
-        onCategoryChange={setSelectedCategory}
-        categories={categories}
+        onQueryChange={changeQuery}
+        onOpenSearch={openSearch}
+        onCloseSearch={closeSearch}
       />
 
-      <div ref={resultsRef} className="pt-6">
-        {/* Announces the count after a filter change, politely */}
+      <div ref={resultsRef} className="container mx-auto px-4">
+        {/* Hidden while searching, so the results start right under the field */}
+        {usualAtLoad && !searchOpen && <ReorderBlock usual={usualAtLoad} />}
+
+        {/* Announces the count while searching, politely */}
         <p role="status" aria-live="polite" className="sr-only">
           {announcement}
         </p>
-        {filteredMenuData.length === 0 ? (
-          <div className="rounded-xl border border-border bg-surface/90 px-6 py-10 text-center motion-safe:animate-fade-in">
-            <p className="text-lg text-ink-muted">
+
+        {visible.length === 0 ? (
+          <div className="py-10 text-center">
+            <p className="text-base text-ink-muted">
               Nessun piatto trovato con i criteri specificati.
             </p>
             <button
               type="button"
-              onClick={resetFilters}
-              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-md border border-neon-red/50 bg-transparent px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-neon-red transition-all duration-300 hover:scale-[1.03] hover:bg-neon-red/10 hover:shadow-neon-red active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
+              onClick={() => changeQuery("")}
+              className="mt-4 flex h-11 items-center justify-center rounded-md border border-neon-red/60 px-5 text-base font-semibold text-neon-red transition-colors hover:bg-neon-red/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
             >
               Mostra tutti i piatti
             </button>
           </div>
         ) : (
-          <div className="space-y-10">
-            {filteredMenuData.map((category, categoryIndex) => (
-              <div
-                key={category!.name}
-                className="motion-safe:animate-fade-in-up"
-                style={{ animationDelay: `${categoryIndex * 100}ms` }}
-              >
-                <h2 className="mb-5 flex items-center gap-3 font-display text-2xl uppercase tracking-wider text-ink sm:text-3xl">
-                  <span className="h-2 w-2 rounded-full bg-neon-red shadow-neon-red" />
-                  {category!.name}
-                  <span className="ml-2 h-px flex-1 bg-gradient-to-r from-neon-red/40 to-transparent" />
-                </h2>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                  {category!.items.map((item, itemIndex) => (
-                    <div
-                      key={item.id}
-                      style={{ animationDelay: `${(categoryIndex * 100) + (itemIndex * 50)}ms` }}
-                    >
-                      <DishCard item={item} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+          visible.map((category) => (
+            <section
+              key={category.name}
+              id={sectionId(category.name)}
+              className="pt-8"
+            >
+              <h2 className="pb-5 font-display text-[28px] uppercase leading-8 tracking-wide text-ink">
+                {category.name}
+              </h2>
+              <ul className="-mx-4 sm:mx-0">
+                {category.items.map((item) => (
+                  <DishCard key={item.id} item={item} />
+                ))}
+              </ul>
+            </section>
+          ))
         )}
       </div>
     </div>
