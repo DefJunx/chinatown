@@ -505,7 +505,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [2.0.0] - 2026-12-23
+## [Unreleased]
 
 ### Planned Features
 - Order notifications (email/SMS)
