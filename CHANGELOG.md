@@ -5,6 +5,49 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Order Tray**
+  - On phones, the dishes you choose gather in a bar at the bottom of the menu, with photos, the total and "Rivedi e invia"
+  - The bar only appears once you have a dish, and it opens in place to review the order
+  - From 640px the tray is centred at the bottom; from 1024px it is a column beside the menu that always shows your dishes
+  - After sending, the tray shows your order, its total, the cutlery and a reminder to pay the organiser, until you close it
+- **Il solito?**
+  - The menu offers your most recent order at today's prices, to add in one tap
+  - It is shown when the tray is empty as the page opens
+  - Dishes no longer on the menu are named instead of added
+- **Category Tabs and Search**
+  - Category tabs jump to their section and follow your scrolling
+  - Search opens in the tab row; it ignores accents and capital letters and groups results by category
+
+### Changed
+
+- **Menu Dishes**
+  - Each dish is a compact row with its photo, name, price and a "+" button
+  - A dish you have chosen shows a stepper to change its quantity
+  - The category filters are replaced by the tabs above
+- **Sending an Order**
+  - Before sending, the app checks that ordering is still open; if it is closed, nothing is sent and your dishes stay in the tray
+  - If the check takes longer than 8 seconds, the send stops and nothing is written
+  - A dish taken to zero stays in the tray, dimmed, until it closes on phones; on desktop it leaves at once
+- **Closed Ordering**
+  - While ordering is closed, the menu says that your dishes stay in the tray and will be there when ordering reopens
+  - The message has the same plain look as the menu
+- **Header**
+  - The cart button is replaced by the tray
+  - The Ravioli Snow switch and the admin shortcut are in the header, not floating over the page
+- **Prices**
+  - Prices use the Italian format, such as "€ 4,50", on every page and in the WhatsApp message
+
+### Fixed
+
+- Fixed the admin dashboard overflowing the screen on phones
+- Fixed a failed load of settings or profile showing ordering as open or sending you to the profile page; the page now offers "Riprova"
+
+---
+
 ## [1.8.0] - 2026-12-22
 
 ### Added

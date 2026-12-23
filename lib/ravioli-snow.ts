@@ -8,10 +8,12 @@ export type Rng = () => number;
 
 export const POOL_SIZE = 36;
 export const DESKTOP_AIRBORNE = 25;
-export const PHONE_AIRBORNE = 12;
+export const PHONE_AIRBORNE = 6;
 /** Tailwind's sm breakpoint. Below it the phone numbers apply. */
 export const DESKTOP_QUERY = "(min-width: 640px)";
 export const CARD_SELECTOR = "[data-dish-card]";
+/** Part of a card where a raviolo may perch: the dish photo, so it never sits on text. */
+export const PERCH_ZONE_SELECTOR = "[data-perch-zone]";
 export const SPRITE_SOURCES = [
   "/ravioli/raviolo-steamed.svg",
   "/ravioli/raviolo-grilled.svg",
@@ -23,8 +25,6 @@ export const SPRITE_ASPECT = 48 / 64;
 /** Gap between dish card rows (grid gap-4). */
 export const ROW_GAP_PX = 16;
 export const MAX_PERCHED_PER_CARD = 3;
-/** Keeps a perched raviolo off the rounded corners (rounded-xl is 12px). */
-const CORNER_INSET_PX = 16;
 const SIDE_CLEARANCE_PX = 6;
 const PLACEMENT_ATTEMPTS = 8;
 export const SPAWN_INTERVAL_MS = 150;
@@ -178,20 +178,20 @@ export interface Occupied {
 }
 
 /**
- * Card-relative centre for a new perched raviolo, or null when none fits without
- * overlapping another one or touching a rounded corner. The preferred offset
+ * Centre for a new perched raviolo, measured from the left of its perch zone,
+ * or null when none fits without overlapping another one. The preferred offset
  * (where the raviolo was when it met the card) is tried first, so the landing
  * does not jump sideways.
  */
 export function pickPerchOffset(
   rng: Rng,
-  cardWidth: number,
+  zoneWidth: number,
   width: number,
   occupied: Occupied[],
   preferred: number
 ): number | null {
-  const min = CORNER_INSET_PX + width / 2;
-  const max = cardWidth - CORNER_INSET_PX - width / 2;
+  const min = width / 2;
+  const max = zoneWidth - width / 2;
   if (max < min) return null;
   const fits = (offset: number) =>
     occupied.every(

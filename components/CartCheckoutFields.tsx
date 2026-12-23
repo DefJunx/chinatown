@@ -27,7 +27,7 @@ const cutleryRow = (checked: boolean, sending: boolean) =>
       : "border-border bg-surface-raised text-ink-muted hover:border-neon-red/40"
   } ${sending ? "pointer-events-none opacity-60" : ""}`;
 
-/** Name and cutlery inside the cart, prefilled from the profile. */
+/** Name and cutlery inside the tray, prefilled from the profile. */
 export const CartCheckoutFields: React.FC<CartCheckoutFieldsProps> = ({
   customerName,
   onCustomerNameChange,
@@ -39,7 +39,7 @@ export const CartCheckoutFields: React.FC<CartCheckoutFieldsProps> = ({
   sending,
 }) => (
   <div className="space-y-4 border-t border-border pt-4">
-    <Field label="Il Tuo Nome" htmlFor="customerName">
+    <Field label="Il tuo nome" htmlFor="customerName" sentenceCase>
       <Input
         ref={nameInputRef}
         type="text"
@@ -48,6 +48,14 @@ export const CartCheckoutFields: React.FC<CartCheckoutFieldsProps> = ({
         autoComplete="name"
         value={customerName}
         onChange={(e) => onCustomerNameChange(e.target.value)}
+        onFocus={(e) => {
+          // The phone keyboard rises over the field: once it has, bring the field back into view
+          const field = e.currentTarget;
+          window.setTimeout(
+            () => field.scrollIntoView({ block: "nearest" }),
+            300
+          );
+        }}
         required
         readOnly={sending}
         aria-readonly={sending || undefined}
@@ -64,10 +72,11 @@ export const CartCheckoutFields: React.FC<CartCheckoutFieldsProps> = ({
     </Field>
 
     <fieldset className="min-w-0">
-      <legend className="mb-2 block text-sm font-medium uppercase tracking-wide text-ink-muted">
+      <legend className="mb-2 block text-sm font-medium text-ink-muted">
         Posate
       </legend>
-      <div className="space-y-2">
+      {/* Two columns while both fit, one under the other when they do not */}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">
         <label className={cutleryRow(forks, sending)}>
           <input
             type="checkbox"

@@ -4,6 +4,7 @@ import React, { useMemo } from "react";
 import { db } from "@/lib/instant";
 import type { Order } from "@/types";
 import { TrendingUp, Award, BarChart3 } from "lucide-react";
+import { formatPrice } from "@/lib/format-price";
 
 export default function StatisticsPage() {
   const { isLoading, error, data } = db.useQuery({
@@ -108,7 +109,7 @@ export default function StatisticsPage() {
         <StatCard
           icon={<Award size={32} />}
           title="Fatturato Totale"
-          value={`€${overallStats.totalRevenue.toFixed(2)}`}
+          value={formatPrice(overallStats.totalRevenue)}
           accent="gold"
         />
       </div>
@@ -241,7 +242,7 @@ function DishStatCard({ dish, rank, maxQuantity }: DishStatCardProps) {
       <div className="flex items-center justify-between text-sm">
         <span className="text-ink-muted">Fatturato</span>
         <span className="font-semibold text-gold">
-          €{dish.totalRevenue.toFixed(2)}
+          {formatPrice(dish.totalRevenue)}
         </span>
       </div>
     </div>

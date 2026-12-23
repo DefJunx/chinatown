@@ -5,6 +5,7 @@ import { Trash2 } from "lucide-react";
 import type { Order, ConsolidatedOrder } from "@/types";
 import { Modal } from "./ui/Modal";
 import { Button } from "./ui/Button";
+import { formatPrice } from "@/lib/format-price";
 
 interface OrderDetailModalProps {
   isOpen: boolean;
@@ -63,8 +64,8 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
           Dettagli Ordine Consolidato
         </h3>
         <p className="mb-6 text-sm text-ink-muted">
-          {individualOrders.length} ordine/i - Totale: €
-          {consolidatedOrder.totalPrice.toFixed(2)}
+          {individualOrders.length} ordine/i - Totale:{" "}
+          {formatPrice(consolidatedOrder.totalPrice)}
         </p>
 
         {/* Scrollable content */}
@@ -128,7 +129,7 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                         {item.quantity}x {item.name}
                       </span>
                       <span className="font-medium text-gold">
-                        €{(item.price * item.quantity).toFixed(2)}
+                        {formatPrice(item.price * item.quantity)}
                       </span>
                     </li>
                   ))}
@@ -149,7 +150,9 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                 <div className="mt-3 border-t border-border pt-2">
                   <div className="flex justify-between font-semibold text-ink">
                     <span>Totale Ordine:</span>
-                    <span className="text-gold">€{order.totalPrice.toFixed(2)}</span>
+                    <span className="text-gold">
+                      {formatPrice(order.totalPrice)}
+                    </span>
                   </div>
                 </div>
               </div>

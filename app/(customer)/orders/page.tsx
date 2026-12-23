@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { db, type SystemSettings } from "@/lib/instant";
 import {
   ArrowLeft,
@@ -20,14 +21,18 @@ import { planReorder } from "@/lib/reorder";
 import { deleteOrder, isToday, NOT_TODAY_REFUSAL } from "@/lib/orders";
 import { captureRow, useRowFocus, type RowFocusTarget } from "@/lib/use-row-focus";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { formatPrice } from "@/lib/format-price";
 
 export default function OrderHistoryPage() {
   const { user } = db.useAuth();
   const { data: ordersData, isLoading: ordersLoading } = db.useQuery(
     user ? { orders: { $: { where: { userId: user.id } } } } : null
   );
-  const { data: settingsData } = db.useQuery({ systemSettings: {} });
+  const { data: settingsData, error: settingsError } = db.useQuery({
+    systemSettings: {},
+  });
   const { addItems, setIsCartOpen } = useCart();
+  const router = useRouter();
 
   // The Order the dialog is about, and its neighbours when it opened. Kept after the dialog closes so the text survives the closing animation.
   const [deleteTarget, setDeleteTarget] = useState<{ order: Order; captured: RowFocusTarget } | null>(null);
@@ -37,14 +42,15 @@ export default function OrderHistoryPage() {
 
   const orders = (ordersData?.orders || []) as Order[];
 
-  // Same default as the customer layout: ordering is open unless the admin closed it
+  // Same default as the customer layout: ordering is open unless the admin closed it. A failed query is not open.
   const allowOrdering =
-    settingsData?.systemSettings && settingsData.systemSettings.length > 0
+    !settingsError &&
+    (settingsData?.systemSettings && settingsData.systemSettings.length > 0
       ? ((settingsData.systemSettings[0] as SystemSettings).allowOrdering ??
         true)
-      : true;
+      : true);
 
-  // Adds the dishes of a past order at today's menu prices, then opens the cart
+  // Adds the dishes of a past order at today's menu prices, then opens the tray on the menu
   const handleReorder = (order: Order) => {
     const { lines, skipped } = planReorder(order, getAllItems());
     if (lines.length === 0) {
@@ -58,6 +64,7 @@ export default function OrderHistoryPage() {
       );
     }
     setIsCartOpen(true);
+    router.push("/");
   };
 
   // Sort orders by date (newest first)
@@ -222,7 +229,7 @@ export default function OrderHistoryPage() {
                 <div className="flex items-center gap-4">
                   {getStatusBadge(getDisplayStatus(order))}
                   <span className="font-display text-xl text-gold">
-                    €{order.totalPrice.toFixed(2)}
+                    {formatPrice(order.totalPrice)}
                   </span>
                 </div>
               </div>
@@ -246,7 +253,7 @@ export default function OrderHistoryPage() {
                         {item.quantity}x {item.name}
                       </span>
                       <span className="font-medium text-gold">
-                        €{(item.price * item.quantity).toFixed(2)}
+                        {formatPrice(item.price * item.quantity)}
                       </span>
                     </li>
                   ))}
@@ -309,7 +316,7 @@ export default function OrderHistoryPage() {
         title="Eliminare l'ordine?"
         message={
           deleteTarget
-            ? `Stai per eliminare il tuo ordine di oggi da €${deleteTarget.order.totalPrice.toFixed(2)}. Non potrai recuperarlo.`
+            ? `Stai per eliminare il tuo ordine di oggi da ${formatPrice(deleteTarget.order.totalPrice)}. Non potrai recuperarlo.`
             : ""
         }
         confirmText="Elimina"
