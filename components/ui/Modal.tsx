@@ -60,9 +60,10 @@ export const Modal: React.FC<ModalProps> = ({
     ? "motion-safe:animate-fade-out"
     : "motion-safe:animate-scale-in";
 
+  // w-screen: the scrollbar returns while the closing animation plays; without it the panel would jump sideways
   return createPortal(
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm ${overlayAnim}`}
+      className={`fixed inset-0 z-50 flex w-screen items-center justify-center bg-black/70 p-4 backdrop-blur-sm ${overlayAnim}`}
       onClick={onClose}
     >
       <div

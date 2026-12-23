@@ -52,6 +52,7 @@ export const DishPhotoView: React.FC<DishPhotoViewProps> = ({
     ? "motion-safe:animate-fade-out"
     : "motion-safe:animate-scale-in";
 
+  // w-screen: the scrollbar returns while the closing animation plays; without it the photo would jump sideways
   return createPortal(
     <div
       ref={panelRef}
@@ -59,7 +60,7 @@ export const DishPhotoView: React.FC<DishPhotoViewProps> = ({
       aria-modal="true"
       aria-labelledby={titleId}
       tabIndex={-1}
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/70 outline-none backdrop-blur-sm ${overlayAnim}`}
+      className={`fixed inset-0 z-50 flex w-screen flex-col items-center justify-center bg-black/70 outline-none backdrop-blur-sm ${overlayAnim}`}
       onClick={(event) => {
         // Only the empty screen outside the photo and caption closes it
         if (event.target === event.currentTarget) onClose();
@@ -74,8 +75,11 @@ export const DishPhotoView: React.FC<DishPhotoViewProps> = ({
         <X size={24} aria-hidden="true" />
       </button>
 
-      <div className={`flex flex-col items-center ${contentAnim}`}>
-        <div className="relative size-[min(768px,calc(100vw_-_2rem_-_env(safe-area-inset-left)_-_env(safe-area-inset-right)),calc(100dvh_-_7.5rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom)))] overflow-hidden rounded-xl bg-surface">
+      {/* The caption box is wider than the photo: only the photo and the text catch clicks, so the space beside them closes the view */}
+      <div
+        className={`pointer-events-none flex flex-col items-center ${contentAnim}`}
+      >
+        <div className="pointer-events-auto relative size-[min(768px,calc(100vw_-_2rem_-_env(safe-area-inset-left)_-_env(safe-area-inset-right)),calc(100dvh_-_7.5rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom)))] overflow-hidden rounded-xl bg-surface">
           {/* The small thumbnail, already on the page: same src and sizes as the card, so it comes from cache */}
           <Image
             src={shown.image}
@@ -98,11 +102,11 @@ export const DishPhotoView: React.FC<DishPhotoViewProps> = ({
         <div className="flex h-[5.5rem] w-[min(768px,calc(100vw_-_2rem))] flex-col items-center gap-1 px-4 pt-2 text-center">
           <h2
             id={titleId}
-            className="line-clamp-2 text-lg font-semibold leading-6 text-ink"
+            className="pointer-events-auto line-clamp-2 text-lg font-semibold leading-6 text-ink"
           >
             {shown.name}
           </h2>
-          <p className="text-[15px] font-bold leading-5 text-gold">
+          <p className="pointer-events-auto text-[15px] font-bold leading-5 text-gold">
             {formatPrice(shown.price)}
           </p>
         </div>
