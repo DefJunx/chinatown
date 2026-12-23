@@ -36,7 +36,7 @@ Colours, fonts and terms: `DESIGN.md`, `GLOSSARY.md`. Interface text is Italian.
 - Open: grows in place to its content's height, never more than 90% of the viewport height (the dish list scrolls beyond that), modal with a dimmed menu behind. Escape, the handle, the backdrop and a downward swipe on the handle close it; focus is trapped and returns. Contents: dish rows with stepper and line total, name, cutlery (both as today, prefilled from the profile), then a fixed foot with total, inline error and "Invia ordine" in the same place as "Rivedi e invia". A quick double tap on "Rivedi e invia" must not send the order.
 - A dish taken to zero stays in the open tray, dimmed, with "+" to restore it, until the tray closes. It is not part of the order or the total. All dishes at zero: "Invia ordine" is disabled with a reason.
 - Sent: the tray shows the confirmation in place (dishes, total, cutlery, pay the organiser in person), with "I Miei Ordini" and "Chiudi". No pop-up. It stays until dismissed.
-- From 1024px: a permanent right-hand column (320px, 360px from 1280px) beside a two-column dish list, not modal, always showing the open contents, with a short hint when empty. No "Rivedi e invia" step there. From 640px to 1023px: the bottom tray, centred, at most 640px wide.
+- From 1024px: a permanent right-hand column (320px, 360px from 1280px) beside a two-column dish list, not modal, always showing the open contents, with a short hint when empty. There a dish taken to zero leaves at once, and the last one returns the column to the hint. No "Rivedi e invia" step there. From 640px to 1023px: the bottom tray, centred, at most 640px wide.
 
 ## States
 

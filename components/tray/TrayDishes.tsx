@@ -12,23 +12,31 @@ interface TrayDishesProps {
   onQuantityChange: (itemId: string, quantity: number) => void;
   /** While an order is sending: the steppers ignore presses */
   sending: boolean;
+  /** The dish whose stepper had focus left the list: focus needs a new place */
+  onRowGone: () => void;
 }
+
+/** After a dish leaves the list, the rows below move up: a minus press this soon was meant for the one that left */
+const ROW_SHIFT_MS = 350;
 
 const controlFocus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red";
 
 /**
  * The dish list of an open tray: photo, name, line total and a stepper.
- * A dish taken to zero stays where it is, dimmed, with a + to restore it.
+ * In the bottom tray a dish taken to zero stays where it is, dimmed, with a + to restore it.
+ * In the order column it leaves the list.
  */
 export const TrayDishes: React.FC<TrayDishesProps> = ({
   items,
   onQuantityChange,
   sending,
+  onRowGone,
 }) => {
   const listRef = useRef<HTMLUListElement>(null);
   // Dish whose "+" takes focus once its minus has unmounted at zero
   const focusIdRef = useRef<string | null>(null);
+  const rowGoneAtRef = useRef(0);
   const [announcement, setAnnouncement] = useState("");
 
   useEffect(() => {
@@ -40,12 +48,20 @@ export const TrayDishes: React.FC<TrayDishesProps> = ({
     ) ?? []) {
       if (button.dataset.trayPlus === id) {
         button.focus({ preventScroll: true });
+        return;
       }
     }
-  }, [items]);
+    rowGoneAtRef.current = Date.now();
+    onRowGone();
+  }, [items, onRowGone]);
 
   const change = (item: CartItem, quantity: number) => {
     if (sending) return;
+    if (
+      quantity < item.quantity &&
+      Date.now() < rowGoneAtRef.current + ROW_SHIFT_MS
+    )
+      return;
     if (quantity <= 0) focusIdRef.current = item.id;
     onQuantityChange(item.id, quantity);
     setAnnouncement(

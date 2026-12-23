@@ -1,6 +1,7 @@
 "use client";
 
 import React, {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -125,6 +126,20 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
   const dialogOpen = active && expanded && !large;
   // The column shows from 1024px while ordering is open, or while a confirmation shows
   const column = large && isHydrated && (mode === "column" || mode === "sent");
+
+  // The column with nothing to order: the heading and a hint, no name, cutlery or total.
+  const emptyColumn = large && totalItems === 0;
+  const columnEmptied = column && mode === "column" && emptyColumn;
+  const focusHeading = useCallback(
+    () => headingRef.current?.focus({ preventScroll: true }),
+    []
+  );
+  // Emptied from its own stepper, the button in focus is gone: focus moves to the heading
+  useEffect(() => {
+    if (columnEmptied && document.activeElement === document.body) {
+      headingRef.current?.focus({ preventScroll: true });
+    }
+  }, [columnEmptied]);
 
   // Escape, backdrop, handle and swipe all come through here
   const dismiss = () => {
@@ -342,8 +357,6 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
   const trayDishes = items.filter((item) => item.quantity > 0);
   // The form is open in the bottom tray's "open" mode and always in the column
   const open = mode === "open" || mode === "column";
-  // The column with nothing in it: the heading and a hint, no name, cutlery or total
-  const emptyColumn = large && items.length === 0;
   const lift = keyboard?.lift ?? 0;
   const limit = keyboard
     ? `min(${OPEN_HEIGHT}, ${keyboard.height * 0.9}px)`
@@ -413,6 +426,7 @@ export const OrderTray: React.FC<OrderTrayProps> = ({ canOrder, active }) => {
                     items={items}
                     onQuantityChange={updateQuantity}
                     sending={isSending}
+                    onRowGone={focusHeading}
                   />
                 )}
                 <div className="mt-4">

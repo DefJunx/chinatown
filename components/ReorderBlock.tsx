@@ -13,7 +13,7 @@ const MAX_PHOTOS = 4;
 
 /** "Il solito?": the colleague's most recent Order, at today's prices, added in one tap. */
 export function ReorderBlock({ usual }: { usual: UsualOrder }) {
-  const { items, addItems, setIsCartOpen } = useCart();
+  const { totalItems, addItems, setIsCartOpen } = useCart();
   const titleId = useId();
 
   const shown = usual.lines.slice(0, MAX_PHOTOS);
@@ -82,7 +82,7 @@ export function ReorderBlock({ usual }: { usual: UsualOrder }) {
             onClick={addUsual}
             className="flex min-h-11 items-center rounded-md border border-neon-red/60 px-4 py-2 text-left text-base font-semibold text-neon-red transition-colors hover:bg-neon-red/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
           >
-            {items.length > 0 ? "Aggiungi il solito" : "Ordina il solito"}
+            {totalItems > 0 ? "Aggiungi il solito" : "Ordina il solito"}
           </button>
         </div>
       </div>

@@ -20,8 +20,8 @@ interface CartContextType {
   addItems: (lines: { item: MenuItem; quantity: number }[]) => void;
   removeItem: (itemId: string) => void;
   /**
-   * Sets a dish's quantity. Zero keeps the dish in place at zero, out of the
-   * order and the total, until the tray closes. Use removeItem to drop it.
+   * Sets a dish's quantity. Below 1024px, zero keeps the dish in place, out of
+   * the order and the total, until the tray closes. From 1024px it drops the dish.
    */
   updateQuantity: (itemId: string, quantity: number) => void;
   /** Takes a sent order out of the cart, keeping dishes added while it was sending. */
@@ -55,13 +55,6 @@ interface CartLine {
 }
 
 const menuById = new Map(getAllItems().map((item) => [item.id, item]));
-
-/**
- * Large screens have no closing step for the order column, so a dish held at
- * zero leaves when another dish changes. Below that it stays until the tray closes.
- */
-const dropHeld = (lines: CartLine[], keep: ReadonlySet<string>) =>
-  lines.filter((line) => line.quantity > 0 || keep.has(line.id));
 
 /**
  * Reads the saved cart. Reads only the id and quantity of each entry, so the
@@ -113,6 +106,13 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
     }
   }, [lines, isHydrated]);
 
+  // Widening the window past 1024px drops the dishes the bottom tray held at zero
+  useEffect(() => {
+    if (large) {
+      setLines((current) => current.filter((line) => line.quantity > 0));
+    }
+  }, [large]);
+
   const items = useMemo<CartItem[]>(
     () =>
       lines.flatMap((line) => {
@@ -124,14 +124,13 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
 
   const addItem = (item: MenuItem) => {
     setLines((current) => {
-      const base = large ? dropHeld(current, new Set([item.id])) : current;
-      const existing = base.find((line) => line.id === item.id);
+      const existing = current.find((line) => line.id === item.id);
       if (existing) {
-        return base.map((line) =>
+        return current.map((line) =>
           line.id === item.id ? { ...line, quantity: line.quantity + 1 } : line
         );
       }
-      return [...base, { id: item.id, quantity: 1 }];
+      return [...current, { id: item.id, quantity: 1 }];
     });
   };
 
@@ -139,9 +138,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
     const valid = requested.filter((line) => line.quantity > 0);
     if (valid.length === 0) return;
     setLines((current) => {
-      const next = large
-        ? dropHeld(current, new Set(valid.map((line) => line.item.id)))
-        : [...current];
+      const next = [...current];
       for (const { item, quantity } of valid) {
         const index = next.findIndex((line) => line.id === item.id);
         if (index >= 0) {
@@ -164,9 +161,12 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   const updateQuantity = (itemId: string, quantity: number) => {
     const next = Math.max(0, quantity);
     setLines((current) =>
-      (large ? dropHeld(current, new Set([itemId])) : current).map((line) =>
-        line.id === itemId ? { ...line, quantity: next } : line
-      )
+      current
+        .map((line) =>
+          line.id === itemId ? { ...line, quantity: next } : line
+        )
+        // The order column has no closing step: there a dish at zero leaves at once
+        .filter((line) => !large || line.quantity > 0)
     );
   };
 
