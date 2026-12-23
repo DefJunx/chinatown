@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "contexts/CartContext.tsx": {
-    "mtime": 1798019278.5867047,
-    "seen": 1798021863.10715,
-    "ast_hash": "f08773c427e127d7a58e3895ef61435b",
+    "mtime": 1798024355.5934849,
+    "seen": 1798024668.0931945,
+    "ast_hash": "7306e93d6a0e9eab9fbc7f0f998cf566",
     "semantic_hash": ""
   },
   "contexts/UserProfileContext.tsx": {
@@ -930,15 +930,15 @@
     "semantic_hash": ""
   },
   "components/MenuTabs.tsx": {
-    "mtime": 1798022356.1958845,
-    "seen": 1798023290.6036644,
-    "ast_hash": "1041387023fbb94491cc9e264f24ee50",
+    "mtime": 1798023330.4124684,
+    "seen": 1798024668.0931816,
+    "ast_hash": "4db95ede03e08d4347a2cbba9da61d8a",
     "semantic_hash": ""
   },
   "components/ReorderBlock.tsx": {
-    "mtime": 1798020663.4638522,
-    "seen": 1798021863.1071417,
-    "ast_hash": "7677b7de68860711c3f3d602a4439b58",
+    "mtime": 1798024238.1353233,
+    "seen": 1798024668.0931864,
+    "ast_hash": "47f8acf6ae33a1e0e842eaf33694e012",
     "semantic_hash": ""
   },
   "contexts/RavioliSnowContext.tsx": {
@@ -996,9 +996,9 @@
     "semantic_hash": ""
   },
   ".scratch/order-tray/spec.md": {
-    "mtime": 1798019043.834045,
-    "seen": 1798021863.1071737,
-    "ast_hash": "d3d44aac915220bd2cf0bde193b54eff",
+    "mtime": 1798024355.5937488,
+    "seen": 1798024668.0932167,
+    "ast_hash": "f9c3f4befa0b095ac878f33f61134157",
     "semantic_hash": ""
   },
   "lib/format-price.ts": {
@@ -1008,15 +1008,15 @@
     "semantic_hash": ""
   },
   "components/OrderTray.tsx": {
-    "mtime": 1798022003.1095676,
-    "seen": 1798023290.6036675,
-    "ast_hash": "4e19bef9e0f10cb5f3d00920f32f8d5c",
+    "mtime": 1798024355.593705,
+    "seen": 1798024668.0931838,
+    "ast_hash": "48e1a49df6c397fca2893cfc22821e60",
     "semantic_hash": ""
   },
   "components/tray/TrayDishes.tsx": {
-    "mtime": 1798021994.061521,
-    "seen": 1798023290.6036756,
-    "ast_hash": "381158324ece7f44762f873ba29dea32",
+    "mtime": 1798024355.5935822,
+    "seen": 1798024668.093188,
+    "ast_hash": "b31f40525b3fe3862304c3428828d79e",
     "semantic_hash": ""
   },
   "components/tray/TrayFoot.tsx": {

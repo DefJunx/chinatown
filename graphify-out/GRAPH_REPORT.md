@@ -1,40 +1,40 @@
 # Graph Report - chinatown  (2026-12-23)
 
 ## Corpus Check
-- 101 files · ~331,478 words
+- 101 files · ~330,798 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .example 1, .css 1)
 
 ## Summary
-- 850 nodes · 1452 edges · 57 communities (42 shown, 15 thin omitted)
+- 854 nodes · 1456 edges · 65 communities (50 shown, 15 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1d0605a3`
+- Built from commit: `1cc3c6ad`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Button
+- react
 - Project Summary: Chinese Takeaway Ordering Website
 - RavioliSnow.tsx
 - Admin Features
 - Funzionalità Admin
 - Setup Instructions
-- Changelog
+- [1.0.0] - 2025-11-24
 - package.json
 - Quick Start Guide
-- (customer)/layout.tsx
+- OrderTray.tsx
 - 🎯 Key Animation Features
 - Chinese Takeaway Ordering Website
 - Animation Testing Guide
 - Deployment Guide
-- Funzionalità di Controllo Registrazione Admin
+- Admin Registration Control Feature
 - compilerOptions
 - devDependencies
 - .prettierrc.json
-- AdminOrderList.tsx
+- orders.ts
 - Agent skills
 - Issue tracker: Local Markdown
 - Domain Docs
@@ -43,7 +43,7 @@
 - triage-labels.md
 - check-menu-images.mjs
 - Product
-- react
+- CartContext.tsx
 - Components
 - eslint.config.mjs
 - scripts
@@ -69,8 +69,16 @@
 - 03-tray.md
 - 04-states.md
 - 05-review.md
-- Admin Registration Control Feature
-- app/layout.tsx
+- Changelog
+- [1.1.0] - 2025-11-25
+- [1.6.0] - 2026-01-22
+- [1.8.0] - 2026-12-22
+- [Unreleased]
+- [1.2.0] - 2025-11-25
+- [1.3.0] - 2025-11-28
+- [1.4.0] - 2025-12-03
+- [1.5.0] - 2025-12-05
+- [1.6.1] - 2026-01-22
 
 ## God Nodes (most connected - your core abstractions)
 1. `react` - 45 edges
@@ -85,25 +93,25 @@
 10. `db` - 17 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `1. Database Schema (`lib/instant.ts`)` --references--> `SystemSettings`  [INFERRED]
-  docs/ADMIN_REGISTRATION_FEATURE.md → lib/instant.ts
-- `1. Schema Database (`lib/instant.ts`)` --references--> `SystemSettings`  [INFERRED]
-  docs/ADMIN_REGISTRATION_FEATURE_IT.md → lib/instant.ts
 - `Technical Details` --references--> `UserProfile`  [INFERRED]
   CHANGELOG.md → types/index.ts
 - `01: Shared order logic, safe Remove and mark-as-paid` --references--> `AdminOrderList()`  [INFERRED]
   .scratch/delete-order/issues/01-shared-order-logic.md → components/AdminOrderList.tsx
 - `01: Shared order logic, safe Remove and mark-as-paid` --references--> `ConfirmDialog()`  [INFERRED]
   .scratch/delete-order/issues/01-shared-order-logic.md → components/ConfirmDialog.tsx
+- `01: Shared order logic, safe Remove and mark-as-paid` --references--> `OrderDetailModal()`  [INFERRED]
+  .scratch/delete-order/issues/01-shared-order-logic.md → components/OrderDetailModal.tsx
+- `1. Database Schema (`lib/instant.ts`)` --references--> `SystemSettings`  [INFERRED]
+  docs/ADMIN_REGISTRATION_FEATURE.md → lib/instant.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (57 total, 15 thin omitted)
+## Communities (65 total, 15 thin omitted)
 
-### Community 0 - "Button"
-Cohesion: 0.11
-Nodes (34): AdminDashboardPage(), AdminLayout(), AdminLoginPage(), AdminProfileSetupPage(), AdminSetupPage(), LoginPage(), ProfilePage(), CartCheckoutFields() (+26 more)
+### Community 0 - "react"
+Cohesion: 0.06
+Nodes (71): AdminDashboardPage(), AdminLayout(), AdminLoginPage(), AdminProfileSetupPage(), AdminSetupPage(), OrderHistoryPage(), accentMap, DishStatCardProps (+63 more)
 
 ### Community 1 - "Project Summary: Chinese Takeaway Ordering Website"
 Cohesion: 0.05
@@ -125,21 +133,21 @@ Nodes (32): 1. Sincronizzazione in Tempo Reale, 1. Sistema di Autenticazione, 1.
 Cohesion: 0.22
 Nodes (9): Admin Features, Building for Production, Customer Features, Deployment, Features, License, Prerequisites, Setup Instructions (+1 more)
 
-### Community 6 - "Changelog"
-Cohesion: 0.04
-Nodes (48): [1.0.0] - 2025-11-24, [1.1.0] - 2025-11-25, [1.2.0] - 2025-11-25, [1.3.0] - 2025-11-28, [1.3.1] - 2025-11-28, [1.4.0] - 2025-12-03, [1.5.0] - 2025-12-05, [1.6.0] - 2026-01-22 (+40 more)
+### Community 6 - "[1.0.0] - 2025-11-24"
+Cohesion: 0.20
+Nodes (10): [1.0.0] - 2025-11-24, Accessibility, Added, Admin Features, Browser Support, Changed, Customer Features, Documentation (+2 more)
 
 ### Community 7 - "package.json"
-Cohesion: 0.13
-Nodes (14): name, private, version, autoprefixer, eslint, eslint-config-next, @instantdb/react, postcss (+6 more)
+Cohesion: 0.12
+Nodes (15): name, private, version, autoprefixer, eslint, eslint-config-next, @instantdb/react, postcss (+7 more)
 
 ### Community 8 - "Quick Start Guide"
 Cohesion: 0.17
 Nodes (10): As a Customer, As an Admin, Change Colors, Customize the Menu, Delete the Setup Page (Security), 📞 Need Help?, 🎯 Next Steps, Quick Start Guide (+2 more)
 
-### Community 9 - "(customer)/layout.tsx"
-Cohesion: 0.11
-Nodes (26): CustomerLayout(), CustomerLayoutContent(), HomePage(), Footer(), Header(), navLink(), MenuSkeleton(), OrderColumnSkeleton() (+18 more)
+### Community 9 - "OrderTray.tsx"
+Cohesion: 0.13
+Nodes (26): DishStatCard(), StatCard(), StatisticsPage(), firstDishButton(), Mode, ORDER_TRAY_TITLE_ID, OrderTray(), OrderTrayProps (+18 more)
 
 ### Community 10 - "🎯 Key Animation Features"
 Cohesion: 0.08
@@ -157,9 +165,9 @@ Nodes (19): Admin Dashboard (`/admin/dashboard`), Admin Pages, Animation Testing
 Cohesion: 0.05
 Nodes (36): Add Analytics, Backup Strategy, Build Fails, Cost Estimates, Custom Domain (Optional), Deploy, 🚀 Deploying Your Chinese Takeaway Website, Deployment Guide (+28 more)
 
-### Community 14 - "Funzionalità di Controllo Registrazione Admin"
-Cohesion: 0.17
-Nodes (11): 1. Schema Database (`lib/instant.ts`), 2. Dashboard Admin (`app/admin/dashboard/page.tsx`), 3. Pagina Setup Admin (`app/admin/setup/page.tsx`), 4. Layout Admin (`app/admin/layout.tsx`), Caratteristiche UI, Come Funziona, Cosa è Stato Modificato, Funzionalità di Controllo Registrazione Admin (+3 more)
+### Community 14 - "Admin Registration Control Feature"
+Cohesion: 0.08
+Nodes (23): 1. Database Schema (`lib/instant.ts`), 2. Admin Dashboard (`app/admin/dashboard/page.tsx`), 3. Admin Setup Page (`app/admin/setup/page.tsx`), 4. Admin Layout (`app/admin/layout.tsx`), Admin Registration Control Feature, How It Works, 1. Schema Database (`lib/instant.ts`), 2. Dashboard Admin (`app/admin/dashboard/page.tsx`) (+15 more)
 
 ### Community 15 - "compilerOptions"
 Cohesion: 0.11
@@ -173,9 +181,9 @@ Nodes (13): devDependencies, autoprefixer, eslint, eslint-config-next, @eslint/e
 Cohesion: 0.17
 Nodes (11): arrowParens, bracketSpacing, endOfLine, jsxSingleQuote, plugins, printWidth, semi, singleQuote (+3 more)
 
-### Community 18 - "AdminOrderList.tsx"
-Cohesion: 0.08
-Nodes (51): OrderHistoryPage(), AdminOrderList(), ConsolidatedOrderCard(), ConsolidatedOrderCardProps, deleteMessage(), DeleteTarget, FocusScope, isPaid() (+43 more)
+### Community 18 - "orders.ts"
+Cohesion: 0.18
+Nodes (17): addOrder(), ConsolidatedValues, copyItems(), Db, deleteOrder(), DeleteResult, loadOrderState(), MarkPaidResult (+9 more)
 
 ### Community 19 - "Agent skills"
 Cohesion: 0.29
@@ -197,13 +205,13 @@ Nodes (3): ids, missing, source
 Cohesion: 0.18
 Nodes (10): Brand Commitments, Capabilities and Constraints, Evidence on Hand, Operating Context, Platform, Positioning, Product, Product Principles (+2 more)
 
-### Community 29 - "react"
-Cohesion: 0.07
-Nodes (56): accentMap, DishStatCard(), DishStatCardProps, StatCard(), StatCardProps, StatisticsPage(), DishCard(), DishCardProps (+48 more)
+### Community 29 - "CartContext.tsx"
+Cohesion: 0.05
+Nodes (60): CustomerLayout(), CustomerLayoutContent(), HomePage(), body, brush, display, metadata, RootLayout() (+52 more)
 
 ### Community 30 - "Components"
 Cohesion: 0.06
-Nodes (30): Buttons, Cards / Containers, Chips, Colors, Components, Design System: Chinatown, Dialogs and Cart, Dish Card (+22 more)
+Nodes (30): Buttons, Category Tabs, Colors, Components, Design System: Chinatown, Dish Card, Do:, Do's and Don'ts (+22 more)
 
 ### Community 31 - "eslint.config.mjs"
 Cohesion: 0.25
@@ -214,8 +222,8 @@ Cohesion: 0.25
 Nodes (8): scripts, build, dev, format, format:check, lint, lint:fix, start
 
 ### Community 33 - "use-dialog.ts"
-Cohesion: 0.15
-Nodes (22): ModalProps, activeElement(), DIALOG_CLOSE_MS, DialogOptions, DialogState, Entry, focusablesIn(), inertTouched (+14 more)
+Cohesion: 0.18
+Nodes (20): activeElement(), DIALOG_CLOSE_MS, DialogOptions, DialogState, Entry, focusablesIn(), inertTouched, isUsable() (+12 more)
 
 ### Community 34 - "dependencies"
 Cohesion: 0.29
@@ -261,33 +269,65 @@ Nodes (3): Consolidated Orders Collection, Database Schema, Orders Collection
 Cohesion: 0.67
 Nodes (3): First-Time Admin Setup, Option 1: Using the Setup Page, Option 2: Using InstantDB Dashboard
 
-### Community 55 - "Admin Registration Control Feature"
-Cohesion: 0.17
-Nodes (11): 1. Database Schema (`lib/instant.ts`), 2. Admin Dashboard (`app/admin/dashboard/page.tsx`), 3. Admin Setup Page (`app/admin/setup/page.tsx`), 4. Admin Layout (`app/admin/layout.tsx`), Admin Registration Control Feature, How It Works, Overview, Security Benefits (+3 more)
+### Community 55 - "Changelog"
+Cohesion: 0.20
+Nodes (9): [1.3.1] - 2025-11-28, [1.7.0] - 2026-12-22, [1.7.1] - 2026-12-22, Added, Changed, Changed, Changelog, Planned Features (+1 more)
 
-### Community 56 - "app/layout.tsx"
-Cohesion: 0.25
-Nodes (7): body, brush, display, metadata, RootLayout(), CartProvider(), readSavedCart()
+### Community 56 - "[1.1.0] - 2025-11-25"
+Cohesion: 0.33
+Nodes (6): [1.1.0] - 2025-11-25, Added, Changed, Documentation Enhancements, Technical Details, UI/UX Improvements
+
+### Community 57 - "[1.6.0] - 2026-01-22"
+Cohesion: 0.50
+Nodes (4): [1.6.0] - 2026-01-22, Added, Changed, Technical Details
+
+### Community 58 - "[1.8.0] - 2026-12-22"
+Cohesion: 0.50
+Nodes (4): [1.8.0] - 2026-12-22, Added, Changed, Fixed
+
+### Community 59 - "[Unreleased]"
+Cohesion: 0.50
+Nodes (4): Added, Changed, Fixed, [Unreleased]
+
+### Community 60 - "[1.2.0] - 2025-11-25"
+Cohesion: 0.67
+Nodes (3): [1.2.0] - 2025-11-25, Added, Changed
+
+### Community 61 - "[1.3.0] - 2025-11-28"
+Cohesion: 0.67
+Nodes (3): [1.3.0] - 2025-11-28, Added, Changed
+
+### Community 62 - "[1.4.0] - 2025-12-03"
+Cohesion: 0.67
+Nodes (3): [1.4.0] - 2025-12-03, Added, Changed
+
+### Community 63 - "[1.5.0] - 2025-12-05"
+Cohesion: 0.67
+Nodes (3): [1.5.0] - 2025-12-05, Added, Changed
+
+### Community 64 - "[1.6.1] - 2026-01-22"
+Cohesion: 0.67
+Nodes (3): [1.6.1] - 2026-01-22, Changed, Fixed
 
 ## Knowledge Gaps
-- **457 isolated node(s):** `semi`, `trailingComma`, `singleQuote`, `printWidth`, `tabWidth` (+452 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 494 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **460 isolated node(s):** `semi`, `trailingComma`, `singleQuote`, `printWidth`, `tabWidth` (+455 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 497 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `Button`, `use-dialog.ts`, `RavioliSnow.tsx`, `package.json`, `(customer)/layout.tsx`, `AdminOrderList.tsx`?**
+- **Why does `react` connect `react` to `use-dialog.ts`, `RavioliSnow.tsx`, `package.json`, `OrderTray.tsx`, `CartContext.tsx`?**
   _High betweenness centrality (0.102) - this node is a cross-community bridge._
 - **What connects `semi`, `trailingComma`, `singleQuote` to the rest of the system?**
-  _457 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Button` be split into smaller, more focused modules?**
-  _Cohesion score 0.11428571428571428 - nodes in this community are weakly interconnected._
-- **Why does `UserProfile` connect `Button` to `(customer)/layout.tsx`, `AdminOrderList.tsx`, `Changelog`?**
-  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+  _460 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `react` be split into smaller, more focused modules?**
+  _Cohesion score 0.06357388316151202 - nodes in this community are weakly interconnected._
+- **Why does `UserProfile` connect `react` to `[1.6.0] - 2026-01-22`, `CartContext.tsx`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Should `Project Summary: Chinese Takeaway Ordering Website` be split into smaller, more focused modules?**
   _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._
-- **Why does `Technical Details` connect `Changelog` to `Button`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
+- **Why does `Technical Details` connect `[1.6.0] - 2026-01-22` to `react`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **Should `RavioliSnow.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.08182349503214495 - nodes in this community are weakly interconnected._
