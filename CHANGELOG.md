@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2026-12-23
+
+### Fixed
+
+- The Dish Photo View and the other dialogs no longer jump to the left as they close, when the page's scrollbar returns
+- A click or tap beside the enlarged photo now always closes it; near the photo it could be ignored, most of all on phones in landscape
+
 ## [2.1.0] - 2026-12-23
 
 ### Added
