@@ -54,7 +54,8 @@ const config: Config = {
         "slide-in": "slideIn 0.3s ease-out",
         "slide-out": "slideOut 0.3s ease-in",
         "fade-in": "fadeIn 0.3s ease-out",
-        "fade-out": "fadeOut 0.3s ease-in",
+        // Holds its last frame: the dialog is removed by a timer that can fire after the animation ends
+        "fade-out": "fadeOut 0.3s ease-in forwards",
         "fade-in-up": "fadeInUp 0.5s ease-out",
         "scale-in": "scaleIn 0.3s ease-out",
         "bounce-in": "bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
