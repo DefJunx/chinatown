@@ -1,17 +1,17 @@
-# Graph Report - chinatown  (2026-12-22)
+# Graph Report - chinatown  (2026-12-23)
 
 ## Corpus Check
-- 85 files · ~324,218 words
+- 100 files · ~329,724 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .example 1, .css 1)
 
 ## Summary
-- 793 nodes · 1278 edges · 40 communities (31 shown, 9 thin omitted)
+- 841 nodes · 1417 edges · 55 communities (40 shown, 15 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e2ed412e`
+- Built from commit: `7da69fe7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,7 +24,7 @@
 - Setup Instructions
 - Changelog
 - package.json
-- 🚀 Get Up and Running in 5 Minutes
+- Quick Start Guide
 - use-dialog.ts
 - 🎯 Key Animation Features
 - Chinese Takeaway Ordering Website
@@ -43,29 +43,44 @@
 - triage-labels.md
 - check-menu-images.mjs
 - Product
-- CartContext.tsx
+- MenuGrid.tsx
 - Components
 - eslint.config.mjs
 - scripts
-- (customer)/page.tsx
+- OrderTray.tsx
 - dependencies
 - tailwind.config.ts
 - Spec: delete an Order
 - 02-browser-harness.md
 - 03-colleague-delete.md
 - 04-admin-delete.md
+- Order tray: menu and cart redesign
+- 🚀 Get Up and Running in 5 Minutes
+- 🐛 Troubleshooting
+- Installation Steps
+- Troubleshooting
+- Application Structure
+- Customization
+- Database Schema
+- First-Time Admin Setup
+- app-customer-page-tsx.md
+- 01-harness.md
+- 02-menu.md
+- 03-tray.md
+- 04-states.md
+- 05-review.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `react` - 39 edges
-2. `RavioliSnow()` - 28 edges
-3. `Button` - 24 edges
-4. `lucide-react` - 20 edges
-5. `AdminOrderList()` - 18 edges
-6. `db` - 18 edges
-7. `next` - 18 edges
+1. `react` - 44 edges
+2. `RavioliSnow()` - 27 edges
+3. `formatPrice()` - 25 edges
+4. `Button` - 24 edges
+5. `lucide-react` - 20 edges
+6. `next` - 20 edges
+7. `AdminOrderList()` - 19 edges
 8. `Deployment Guide` - 18 edges
-9. `compilerOptions` - 16 edges
-10. `Project Summary: Chinese Takeaway Ordering Website` - 15 edges
+9. `useCart()` - 17 edges
+10. `db` - 17 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Technical Details` --references--> `UserProfile`  [INFERRED]
@@ -82,11 +97,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (40 total, 9 thin omitted)
+## Communities (55 total, 15 thin omitted)
 
 ### Community 0 - "react"
-Cohesion: 0.08
-Nodes (57): AdminLayout(), AdminLoginPage(), AdminProfileSetupPage(), AdminSetupPage(), CustomerLayout(), CustomerLayoutContent(), accentMap, DishStatCard() (+49 more)
+Cohesion: 0.07
+Nodes (54): AdminDashboardPage(), AdminLayout(), AdminLoginPage(), AdminProfileSetupPage(), AdminSetupPage(), CustomerLayout(), CustomerLayoutContent(), LoginPage() (+46 more)
 
 ### Community 1 - "Project Summary: Chinese Takeaway Ordering Website"
 Cohesion: 0.05
@@ -94,7 +109,7 @@ Nodes (40): 1. Install Dependencies (Required), 2. Set Up InstantDB (Required), 
 
 ### Community 2 - "RavioliSnow.tsx"
 Cohesion: 0.08
-Nodes (57): cardFor(), CardRect, createSlot(), frontClip(), isEntryAnimating(), Layer, LayoutBox, Phase (+49 more)
+Nodes (57): cardFor(), CardRect, createSlot(), frontClip(), Layer, LayoutBox, Phase, RavioliSlot() (+49 more)
 
 ### Community 3 - "Admin Features"
 Cohesion: 0.06
@@ -105,8 +120,8 @@ Cohesion: 0.06
 Nodes (32): 1. Sincronizzazione in Tempo Reale, 1. Sistema di Autenticazione, 1. Struttura Dati Menu, 1. Visualizzazione Menu, 2. Dashboard Gestione Ordini, 2. Design Responsivo, 2. Ricerca e Filtro, 2. Struttura Dati Ordine (+24 more)
 
 ### Community 5 - "Setup Instructions"
-Cohesion: 0.07
-Nodes (29): 1. Install Dependencies, 2. Set Up InstantDB, 3. Run the Development Server, Admin Features, Admin Pages, Application Structure, Building for Production, Can't create admin account (+21 more)
+Cohesion: 0.22
+Nodes (9): Admin Features, Building for Production, Customer Features, Deployment, Features, License, Prerequisites, Setup Instructions (+1 more)
 
 ### Community 6 - "Changelog"
 Cohesion: 0.04
@@ -116,13 +131,13 @@ Nodes (48): [1.0.0] - 2025-11-24, [1.1.0] - 2025-11-25, [1.2.0] - 2025-11-25, [1
 Cohesion: 0.12
 Nodes (15): name, private, version, autoprefixer, eslint, eslint-config-next, @instantdb/react, postcss (+7 more)
 
-### Community 8 - "🚀 Get Up and Running in 5 Minutes"
-Cohesion: 0.08
-Nodes (22): As a Customer, As an Admin, Can't log in to admin, Change Colors, Customize the Menu, Delete the Setup Page (Security), 🚀 Get Up and Running in 5 Minutes, 📞 Need Help? (+14 more)
+### Community 8 - "Quick Start Guide"
+Cohesion: 0.17
+Nodes (10): As a Customer, As an Admin, Change Colors, Customize the Menu, Delete the Setup Page (Security), 📞 Need Help?, 🎯 Next Steps, Quick Start Guide (+2 more)
 
 ### Community 9 - "use-dialog.ts"
-Cohesion: 0.18
-Nodes (20): activeElement(), DIALOG_CLOSE_MS, DialogOptions, DialogState, Entry, focusablesIn(), inertTouched, isUsable() (+12 more)
+Cohesion: 0.11
+Nodes (29): RavioliSnowContext, RavioliSnowProvider(), RavioliSnowState, unavailable, readRavioliPreference(), useRavioliPreference(), writeRavioliPreference(), activeElement() (+21 more)
 
 ### Community 10 - "🎯 Key Animation Features"
 Cohesion: 0.08
@@ -157,8 +172,8 @@ Cohesion: 0.17
 Nodes (11): arrowParens, bracketSpacing, endOfLine, jsxSingleQuote, plugins, printWidth, semi, singleQuote (+3 more)
 
 ### Community 18 - "AdminOrderList.tsx"
-Cohesion: 0.06
-Nodes (59): AdminDashboardPage(), OrderHistoryPage(), AdminOrderList(), ConsolidatedOrderCard(), ConsolidatedOrderCardProps, deleteMessage(), DeleteTarget, FocusScope (+51 more)
+Cohesion: 0.09
+Nodes (42): OrderHistoryPage(), AdminOrderList(), ConsolidatedOrderCard(), ConsolidatedOrderCardProps, deleteMessage(), DeleteTarget, FocusScope, isPaid() (+34 more)
 
 ### Community 19 - "Agent skills"
 Cohesion: 0.29
@@ -180,9 +195,9 @@ Nodes (3): ids, missing, source
 Cohesion: 0.18
 Nodes (10): Brand Commitments, Capabilities and Constraints, Evidence on Hand, Operating Context, Platform, Positioning, Product, Product Principles (+2 more)
 
-### Community 29 - "CartContext.tsx"
-Cohesion: 0.17
-Nodes (12): body, brush, display, metadata, RootLayout(), CartContext, CartContextType, CartProvider() (+4 more)
+### Community 29 - "MenuGrid.tsx"
+Cohesion: 0.09
+Nodes (34): HomePage(), body, brush, display, metadata, RootLayout(), DishCard(), DishCardProps (+26 more)
 
 ### Community 30 - "Components"
 Cohesion: 0.06
@@ -196,9 +211,9 @@ Nodes (5): compat, __dirname, eslintConfig, __filename, @eslint/eslintrc
 Cohesion: 0.25
 Nodes (8): scripts, build, dev, format, format:check, lint, lint:fix, start
 
-### Community 33 - "(customer)/page.tsx"
-Cohesion: 0.14
-Nodes (18): HomePage(), categoryGlyph, DishCard(), DishCardProps, MenuGrid(), RavioliToggle(), RavioliToggleProps, SearchBar() (+10 more)
+### Community 33 - "OrderTray.tsx"
+Cohesion: 0.13
+Nodes (27): accentMap, DishStatCard(), DishStatCardProps, StatCard(), StatCardProps, StatisticsPage(), firstDishButton(), Mode (+19 more)
 
 ### Community 34 - "dependencies"
 Cohesion: 0.29
@@ -208,25 +223,61 @@ Nodes (7): dependencies, @instantdb/react, lucide-react, next, react, react-dom,
 Cohesion: 0.17
 Nodes (11): Admin, Colleague, Everyone, Further Notes, Implementation Decisions, Out of Scope, Problem Statement, Solution (+3 more)
 
+### Community 40 - "Order tray: menu and cart redesign"
+Cohesion: 0.25
+Nodes (7): Header (shared by the customer pages), Limits, Look, Menu page, Order tray: menu and cart redesign, States, Tray
+
+### Community 41 - "🚀 Get Up and Running in 5 Minutes"
+Cohesion: 0.29
+Nodes (7): 🚀 Get Up and Running in 5 Minutes, Step 1: Install Node.js, Step 2: Install Dependencies, Step 3: Set Up InstantDB (2 minutes), Step 4: Configure Environment, Step 5: Start the Development Server, Step 6: Create Your First Admin Account
+
+### Community 42 - "🐛 Troubleshooting"
+Cohesion: 0.40
+Nodes (5): Can't log in to admin, "npm not found" or "node not found", Orders not appearing in dashboard, Port 3000 already in use, 🐛 Troubleshooting
+
+### Community 43 - "Installation Steps"
+Cohesion: 0.50
+Nodes (4): 1. Install Dependencies, 2. Set Up InstantDB, 3. Run the Development Server, Installation Steps
+
+### Community 44 - "Troubleshooting"
+Cohesion: 0.50
+Nodes (4): Can't create admin account, Cart not persisting, Orders not showing up in admin dashboard, Troubleshooting
+
+### Community 45 - "Application Structure"
+Cohesion: 0.67
+Nodes (3): Admin Pages, Application Structure, Customer-Facing Pages
+
+### Community 46 - "Customization"
+Cohesion: 0.67
+Nodes (3): Changing the Color Scheme, Customization, Modifying Menu Items
+
+### Community 47 - "Database Schema"
+Cohesion: 0.67
+Nodes (3): Consolidated Orders Collection, Database Schema, Orders Collection
+
+### Community 48 - "First-Time Admin Setup"
+Cohesion: 0.67
+Nodes (3): First-Time Admin Setup, Option 1: Using the Setup Page, Option 2: Using InstantDB Dashboard
+
 ## Knowledge Gaps
-- **441 isolated node(s):** `semi`, `trailingComma`, `singleQuote`, `printWidth`, `tabWidth` (+436 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 471 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **455 isolated node(s):** `semi`, `trailingComma`, `singleQuote`, `printWidth`, `tabWidth` (+450 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 492 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `(customer)/page.tsx`, `RavioliSnow.tsx`, `package.json`, `use-dialog.ts`, `AdminOrderList.tsx`, `CartContext.tsx`?**
-  _High betweenness centrality (0.103) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `OrderTray.tsx`, `RavioliSnow.tsx`, `package.json`, `use-dialog.ts`, `AdminOrderList.tsx`, `MenuGrid.tsx`?**
+  _High betweenness centrality (0.100) - this node is a cross-community bridge._
 - **What connects `semi`, `trailingComma`, `singleQuote` to the rest of the system?**
-  _441 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _455 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `react` be split into smaller, more focused modules?**
-  _Cohesion score 0.0762739370334307 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.075 - nodes in this community are weakly interconnected._
 - **Why does `UserProfile` connect `react` to `Changelog`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+  _High betweenness centrality (0.053) - this node is a cross-community bridge._
 - **Should `Project Summary: Chinese Takeaway Ordering Website` be split into smaller, more focused modules?**
   _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._
 - **Why does `Technical Details` connect `Changelog` to `react`?**
-  _High betweenness centrality (0.054) - this node is a cross-community bridge._
+  _High betweenness centrality (0.052) - this node is a cross-community bridge._
 - **Should `RavioliSnow.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.08182349503214495 - nodes in this community are weakly interconnected._
