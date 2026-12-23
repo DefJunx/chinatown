@@ -15,14 +15,31 @@
   --color-jade: 47 245 176; /* #2ff5b0 */
 }
 
+/* Focus and anchor scrolling land below the sticky header and filter bar (both set their heights in these variables) */
+html {
+  scroll-padding-top: calc(var(--sticky-header, 0px) + var(--sticky-bar, 0px));
+}
+
 body {
   color: rgb(var(--color-ink));
   background-color: rgb(var(--color-bg));
   /* Fixed light-pool glows for depth */
   background-image:
-    radial-gradient(60rem 40rem at 50% -10%, rgb(var(--color-neon-red) / 0.14), transparent 70%),
-    radial-gradient(45rem 45rem at 100% 0%, rgb(var(--color-gold) / 0.08), transparent 65%),
-    radial-gradient(45rem 45rem at 0% 100%, rgb(var(--color-jade) / 0.07), transparent 65%);
+    radial-gradient(
+      60rem 40rem at 50% -10%,
+      rgb(var(--color-neon-red) / 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      45rem 45rem at 100% 0%,
+      rgb(var(--color-gold) / 0.08),
+      transparent 65%
+    ),
+    radial-gradient(
+      45rem 45rem at 0% 100%,
+      rgb(var(--color-jade) / 0.07),
+      transparent 65%
+    );
   background-attachment: fixed;
   min-height: 100vh;
 }
@@ -93,7 +110,8 @@ body {
 
   /* Pulse effect */
   @keyframes pulse {
-    0%, 100% {
+    0%,
+    100% {
       opacity: 1;
     }
     50% {
@@ -104,4 +122,13 @@ body {
   .animate-pulse {
     animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
+}
+
+/* The menu page is plain lacquer black: no grain and no pools of light. Other pages keep them. */
+body[data-surface="menu"] {
+  background-image: none;
+}
+
+body[data-surface="menu"] .grain-overlay {
+  display: none;
 }

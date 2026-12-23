@@ -1,143 +1,115 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useId, useMemo, useRef } from "react";
 import { Trash2 } from "lucide-react";
-import { db } from "@/lib/instant";
-import { toast } from "sonner";
 import type { Order, ConsolidatedOrder } from "@/types";
 import { Modal } from "./ui/Modal";
 import { Button } from "./ui/Button";
+import { formatPrice } from "@/lib/format-price";
 
 interface OrderDetailModalProps {
   isOpen: boolean;
   onClose: () => void;
-  consolidatedOrderId: string;
-  allConsolidatedOrders: ConsolidatedOrder[];
+  /** The Consolidated Order shown. The parent keeps the last one seen while it is being changed. */
+  consolidatedOrder: ConsolidatedOrder;
   allOrders: Order[];
+  /** Orders whose Remove is in progress: a second click on them does nothing */
+  removingIds: ReadonlySet<string>;
+  /** Gets the Order and the ids of the Orders listed, in the order shown */
+  onRemove: (order: Order, orderIds: string[]) => void;
+  onDelete: (order: Order, orderIds: string[]) => void;
+  /** Focus target on close when the opener has gone: the section heading behind the details */
+  fallbackFocus: () => HTMLElement | null;
 }
 
 export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
   isOpen,
   onClose,
-  consolidatedOrderId,
-  allConsolidatedOrders,
+  consolidatedOrder,
   allOrders,
+  removingIds,
+  onRemove,
+  onDelete,
+  fallbackFocus,
 }) => {
-  // Find consolidated order from real-time data
-  const consolidatedOrder = useMemo(() => {
-    return allConsolidatedOrders.find((co) => co.id === consolidatedOrderId);
-  }, [allConsolidatedOrders, consolidatedOrderId]);
+  const titleId = useId();
+  const titleRef = useRef<HTMLHeadingElement>(null);
 
   // Filter orders by consolidated order IDs
   const individualOrders = useMemo(() => {
-    if (!consolidatedOrder || !allOrders) return [];
+    if (!allOrders) return [];
     return allOrders.filter((order) =>
       consolidatedOrder.orderIds.includes(order.id)
     );
   }, [consolidatedOrder, allOrders]);
-
-  const handleRemoveOrder = async (order: Order) => {
-    if (!consolidatedOrder) return;
-
-    try {
-      // Remove order ID from consolidated order
-      const updatedOrderIds = consolidatedOrder.orderIds.filter(
-        (id) => id !== order.id
-      );
-
-      // Subtract order's items from consolidated order items
-      const updatedItems = { ...consolidatedOrder.items };
-      order.items.forEach((item) => {
-        if (updatedItems[item.id]) {
-          updatedItems[item.id].quantity -= item.quantity;
-          // Remove item if quantity reaches 0 or below
-          if (updatedItems[item.id].quantity <= 0) {
-            delete updatedItems[item.id];
-          }
-        }
-      });
-
-      // Subtract order total price
-      const updatedTotalPrice = consolidatedOrder.totalPrice - order.totalPrice;
-
-      // Subtract forks and chopsticks
-      const updatedForks = Math.max(0, (consolidatedOrder.forks || 0) - (order.forks || 0));
-      const updatedChopsticks = Math.max(0, (consolidatedOrder.chopsticks || 0) - (order.chopsticks || 0));
-
-      // Prepare transactions
-      const transactions = [];
-
-      // If consolidated order becomes empty, delete it
-      if (updatedOrderIds.length === 0) {
-        transactions.push(
-          db.tx.consolidatedOrders[consolidatedOrder.id].delete()
-        );
-      } else {
-        // Update consolidated order
-        transactions.push(
-          db.tx.consolidatedOrders[consolidatedOrder.id].update({
-            orderIds: updatedOrderIds,
-            items: updatedItems,
-            totalPrice: updatedTotalPrice,
-            forks: updatedForks,
-            chopsticks: updatedChopsticks,
-          })
-        );
-      }
-
-      // Update order status back to pending
-      transactions.push(
-        db.tx.orders[order.id].update({ status: "pending" })
-      );
-
-      // Execute all transactions atomically
-      await db.transact(transactions);
-
-      toast.success("Ordine rimosso dall'ordine consolidato");
-
-      // Close modal if consolidated order was deleted
-      if (updatedOrderIds.length === 0) {
-        onClose();
-      }
-    } catch (error) {
-      console.error("Failed to remove order from consolidated order:", error);
-      toast.error("Impossibile rimuovere l'ordine. Riprova.");
-    }
-  };
-
-  if (!consolidatedOrder) return null;
+  const listedIds = individualOrders.map((order) => order.id);
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="max-w-2xl" className="max-h-[90vh]">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      size="max-w-2xl"
+      className="max-h-[90vh]"
+      labelledBy={titleId}
+      fallbackFocus={fallbackFocus}
+    >
       <div className="p-6">
-        <h3 className="mb-1 font-display text-2xl uppercase tracking-wide text-neon-red neon-text neon-red-text">
+        <h3
+          id={titleId}
+          ref={titleRef}
+          tabIndex={-1}
+          data-focus-heading="detail"
+          className="mb-1 font-display text-2xl uppercase tracking-wide text-neon-red neon-text neon-red-text outline-none"
+        >
           Dettagli Ordine Consolidato
         </h3>
         <p className="mb-6 text-sm text-ink-muted">
-          {individualOrders.length} ordine/i - Totale: €
-          {consolidatedOrder.totalPrice.toFixed(2)}
+          {individualOrders.length} ordine/i - Totale:{" "}
+          {formatPrice(consolidatedOrder.totalPrice)}
         </p>
 
         {/* Scrollable content */}
-        <div className="max-h-[60vh] space-y-4 overflow-y-auto pr-2">
+        <div
+          data-order-scope="detail"
+          className="max-h-[60vh] space-y-4 overflow-y-auto pr-2"
+        >
           {individualOrders.map((order) => (
             <div
               key={order.id}
+              data-order-id={order.id}
               className="rounded-lg border border-border bg-surface-raised p-4"
             >
-              {/* Customer Name as Heading with Remove Button */}
-              <div className="mb-2 flex items-center justify-between">
+              {/* Customer Name as Heading with the Remove and Delete buttons */}
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-lg font-bold text-ink">
                   {order.customerName}
                 </h4>
-                <button
-                  onClick={() => handleRemoveOrder(order)}
-                  className="rounded-md p-2 text-neon-red transition-all hover:scale-110 hover:bg-neon-red/10 active:scale-95"
-                  aria-label="Rimuovi ordine"
-                  title="Rimuovi ordine dall'ordine consolidato"
-                >
-                  <Trash2 size={18} />
-                </button>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="min-h-[44px]"
+                    data-action="remove"
+                    aria-disabled={removingIds.has(order.id) || undefined}
+                    aria-label={`Rimetti in attesa l'ordine di ${order.customerName}`}
+                    onClick={() => {
+                      if (!removingIds.has(order.id)) onRemove(order, listedIds);
+                    }}
+                  >
+                    Rimetti in attesa
+                  </Button>
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    className="min-h-[44px]"
+                    data-action="delete"
+                    aria-label={`Elimina ordine di ${order.customerName}`}
+                    onClick={() => onDelete(order, listedIds)}
+                  >
+                    <Trash2 size={18} aria-hidden="true" />
+                    Elimina
+                  </Button>
+                </div>
               </div>
               {order.customerPhone && (
                 <p className="mb-3 text-sm text-ink-muted">
@@ -157,7 +129,7 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                         {item.quantity}x {item.name}
                       </span>
                       <span className="font-medium text-gold">
-                        €{(item.price * item.quantity).toFixed(2)}
+                        {formatPrice(item.price * item.quantity)}
                       </span>
                     </li>
                   ))}
@@ -178,7 +150,9 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                 <div className="mt-3 border-t border-border pt-2">
                   <div className="flex justify-between font-semibold text-ink">
                     <span>Totale Ordine:</span>
-                    <span className="text-gold">€{order.totalPrice.toFixed(2)}</span>
+                    <span className="text-gold">
+                      {formatPrice(order.totalPrice)}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -196,4 +170,3 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
     </Modal>
   );
 };
-

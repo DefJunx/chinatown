@@ -1,18 +1,71 @@
 "use client";
 
-import React from "react";
-import { db } from "@/lib/instant";
-import { ArrowLeft, Package, Clock, CheckCircle2, Loader2 } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { db, type SystemSettings } from "@/lib/instant";
+import {
+  ArrowLeft,
+  Package,
+  Clock,
+  CheckCircle2,
+  Loader2,
+  RotateCcw,
+  Trash2,
+} from "lucide-react";
 import Link from "next/link";
+import { toast } from "sonner";
 import type { Order } from "@/types";
+import { useCart } from "@/contexts/CartContext";
+import { getAllItems } from "@/lib/menu-data";
+import { planReorder } from "@/lib/reorder";
+import { deleteOrder, isToday, NOT_TODAY_REFUSAL } from "@/lib/orders";
+import { captureRow, useRowFocus, type RowFocusTarget } from "@/lib/use-row-focus";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { formatPrice } from "@/lib/format-price";
 
 export default function OrderHistoryPage() {
   const { user } = db.useAuth();
   const { data: ordersData, isLoading: ordersLoading } = db.useQuery(
     user ? { orders: { $: { where: { userId: user.id } } } } : null
   );
+  const { data: settingsData, error: settingsError } = db.useQuery({
+    systemSettings: {},
+  });
+  const { addItems, setIsCartOpen } = useCart();
+  const router = useRouter();
+
+  // The Order the dialog is about, and its neighbours when it opened. Kept after the dialog closes so the text survives the closing animation.
+  const [deleteTarget, setDeleteTarget] = useState<{ order: Order; captured: RowFocusTarget } | null>(null);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   const orders = (ordersData?.orders || []) as Order[];
+
+  // Same default as the customer layout: ordering is open unless the admin closed it. A failed query is not open.
+  const allowOrdering =
+    !settingsError &&
+    (settingsData?.systemSettings && settingsData.systemSettings.length > 0
+      ? ((settingsData.systemSettings[0] as SystemSettings).allowOrdering ??
+        true)
+      : true);
+
+  // Adds the dishes of a past order at today's menu prices, then opens the tray on the menu
+  const handleReorder = (order: Order) => {
+    const { lines, skipped } = planReorder(order, getAllItems());
+    if (lines.length === 0) {
+      toast.error("Nessun piatto di questo ordine è più disponibile.");
+      return;
+    }
+    addItems(lines);
+    if (skipped.length > 0) {
+      toast.warning(
+        `Non più disponibili, non aggiunti: ${skipped.join(", ")}.`
+      );
+    }
+    setIsCartOpen(true);
+    router.push("/");
+  };
 
   // Sort orders by date (newest first)
   const sortedOrders = [...orders].sort((a, b) => b.createdAt - a.createdAt);
@@ -21,6 +74,53 @@ export default function OrderHistoryPage() {
   const startOfToday = new Date().setHours(0, 0, 0, 0);
   const getDisplayStatus = (order: Order): Order["status"] =>
     order.createdAt < startOfToday ? "completed" : order.status;
+
+  // Own, unpaid and from today. The same rule is checked again on confirm, on fresh data.
+  const canDelete = (order: Order) =>
+    order.status === "pending" && isToday(order.createdAt) && order.userId === user?.id;
+
+  // Focus goes to the next Elimina, then the previous one, then the heading, once the Order's row has gone
+  const rowFocus = useRowFocus({
+    controlFor: (orderId) =>
+      document.querySelector<HTMLElement>(`[data-delete-id="${CSS.escape(orderId)}"]`),
+    headingFor: () => headingRef.current,
+    blocked: isDeleteOpen,
+  });
+
+  const openDelete = (order: Order) => {
+    // Neighbours among the Orders that show an Elimina button
+    const deletableIds = sortedOrders.filter(canDelete).map((o) => o.id);
+    setDeleteTarget({ order, captured: captureRow(order.id, deletableIds, "delete") });
+    setIsDeleteOpen(true);
+  };
+
+  const refusedReason = (order: Order) =>
+    order.status !== "pending"
+      ? "Quest'ordine è già stato pagato: chiedi a chi organizza l'ordine di eliminarlo."
+      : NOT_TODAY_REFUSAL;
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    const { order, captured } = deleteTarget;
+
+    setIsDeleting(true);
+    try {
+      const result = await deleteOrder(db, order.id, canDelete);
+      if (result.status === "refused") {
+        toast.error(refusedReason(result.order));
+      } else {
+        // "missing" means another client already erased it: treated as Deleted
+        toast.success("Ordine eliminato.");
+      }
+      rowFocus.expect(captured);
+      setIsDeleteOpen(false);
+    } catch {
+      // The Order stays, and the dialog stays open so the colleague can retry
+      toast.error("Impossibile eliminare l'ordine. Riprova.");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   const getStatusBadge = (status: Order["status"]) => {
     switch (status) {
@@ -76,12 +176,16 @@ export default function OrderHistoryPage() {
       <div className="mb-8">
         <Link
           href="/"
-          className="mb-4 inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-neon-red"
+          className={`mb-4 inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-neon-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red`}
         >
           <ArrowLeft size={20} />
           Torna al Menu
         </Link>
-        <h1 className="flex items-center gap-3 font-display text-3xl uppercase tracking-wide text-ink sm:text-4xl">
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="flex items-center gap-3 font-display text-3xl uppercase tracking-wide text-ink sm:text-4xl"
+        >
           <Package className="text-neon-red" />
           I Tuoi Ordini
         </h1>
@@ -96,12 +200,12 @@ export default function OrderHistoryPage() {
           <h2 className="mb-2 font-display text-xl uppercase tracking-wide text-ink">
             Nessun ordine ancora
           </h2>
-          <p className="mb-6 text-ink-muted">
+          <p className="mb-6 text-pretty text-ink-muted">
             Non hai ancora effettuato nessun ordine.
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-md border border-neon-red/60 bg-neon-red px-6 py-3 font-semibold uppercase tracking-wide text-white transition-all hover:scale-105 hover:shadow-neon-red active:scale-95"
+            className="inline-flex items-center gap-2 rounded-md border border-neon-red/60 bg-neon-red px-6 py-3 font-semibold uppercase tracking-wide text-bg transition-all hover:scale-105 hover:shadow-neon-red active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
           >
             Sfoglia il Menu
           </Link>
@@ -111,24 +215,31 @@ export default function OrderHistoryPage() {
           {sortedOrders.map((order) => (
             <div
               key={order.id}
-              className="rounded-xl border border-border bg-surface p-6 transition-all animate-fade-in-up hover:border-neon-red/50 hover:shadow-neon-red"
+              className="rounded-xl border border-border bg-surface p-6 transition-all motion-safe:animate-fade-in-up hover:border-neon-red/50 hover:shadow-neon-red"
             >
               <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-sm text-ink-muted/70">
+                  <p className="text-sm text-ink-muted">
                     {formatDate(order.createdAt)}
                   </p>
-                  <p className="font-medium text-ink">
+                  <h2 className="font-medium text-ink">
                     Ordine per: {order.customerName}
-                  </p>
+                  </h2>
                 </div>
                 <div className="flex items-center gap-4">
                   {getStatusBadge(getDisplayStatus(order))}
                   <span className="font-display text-xl text-gold">
-                    €{order.totalPrice.toFixed(2)}
+                    {formatPrice(order.totalPrice)}
                   </span>
                 </div>
               </div>
+
+              {getDisplayStatus(order) === "pending" && (
+                <p className="mb-4 text-sm text-ink-muted">
+                  Paga di persona l&apos;organizzatore: il tuo ordine entra
+                  nell&apos;ordine di gruppo solo dopo il pagamento.
+                </p>
+              )}
 
               <div className="rounded-lg border border-border bg-surface-raised p-4">
                 <h3 className="mb-2 font-semibold uppercase tracking-wide text-ink-muted">Piatti:</h3>
@@ -142,7 +253,7 @@ export default function OrderHistoryPage() {
                         {item.quantity}x {item.name}
                       </span>
                       <span className="font-medium text-gold">
-                        €{(item.price * item.quantity).toFixed(2)}
+                        {formatPrice(item.price * item.quantity)}
                       </span>
                     </li>
                   ))}
@@ -164,10 +275,56 @@ export default function OrderHistoryPage() {
                   </div>
                 )}
               </div>
+
+              {(canDelete(order) || allowOrdering) && (
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  {canDelete(order) && (
+                    // Quieter than Ordina di nuovo: plain text, pushed to the other side of the row
+                    <button
+                      type="button"
+                      data-delete-id={order.id}
+                      onClick={() => openDelete(order)}
+                      aria-label={`Elimina ordine del ${formatDate(order.createdAt)}`}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wide text-ink-muted transition-colors hover:text-neon-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
+                    >
+                      <Trash2 size={18} aria-hidden="true" />
+                      Elimina
+                    </button>
+                  )}
+                  {allowOrdering && (
+                    <button
+                      type="button"
+                      onClick={() => handleReorder(order)}
+                      aria-label={`Ordina di nuovo, ordine del ${formatDate(order.createdAt)}`}
+                      className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-neon-red/50 bg-transparent px-4 py-2 text-sm font-semibold uppercase tracking-wide text-neon-red transition-all duration-300 hover:bg-neon-red/10 hover:shadow-neon-red active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red"
+                    >
+                      <RotateCcw size={18} aria-hidden="true" />
+                      Ordina di nuovo
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           ))}
         </div>
       )}
+
+      <ConfirmDialog
+        isOpen={isDeleteOpen}
+        onClose={() => setIsDeleteOpen(false)}
+        onConfirm={confirmDelete}
+        title="Eliminare l'ordine?"
+        message={
+          deleteTarget
+            ? `Stai per eliminare il tuo ordine di oggi da ${formatPrice(deleteTarget.order.totalPrice)}. Non potrai recuperarlo.`
+            : ""
+        }
+        confirmText="Elimina"
+        variant="danger"
+        pending={isDeleting}
+        closeOnConfirm={false}
+        fallbackFocus={() => (deleteTarget ? rowFocus.fallback(deleteTarget.captured) : null)}
+      />
     </div>
   );
 }

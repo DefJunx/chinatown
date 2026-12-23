@@ -19,7 +19,7 @@ export function Footer() {
           </div>
 
           {/* Right side - Version */}
-          <div className="font-display text-sm uppercase tracking-widest text-ink-muted/70">
+          <div className="font-display text-sm uppercase tracking-widest text-ink-muted">
             v{packageJson.version}
           </div>
         </div>

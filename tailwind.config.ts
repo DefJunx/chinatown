@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
-const withOpacity = (variable: string) => `rgb(var(${variable}) / <alpha-value>)`;
+const withOpacity = (variable: string) =>
+  `rgb(var(${variable}) / <alpha-value>)`;
 
 const config: Config = {
   content: [
@@ -42,9 +43,12 @@ const config: Config = {
         brush: ["var(--font-brush)", "cursive"],
       },
       boxShadow: {
-        "neon-red": "0 0 12px rgb(var(--color-neon-red) / 0.55), 0 0 32px rgb(var(--color-neon-red) / 0.28)",
-        "neon-gold": "0 0 12px rgb(var(--color-gold) / 0.5), 0 0 32px rgb(var(--color-gold) / 0.25)",
-        "neon-jade": "0 0 12px rgb(var(--color-jade) / 0.5), 0 0 32px rgb(var(--color-jade) / 0.25)",
+        "neon-red":
+          "0 0 12px rgb(var(--color-neon-red) / 0.55), 0 0 32px rgb(var(--color-neon-red) / 0.28)",
+        "neon-gold":
+          "0 0 12px rgb(var(--color-gold) / 0.5), 0 0 32px rgb(var(--color-gold) / 0.25)",
+        "neon-jade":
+          "0 0 12px rgb(var(--color-jade) / 0.5), 0 0 32px rgb(var(--color-jade) / 0.25)",
       },
       animation: {
         "slide-in": "slideIn 0.3s ease-out",
@@ -55,10 +59,11 @@ const config: Config = {
         "scale-in": "scaleIn 0.3s ease-out",
         "bounce-in": "bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
         "pulse-once": "pulseOnce 0.6s ease-in-out",
-        "success-bounce": "successBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
-        "cart-badge-bounce": "cartBadgeBounce 0.5s ease-out",
-        "wiggle": "wiggle 0.5s ease-in-out",
-        "flicker": "flicker 1.6s ease-in-out 1",
+        "tray-pop": "trayPop 250ms cubic-bezier(0.2, 0.9, 0.3, 1.25)",
+        "success-bounce":
+          "successBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+        wiggle: "wiggle 0.5s ease-in-out",
+        flicker: "flicker 1.6s ease-in-out 1",
         "glow-pulse": "glowPulse 3s ease-in-out infinite",
       },
       keyframes: {
@@ -92,6 +97,11 @@ const config: Config = {
           "70%": { transform: "scale(0.9)" },
           "100%": { transform: "scale(1)" },
         },
+        trayPop: {
+          "0%": { opacity: "0", transform: "scale(0.4)" },
+          "60%": { opacity: "1" },
+          "100%": { opacity: "1", transform: "scale(1)" },
+        },
         pulseOnce: {
           "0%, 100%": { transform: "scale(1)" },
           "50%": { transform: "scale(1.05)" },
@@ -101,11 +111,6 @@ const config: Config = {
           "25%": { transform: "scale(0.9)" },
           "50%": { transform: "scale(1.1)" },
           "75%": { transform: "scale(0.95)" },
-          "100%": { transform: "scale(1)" },
-        },
-        cartBadgeBounce: {
-          "0%": { transform: "scale(1)" },
-          "50%": { transform: "scale(1.3)" },
           "100%": { transform: "scale(1)" },
         },
         wiggle: {
@@ -124,8 +129,12 @@ const config: Config = {
         },
         // Breathing glow for accents
         glowPulse: {
-          "0%, 100%": { filter: "brightness(1) drop-shadow(0 0 4px currentColor)" },
-          "50%": { filter: "brightness(1.15) drop-shadow(0 0 10px currentColor)" },
+          "0%, 100%": {
+            filter: "brightness(1) drop-shadow(0 0 4px currentColor)",
+          },
+          "50%": {
+            filter: "brightness(1.15) drop-shadow(0 0 10px currentColor)",
+          },
         },
       },
     },

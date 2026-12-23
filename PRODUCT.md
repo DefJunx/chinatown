@@ -23,7 +23,7 @@ Individual orders become a single consolidated list, ready to copy or share via 
 
 ## Operating Context
 
-- **Colleague:** sign in with an emailed code → set up a profile (name, preferred cutlery) → browse, search and filter the menu → cart → confirm name and fork or chopsticks → submit → follow it in the order history.
+- **Colleague:** sign in with an emailed code → set up a profile (name, preferred cutlery) → browse, search and jump between categories on the menu → tray → confirm name and fork or chopsticks → submit → follow it in the order history.
 - **Admin:** see today's orders → collect payment in person → mark each order as paid, which adds it to today's consolidated order → copy the list or share it via WhatsApp → place the order with the takeaway.
 - The admin opens and closes ordering. While it is closed, the menu is hidden.
 

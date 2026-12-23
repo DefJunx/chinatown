@@ -1,108 +1,141 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 import type { MenuItem } from "@/types";
 import { useCart } from "@/contexts/CartContext";
-import { Plus, Check } from "lucide-react";
+import { formatPrice } from "@/lib/format-price";
+import { Minus, Plus } from "lucide-react";
 
 interface DishCardProps {
   item: MenuItem;
 }
 
-// First glyph of the category name as a decorative brush watermark
-const categoryGlyph: Record<string, string> = {
-  Antipasti: "前",
-  "Primi Piatti": "面",
-  "Secondi Piatti": "肉",
-  Zuppe: "汤",
-  Contorni: "菜",
-  Bevande: "茶",
-  Dolci: "甜",
-};
+const controlFocus =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red";
 
 export const DishCard: React.FC<DishCardProps> = ({ item }) => {
-  const { addItem } = useCart();
-  const [isAdding, setIsAdding] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
+  const { items, addItem, updateQuantity, removeItem, isHydrated } = useCart();
+  const addButtonRef = useRef<HTMLButtonElement>(null);
+  const [announcement, setAnnouncement] = useState("");
 
-  useEffect(() => {
-    if (showSuccess) {
-      const timer = setTimeout(() => {
-        setShowSuccess(false);
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-  }, [showSuccess]);
+  const quantity = isHydrated
+    ? (items.find((i) => i.id === item.id)?.quantity ?? 0)
+    : 0;
+  const inCart = quantity > 0;
 
-  const handleAddToCart = () => {
-    setIsAdding(true);
+  const handleAdd = () => {
     addItem(item);
-
-    setTimeout(() => {
-      setIsAdding(false);
-      setShowSuccess(true);
-    }, 200);
+    setAnnouncement(`${item.name}: ${quantity + 1} nel vassoio`);
   };
 
-  const glyph = categoryGlyph[item.category] ?? "菜";
+  const handleRemove = () => {
+    const next = quantity - 1;
+    // The minus button unmounts at zero: move focus to the add button first.
+    if (next <= 0) {
+      addButtonRef.current?.focus();
+      removeItem(item.id);
+    } else {
+      updateQuantity(item.id, next);
+    }
+    setAnnouncement(
+      next > 0
+        ? `${item.name}: ${next} nel vassoio`
+        : `${item.name} rimosso dal vassoio`
+    );
+  };
 
   return (
-    <div data-dish-card className="group relative animate-fade-in-up overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-neon-red/50 hover:shadow-neon-red">
-      {/* Neon top accent */}
-      <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-neon-red to-transparent opacity-40 transition-opacity group-hover:opacity-100" />
-      {/* Decorative brush glyph watermark */}
-      <span
-        className="pointer-events-none absolute -right-2 -top-3 select-none font-brush text-7xl text-neon-red/[0.06] transition-colors group-hover:text-neon-red/10"
-        aria-hidden="true"
-      >
-        {glyph}
-      </span>
+    <li
+      data-dish-card
+      className="relative flex min-h-[72px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-1.5 [container-type:inline-size] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border after:content-[''] sm:px-0"
+    >
+      {/* Red edge on the left while the dish is in the cart */}
+      {inCart && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-0 left-0 w-[3px] bg-neon-red sm:-left-3"
+        />
+      )}
 
-      <div className="relative aspect-square overflow-hidden border-b border-border bg-bg">
+      {/* The perch zone: where Ravioli Snow may rest on this row */}
+      <div
+        data-perch-zone
+        className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-surface"
+      >
         <Image
           src={item.image}
           alt={item.name}
           fill
-          sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="56px"
+          className="object-cover"
         />
       </div>
 
-      <div className="relative p-5">
-        <h3 className="mb-2 text-lg font-semibold text-ink transition-colors group-hover:text-neon-red">
-          {item.name}
-        </h3>
-        <div className="mt-5 flex items-center justify-between">
-          <span className="font-display text-2xl text-gold">
-            €{item.price.toFixed(2)}
-          </span>
-          <button
-            onClick={handleAddToCart}
-            disabled={isAdding || showSuccess}
-            className={`flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold uppercase tracking-wide transition-all duration-300 ${
-              showSuccess
-                ? "animate-success-bounce border-jade/60 bg-jade text-bg"
-                : isAdding
-                  ? "scale-95 border-neon-red bg-neon-red text-white"
-                  : "border-neon-red/50 bg-transparent text-neon-red hover:scale-105 hover:bg-neon-red hover:text-white hover:shadow-neon-red active:scale-95"
-            }`}
-            aria-label={`Aggiungi ${item.name} al carrello`}
-          >
-            {showSuccess ? (
-              <>
-                <Check size={18} className="animate-scale-in" />
-                <span>Aggiunto!</span>
-              </>
-            ) : (
-              <>
-                <Plus size={18} className={isAdding ? "animate-spin" : ""} />
-                <span>Aggiungi</span>
-              </>
-            )}
-          </button>
+      {/* Name and price. The hidden copy sits at the width the stepper leaves (the row is 198px narrower
+          than its content: photo, two gaps, stepper), so the row is already as tall as it gets with a stepper */}
+      <div className="grid min-w-0 grow basis-[88px]">
+        <div className="col-start-1 row-start-1 min-w-0 self-center">
+          {/* break-words: a long single word wraps inside the column at large text sizes instead of running past the row */}
+          <h3 className="hyphens-auto break-words text-base font-semibold leading-5 text-ink">
+            {item.name}
+          </h3>
+          <p className="text-[15px] font-bold leading-5 text-gold">
+            {formatPrice(item.price)}
+          </p>
+        </div>
+        <div
+          aria-hidden="true"
+          className="invisible col-start-1 row-start-1 self-start [width:calc(100cqw_-_198px)]"
+        >
+          <h3 className="hyphens-auto break-words text-base font-semibold leading-5">
+            {item.name}
+          </h3>
+          <p className="text-[15px] font-bold leading-5">
+            {formatPrice(item.price)}
+          </p>
         </div>
       </div>
-    </div>
+
+      {/* One pill: the add button is always the rightmost control. Centred in the row; the row height is reserved for the stepper, so it stays put when the stepper appears */}
+      <div className="ml-auto flex h-11 shrink-0 items-center self-center rounded-full border border-border bg-surface">
+        {inCart && (
+          <>
+            <button
+              type="button"
+              onClick={handleRemove}
+              className={`flex h-11 w-11 items-center justify-center rounded-full text-neon-red ${controlFocus}`}
+              aria-label={`Rimuovi una porzione di ${item.name} dal vassoio`}
+            >
+              <Minus size={18} aria-hidden="true" />
+            </button>
+            <span
+              aria-hidden="true"
+              className="min-w-7 text-center text-base font-semibold tabular-nums text-ink"
+            >
+              {quantity}
+            </span>
+          </>
+        )}
+        <button
+          ref={addButtonRef}
+          type="button"
+          onClick={handleAdd}
+          className={`flex h-11 w-11 items-center justify-center rounded-full text-neon-red ${controlFocus}`}
+          aria-label={
+            inCart
+              ? `Aggiungi ${item.name} al vassoio, ${quantity} nel vassoio`
+              : `Aggiungi ${item.name} al vassoio`
+          }
+        >
+          <Plus size={18} aria-hidden="true" />
+        </button>
+      </div>
+
+      {/* Empty until the user acts, so page load announces nothing */}
+      <span role="status" aria-live="polite" className="sr-only">
+        {announcement}
+      </span>
+    </li>
   );
 };
