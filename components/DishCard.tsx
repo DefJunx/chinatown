@@ -9,14 +9,17 @@ import { Minus, Plus } from "lucide-react";
 
 interface DishCardProps {
   item: MenuItem;
+  /** Opens the Dish Photo View for this dish. Stable across renders. */
+  onOpenPhoto: (item: MenuItem) => void;
 }
 
 const controlFocus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-red";
 
-export const DishCard: React.FC<DishCardProps> = ({ item }) => {
+export const DishCard: React.FC<DishCardProps> = ({ item, onOpenPhoto }) => {
   const { items, addItem, updateQuantity, removeItem, isHydrated } = useCart();
   const addButtonRef = useRef<HTMLButtonElement>(null);
+  const photoButtonRef = useRef<HTMLButtonElement>(null);
   const [announcement, setAnnouncement] = useState("");
 
   const quantity = isHydrated
@@ -27,6 +30,12 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
   const handleAdd = () => {
     addItem(item);
     setAnnouncement(`${item.name}: ${quantity + 1} nel vassoio`);
+  };
+
+  const handleOpenPhoto = () => {
+    // Safari does not focus a button on click: focus it here so the dialog returns focus to it on close
+    photoButtonRef.current?.focus({ preventScroll: true });
+    onOpenPhoto(item);
   };
 
   const handleRemove = () => {
@@ -58,19 +67,40 @@ export const DishCard: React.FC<DishCardProps> = ({ item }) => {
         />
       )}
 
-      {/* The perch zone: where Ravioli Snow may rest on this row */}
-      <div
+      {/* The perch zone: where Ravioli Snow may rest on this row. The button is the zone; its photo is clipped inside it, so the focus outline is not cut */}
+      <button
+        ref={photoButtonRef}
+        type="button"
         data-perch-zone
-        className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-surface"
+        onClick={handleOpenPhoto}
+        aria-label={`Ingrandisci la foto di ${item.name}`}
+        className={`group relative size-14 shrink-0 rounded-xl p-0 ${controlFocus}`}
       >
-        <Image
-          src={item.image}
-          alt={item.name}
-          fill
-          sizes="56px"
-          className="object-cover"
-        />
-      </div>
+        <span className="absolute inset-0 overflow-hidden rounded-xl bg-surface">
+          <Image
+            src={item.image}
+            alt=""
+            fill
+            sizes="56px"
+            className="object-cover"
+          />
+          {/* Hover and keyboard focus only: touch screens never see the overlay */}
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-150 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-focus-visible:opacity-100"
+          >
+            {/* An SVG in an img cannot take currentColor, so the icon is white in its own file */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- static decorative icon, not a photo */}
+            <img
+              src="/icons/lucide-search.svg"
+              alt=""
+              width={20}
+              height={20}
+              className="size-5"
+            />
+          </span>
+        </span>
+      </button>
 
       {/* Name and price. The hidden copy sits at the width the stepper leaves (the row is 198px narrower
           than its content: photo, two gaps, stepper), so the row is already as tall as it gets with a stepper */}

@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Dish Photo View**
+  - Tap a dish photo, in the menu or in search results, to see it enlarged in the centre of the screen, with its name and price
+  - Close it with the X, a tap outside the photo or Escape; tapping the photo does nothing
+  - Dish photos show a magnifying glass on hover and keyboard focus on desktop
+
 ## [2.0.0] - 2026-12-23
 
 ### Added
