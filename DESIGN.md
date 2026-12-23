@@ -268,12 +268,20 @@ A sticky text row, not chips: 44px tall, 15px semibold Smoke tabs, the active on
 - **Search:** a 44px icon button at the row's right end opens a focused field with "Chiudi". Results cover all categories, ignore case and accents, and keep their headings. "Il solito?" hides. Closing restores the list and its scroll position.
 
 ### Dish Card
-The Dish Card is a row, not a frame. It has no hover effect and no decoration.
-- **Size and photo:** at least 72px tall. A 56px photo with 12px corners sits on the left and is the perch zone for Ravioli Snow.
+The Dish Card is a row, not a frame. It has no row hover and no decoration.
+- **Size and photo:** at least 72px tall. A 56px photo with 12px corners sits on the left, is a button that opens the Dish Photo View, and is the perch zone for Ravioli Snow.
+- **Photo hover:** on devices with a fine hover pointer, hovering or keyboard-focusing the photo fades in a 50% black layer with a centred white 20px magnifying glass over 150ms. The photo itself does not zoom. Touch devices get no overlay at all, not after a tap or when focus returns.
 - **Text:** name at 16px semibold in Rice Paper, wrapping rather than cut. Price below in 15px bold gold, as "€ 4,50".
 - **Add:** a 44px red "+" at the right end of a 44px pill, always the rightmost control.
 - **In the tray:** a minus and the count appear to its left, and the pill grows leftwards with the row height unchanged. A 3px red bar runs down the left edge, 12px outside the row from 640px.
 - **Layout:** one column below 1024px, two from 1024px. A live line says "Nome: N nel vassoio" after each change.
+
+### Dish Photo View
+Tapping a dish photo, or a result of the search, opens the dish's photo in the centre of the screen. The photo is square, never cropped, never above 768px, and shrinks to fit with 16px margins; its name and gold price sit centred below it, and the whole fits without scrolling, phones in landscape included.
+- **Dialog:** the menu's dialog backdrop (black at 70%, 4px blur, fade and scale in). No frame, padding or glow around the photo.
+- **Closing:** the X at the top right (44px, dark round backing so it reads over the photo), Escape, or a tap on the empty screen. Tapping the photo or caption does nothing.
+- **Loading:** the small thumbnail already on the page shows enlarged and blurred; the full photo fades in over it. If the full photo fails, the blurred thumbnail stays.
+- **Focus:** moves into the view and returns to the dish's photo on close.
 
 ### Stepper
 One joined 44px pill with a Hairline Plum border: minus, count and plus. On the menu the minus leaves at zero. In the tray the minus stays as an invisible placeholder, and a dish held at zero stays, dimmed, with a "+" to restore it.

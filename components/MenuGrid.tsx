@@ -1,13 +1,21 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { DishCard } from "./DishCard";
+import { DishPhotoView } from "./DishPhotoView";
 import { MenuTabs } from "./MenuTabs";
 import { ReorderBlock } from "./ReorderBlock";
 import { useCart } from "@/contexts/CartContext";
 import { menuData, getAllCategories } from "@/lib/menu-data";
 import { searchMenu } from "@/lib/menu-search";
 import type { UsualOrder } from "@/lib/reorder";
+import type { MenuItem } from "@/types";
 import { REDUCED_MOTION_QUERY } from "@/lib/use-media-query";
 
 interface MenuGridProps {
@@ -35,6 +43,8 @@ export const MenuGrid: React.FC<MenuGridProps> = ({ usual }) => {
   const [query, setQuery] = useState("");
   const [announcement, setAnnouncement] = useState("");
   const [activeCategory, setActiveCategory] = useState(categoryNames[0]);
+  // The dish whose photo is enlarged; one Dish Photo View serves every card
+  const [photoItem, setPhotoItem] = useState<MenuItem | null>(null);
   // The results block: the search puts its top right under the tab row
   const resultsRef = useRef<HTMLDivElement>(null);
   // A tab tap pins its tab until the visitor scrolls by hand, so the tabs in between do not flicker
@@ -133,6 +143,9 @@ export const MenuGrid: React.FC<MenuGridProps> = ({ usual }) => {
     });
   };
 
+  const openPhoto = useCallback((item: MenuItem) => setPhotoItem(item), []);
+  const closePhoto = useCallback(() => setPhotoItem(null), []);
+
   const openSearch = () => {
     savedScrollRef.current = window.scrollY;
     setSearchOpen(true);
@@ -203,13 +216,15 @@ export const MenuGrid: React.FC<MenuGridProps> = ({ usual }) => {
               {/* Two columns of rows from 1024px, read left to right */}
               <ul className="-mx-4 sm:mx-0 lg:grid lg:grid-cols-2 lg:gap-x-8">
                 {category.items.map((item) => (
-                  <DishCard key={item.id} item={item} />
+                  <DishCard key={item.id} item={item} onOpenPhoto={openPhoto} />
                 ))}
               </ul>
             </section>
           ))
         )}
       </div>
+
+      <DishPhotoView item={photoItem} onClose={closePhoto} />
     </div>
   );
 };

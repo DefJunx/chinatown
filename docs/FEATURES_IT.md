@@ -18,6 +18,7 @@
   - Manzo
 - **Design Visivo**: Layout pulito basato su card con effetti hover
 - **Visualizzazione Prezzi**: Prezzi chiari in euro
+- **Foto del piatto ingrandita**: Tocca la foto di un piatto per vederla ingrandita al centro dello schermo
 
 #### 2. Ricerca e Filtro
 

@@ -32,6 +32,10 @@ _Avoid_: Reorder, last order, regular order
 The row on the menu that presents one dish with its photo, name and price, and holds its add control.
 _Avoid_: Menu card, product card, item box
 
+**Dish Photo View**:
+The enlarged photo of one dish, opened from its Dish Card.
+_Avoid_: Lightbox, zoom, gallery, modal
+
 **Ravioli Snow**:
 The decorative fall of ravioli over the menu, unrelated to season or weather.
 _Avoid_: Snow effect, snowfall, particles

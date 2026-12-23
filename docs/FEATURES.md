@@ -18,6 +18,7 @@
   - Manzo (Beef)
 - **Visual Design**: Clean card-based layout with hover effects
 - **Price Display**: Clear pricing in euros
+- **Dish Photo View**: Tap a dish photo to see it enlarged in the centre of the screen
 
 #### 2. Search & Filter
 

@@ -1,17 +1,17 @@
 # Graph Report - chinatown  (2026-12-23)
 
 ## Corpus Check
-- 101 files · ~330,798 words
+- 102 files · ~331,775 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .example 1, .css 1)
 
 ## Summary
-- 854 nodes · 1456 edges · 65 communities (50 shown, 15 thin omitted)
+- 858 nodes · 1477 edges · 64 communities (49 shown, 15 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1cc3c6ad`
+- Built from commit: `b6b525a4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -34,7 +34,7 @@
 - compilerOptions
 - devDependencies
 - .prettierrc.json
-- orders.ts
+- AdminOrderList.tsx
 - Agent skills
 - Issue tracker: Local Markdown
 - Domain Docs
@@ -43,7 +43,7 @@
 - triage-labels.md
 - check-menu-images.mjs
 - Product
-- CartContext.tsx
+- MenuGrid.tsx
 - Components
 - eslint.config.mjs
 - scripts
@@ -73,20 +73,19 @@
 - [1.1.0] - 2025-11-25
 - [1.6.0] - 2026-01-22
 - [1.8.0] - 2026-12-22
-- [Unreleased]
+- [2.0.0] - 2026-12-23
 - [1.2.0] - 2025-11-25
 - [1.3.0] - 2025-11-28
 - [1.4.0] - 2025-12-03
 - [1.5.0] - 2025-12-05
-- [1.6.1] - 2026-01-22
 
 ## God Nodes (most connected - your core abstractions)
-1. `react` - 45 edges
+1. `react` - 46 edges
 2. `RavioliSnow()` - 27 edges
-3. `formatPrice()` - 25 edges
+3. `formatPrice()` - 27 edges
 4. `Button` - 24 edges
-5. `lucide-react` - 20 edges
-6. `next` - 20 edges
+5. `lucide-react` - 21 edges
+6. `next` - 21 edges
 7. `AdminOrderList()` - 19 edges
 8. `Deployment Guide` - 18 edges
 9. `useCart()` - 17 edges
@@ -95,23 +94,23 @@
 ## Surprising Connections (you probably didn't know these)
 - `Technical Details` --references--> `UserProfile`  [INFERRED]
   CHANGELOG.md → types/index.ts
+- `1. Database Schema (`lib/instant.ts`)` --references--> `SystemSettings`  [INFERRED]
+  docs/ADMIN_REGISTRATION_FEATURE.md → lib/instant.ts
+- `1. Schema Database (`lib/instant.ts`)` --references--> `SystemSettings`  [INFERRED]
+  docs/ADMIN_REGISTRATION_FEATURE_IT.md → lib/instant.ts
 - `01: Shared order logic, safe Remove and mark-as-paid` --references--> `AdminOrderList()`  [INFERRED]
   .scratch/delete-order/issues/01-shared-order-logic.md → components/AdminOrderList.tsx
 - `01: Shared order logic, safe Remove and mark-as-paid` --references--> `ConfirmDialog()`  [INFERRED]
   .scratch/delete-order/issues/01-shared-order-logic.md → components/ConfirmDialog.tsx
-- `01: Shared order logic, safe Remove and mark-as-paid` --references--> `OrderDetailModal()`  [INFERRED]
-  .scratch/delete-order/issues/01-shared-order-logic.md → components/OrderDetailModal.tsx
-- `1. Database Schema (`lib/instant.ts`)` --references--> `SystemSettings`  [INFERRED]
-  docs/ADMIN_REGISTRATION_FEATURE.md → lib/instant.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (65 total, 15 thin omitted)
+## Communities (64 total, 15 thin omitted)
 
 ### Community 0 - "react"
-Cohesion: 0.06
-Nodes (71): AdminDashboardPage(), AdminLayout(), AdminLoginPage(), AdminProfileSetupPage(), AdminSetupPage(), OrderHistoryPage(), accentMap, DishStatCardProps (+63 more)
+Cohesion: 0.10
+Nodes (42): AdminDashboardPage(), AdminLayout(), AdminLoginPage(), AdminProfileSetupPage(), AdminSetupPage(), LoginPage(), ProfilePage(), CartCheckoutFields() (+34 more)
 
 ### Community 1 - "Project Summary: Chinese Takeaway Ordering Website"
 Cohesion: 0.05
@@ -138,16 +137,16 @@ Cohesion: 0.20
 Nodes (10): [1.0.0] - 2025-11-24, Accessibility, Added, Admin Features, Browser Support, Changed, Customer Features, Documentation (+2 more)
 
 ### Community 7 - "package.json"
-Cohesion: 0.12
-Nodes (15): name, private, version, autoprefixer, eslint, eslint-config-next, @instantdb/react, postcss (+7 more)
+Cohesion: 0.13
+Nodes (14): name, private, version, autoprefixer, eslint, eslint-config-next, @instantdb/react, postcss (+6 more)
 
 ### Community 8 - "Quick Start Guide"
 Cohesion: 0.17
 Nodes (10): As a Customer, As an Admin, Change Colors, Customize the Menu, Delete the Setup Page (Security), 📞 Need Help?, 🎯 Next Steps, Quick Start Guide (+2 more)
 
 ### Community 9 - "OrderTray.tsx"
-Cohesion: 0.13
-Nodes (26): DishStatCard(), StatCard(), StatisticsPage(), firstDishButton(), Mode, ORDER_TRAY_TITLE_ID, OrderTray(), OrderTrayProps (+18 more)
+Cohesion: 0.11
+Nodes (31): accentMap, DishStatCard(), DishStatCardProps, StatCard(), StatCardProps, StatisticsPage(), firstDishButton(), Mode (+23 more)
 
 ### Community 10 - "🎯 Key Animation Features"
 Cohesion: 0.08
@@ -181,9 +180,9 @@ Nodes (13): devDependencies, autoprefixer, eslint, eslint-config-next, @eslint/e
 Cohesion: 0.17
 Nodes (11): arrowParens, bracketSpacing, endOfLine, jsxSingleQuote, plugins, printWidth, semi, singleQuote (+3 more)
 
-### Community 18 - "orders.ts"
-Cohesion: 0.18
-Nodes (17): addOrder(), ConsolidatedValues, copyItems(), Db, deleteOrder(), DeleteResult, loadOrderState(), MarkPaidResult (+9 more)
+### Community 18 - "AdminOrderList.tsx"
+Cohesion: 0.08
+Nodes (47): OrderHistoryPage(), AdminOrderList(), ConsolidatedOrderCard(), ConsolidatedOrderCardProps, deleteMessage(), DeleteTarget, FocusScope, isPaid() (+39 more)
 
 ### Community 19 - "Agent skills"
 Cohesion: 0.29
@@ -205,13 +204,13 @@ Nodes (3): ids, missing, source
 Cohesion: 0.18
 Nodes (10): Brand Commitments, Capabilities and Constraints, Evidence on Hand, Operating Context, Platform, Positioning, Product, Product Principles (+2 more)
 
-### Community 29 - "CartContext.tsx"
-Cohesion: 0.05
-Nodes (60): CustomerLayout(), CustomerLayoutContent(), HomePage(), body, brush, display, metadata, RootLayout() (+52 more)
+### Community 29 - "MenuGrid.tsx"
+Cohesion: 0.06
+Nodes (55): CustomerLayout(), CustomerLayoutContent(), HomePage(), body, brush, display, metadata, RootLayout() (+47 more)
 
 ### Community 30 - "Components"
 Cohesion: 0.06
-Nodes (30): Buttons, Category Tabs, Colors, Components, Design System: Chinatown, Dish Card, Do:, Do's and Don'ts (+22 more)
+Nodes (31): Buttons, Category Tabs, Colors, Components, Design System: Chinatown, Dish Card, Dish Photo View, Do: (+23 more)
 
 ### Community 31 - "eslint.config.mjs"
 Cohesion: 0.25
@@ -222,8 +221,8 @@ Cohesion: 0.25
 Nodes (8): scripts, build, dev, format, format:check, lint, lint:fix, start
 
 ### Community 33 - "use-dialog.ts"
-Cohesion: 0.18
-Nodes (20): activeElement(), DIALOG_CLOSE_MS, DialogOptions, DialogState, Entry, focusablesIn(), inertTouched, isUsable() (+12 more)
+Cohesion: 0.15
+Nodes (22): ModalProps, activeElement(), DIALOG_CLOSE_MS, DialogOptions, DialogState, Entry, focusablesIn(), inertTouched (+14 more)
 
 ### Community 34 - "dependencies"
 Cohesion: 0.29
@@ -270,8 +269,8 @@ Cohesion: 0.67
 Nodes (3): First-Time Admin Setup, Option 1: Using the Setup Page, Option 2: Using InstantDB Dashboard
 
 ### Community 55 - "Changelog"
-Cohesion: 0.20
-Nodes (9): [1.3.1] - 2025-11-28, [1.7.0] - 2026-12-22, [1.7.1] - 2026-12-22, Added, Changed, Changed, Changelog, Planned Features (+1 more)
+Cohesion: 0.15
+Nodes (12): [1.3.1] - 2025-11-28, [1.6.1] - 2026-01-22, [1.7.0] - 2026-12-22, [1.7.1] - 2026-12-22, Added, Added, Changed, Changed (+4 more)
 
 ### Community 56 - "[1.1.0] - 2025-11-25"
 Cohesion: 0.33
@@ -285,9 +284,9 @@ Nodes (4): [1.6.0] - 2026-01-22, Added, Changed, Technical Details
 Cohesion: 0.50
 Nodes (4): [1.8.0] - 2026-12-22, Added, Changed, Fixed
 
-### Community 59 - "[Unreleased]"
+### Community 59 - "[2.0.0] - 2026-12-23"
 Cohesion: 0.50
-Nodes (4): Added, Changed, Fixed, [Unreleased]
+Nodes (4): [2.0.0] - 2026-12-23, Added, Changed, Fixed
 
 ### Community 60 - "[1.2.0] - 2025-11-25"
 Cohesion: 0.67
@@ -305,25 +304,21 @@ Nodes (3): [1.4.0] - 2025-12-03, Added, Changed
 Cohesion: 0.67
 Nodes (3): [1.5.0] - 2025-12-05, Added, Changed
 
-### Community 64 - "[1.6.1] - 2026-01-22"
-Cohesion: 0.67
-Nodes (3): [1.6.1] - 2026-01-22, Changed, Fixed
-
 ## Knowledge Gaps
-- **460 isolated node(s):** `semi`, `trailingComma`, `singleQuote`, `printWidth`, `tabWidth` (+455 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 497 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **461 isolated node(s):** `semi`, `trailingComma`, `singleQuote`, `printWidth`, `tabWidth` (+456 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 498 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `use-dialog.ts`, `RavioliSnow.tsx`, `package.json`, `OrderTray.tsx`, `CartContext.tsx`?**
-  _High betweenness centrality (0.102) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `use-dialog.ts`, `RavioliSnow.tsx`, `package.json`, `OrderTray.tsx`, `AdminOrderList.tsx`, `MenuGrid.tsx`?**
+  _High betweenness centrality (0.101) - this node is a cross-community bridge._
 - **What connects `semi`, `trailingComma`, `singleQuote` to the rest of the system?**
-  _460 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _461 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `react` be split into smaller, more focused modules?**
-  _Cohesion score 0.06357388316151202 - nodes in this community are weakly interconnected._
-- **Why does `UserProfile` connect `react` to `[1.6.0] - 2026-01-22`, `CartContext.tsx`?**
+  _Cohesion score 0.09781420765027322 - nodes in this community are weakly interconnected._
+- **Why does `UserProfile` connect `react` to `[1.6.0] - 2026-01-22`, `MenuGrid.tsx`?**
   _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Should `Project Summary: Chinese Takeaway Ordering Website` be split into smaller, more focused modules?**
   _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._

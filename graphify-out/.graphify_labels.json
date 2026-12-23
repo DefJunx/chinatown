@@ -17,7 +17,7 @@
   "15": "compilerOptions",
   "16": "devDependencies",
   "17": ".prettierrc.json",
-  "18": "orders.ts",
+  "18": "AdminOrderList.tsx",
   "19": "Agent skills",
   "20": "Issue tracker: Local Markdown",
   "21": "Domain Docs",
@@ -28,7 +28,7 @@
   "26": "CLAUDE.md",
   "27": "postcss.config.js",
   "28": "Product",
-  "29": "CartContext.tsx",
+  "29": "MenuGrid.tsx",
   "30": "Components",
   "31": "eslint.config.mjs",
   "32": "scripts",
@@ -58,10 +58,9 @@
   "56": "[1.1.0] - 2025-11-25",
   "57": "[1.6.0] - 2026-01-22",
   "58": "[1.8.0] - 2026-12-22",
-  "59": "[Unreleased]",
+  "59": "[2.0.0] - 2026-12-23",
   "60": "[1.2.0] - 2025-11-25",
   "61": "[1.3.0] - 2025-11-28",
   "62": "[1.4.0] - 2025-12-03",
-  "63": "[1.5.0] - 2025-12-05",
-  "64": "[1.6.1] - 2026-01-22"
+  "63": "[1.5.0] - 2025-12-05"
 }
