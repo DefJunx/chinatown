@@ -7,84 +7,6 @@
   },
   "nodes": [
     {
-      "id": "app_customer_statistics_page_dishstatcardprops",
-      "label": "DishStatCardProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "dishstatcardprops",
-      "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L171"
-    },
-    {
-      "id": "app_customer_statistics_page_statcardprops",
-      "label": "StatCardProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "statcardprops",
-      "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L145"
-    },
-    {
-      "id": "components_adminorderlist_consolidatedordercardprops",
-      "label": "ConsolidatedOrderCardProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "consolidatedordercardprops",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L548"
-    },
-    {
-      "id": "components_adminorderlist_deletetarget",
-      "label": "DeleteTarget",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "deletetarget",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L21"
-    },
-    {
-      "id": "components_adminorderlist_focusscope",
-      "label": "FocusScope",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "focusscope",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L18"
-    },
-    {
-      "id": "components_adminorderlist_ordercardprops",
-      "label": "OrderCardProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "ordercardprops",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L459"
-    },
-    {
       "id": "components_cartcheckoutfields_cartcheckoutfieldsprops",
       "label": "CartCheckoutFieldsProps",
       "_callable": true,
@@ -98,56 +20,17 @@
       "source_location": "L6"
     },
     {
-      "id": "components_confirmdialog_confirmdialogprops",
-      "label": "ConfirmDialogProps",
+      "id": "components_raviolitoggle_raviolitoggleprops",
+      "label": "RavioliToggleProps",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "confirmdialogprops",
-      "source_file": "components/ConfirmDialog.tsx",
-      "source_location": "L8"
-    },
-    {
-      "id": "components_orderdetailmodal_orderdetailmodalprops",
-      "label": "OrderDetailModalProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "orderdetailmodalprops",
-      "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L10"
-    },
-    {
-      "id": "components_ui_badge_badgeprops",
-      "label": "BadgeProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "badgeprops",
-      "source_file": "components/ui/Badge.tsx",
+      "norm_label": "raviolitoggleprops",
+      "source_file": "components/RavioliToggle.tsx",
       "source_location": "L7"
-    },
-    {
-      "id": "components_ui_badge_variant",
-      "label": "Variant",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "variant",
-      "source_file": "components/ui/Badge.tsx",
-      "source_location": "L5"
     },
     {
       "id": "components_ui_button_buttonprops",
@@ -228,19 +111,6 @@
       "source_location": "L16"
     },
     {
-      "id": "components_ui_modal_modalprops",
-      "label": "ModalProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "modalprops",
-      "source_file": "components/ui/Modal.tsx",
-      "source_location": "L8"
-    },
-    {
       "id": "components_ui_toggle_toggleprops",
       "label": "ToggleProps",
       "_callable": true,
@@ -280,71 +150,6 @@
       "source_location": "L39"
     },
     {
-      "id": "lib_use_row_focus_rowfocus",
-      "label": "RowFocus",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "rowfocus",
-      "source_file": "lib/use-row-focus.ts",
-      "source_location": "L38"
-    },
-    {
-      "id": "lib_use_row_focus_rowfocusoptions",
-      "label": "RowFocusOptions",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "rowfocusoptions",
-      "source_file": "lib/use-row-focus.ts",
-      "source_location": "L29"
-    },
-    {
-      "id": "lib_use_row_focus_rowfocustarget",
-      "label": "RowFocusTarget",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "rowfocustarget",
-      "source_file": "lib/use-row-focus.ts",
-      "source_location": "L10"
-    },
-    {
-      "id": "types_index_consolidatedorder",
-      "label": "ConsolidatedOrder",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "consolidatedorder",
-      "source_file": "types/index.ts",
-      "source_location": "L43"
-    },
-    {
-      "id": "types_index_order",
-      "label": "Order",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "order",
-      "source_file": "types/index.ts",
-      "source_location": "L18"
-    },
-    {
       "id": "types_index_userprofile",
       "label": "UserProfile",
       "_callable": true,
@@ -371,13 +176,117 @@
       "source_location": "L4"
     },
     {
+      "id": "components_adminorderlist_consolidatedordercardprops",
+      "label": "ConsolidatedOrderCardProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "consolidatedordercardprops",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L548"
+    },
+    {
+      "id": "components_adminorderlist_deletetarget",
+      "label": "DeleteTarget",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "deletetarget",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L21"
+    },
+    {
+      "id": "components_adminorderlist_focusscope",
+      "label": "FocusScope",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "focusscope",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L18"
+    },
+    {
+      "id": "components_adminorderlist_ordercardprops",
+      "label": "OrderCardProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "ordercardprops",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L459"
+    },
+    {
+      "id": "components_confirmdialog_confirmdialogprops",
+      "label": "ConfirmDialogProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "confirmdialogprops",
+      "source_file": "components/ConfirmDialog.tsx",
+      "source_location": "L8"
+    },
+    {
+      "id": "components_orderdetailmodal_orderdetailmodalprops",
+      "label": "OrderDetailModalProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "orderdetailmodalprops",
+      "source_file": "components/OrderDetailModal.tsx",
+      "source_location": "L10"
+    },
+    {
+      "id": "components_ui_badge_badgeprops",
+      "label": "BadgeProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "badgeprops",
+      "source_file": "components/ui/Badge.tsx",
+      "source_location": "L7"
+    },
+    {
+      "id": "components_ui_badge_variant",
+      "label": "Variant",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "variant",
+      "source_file": "components/ui/Badge.tsx",
+      "source_location": "L5"
+    },
+    {
       "id": "lib_orders_consolidatedvalues",
       "label": "ConsolidatedValues",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "consolidatedvalues",
       "source_file": "lib/orders.ts",
@@ -390,7 +299,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "db",
       "source_file": "lib/orders.ts",
@@ -403,7 +312,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "deleteresult",
       "source_file": "lib/orders.ts",
@@ -416,7 +325,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "markpaidresult",
       "source_file": "lib/orders.ts",
@@ -429,7 +338,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "orderlines",
       "source_file": "lib/orders.ts",
@@ -442,11 +351,63 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "removeresult",
       "source_file": "lib/orders.ts",
       "source_location": "L165"
+    },
+    {
+      "id": "lib_use_row_focus_rowfocus",
+      "label": "RowFocus",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "rowfocus",
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L38"
+    },
+    {
+      "id": "lib_use_row_focus_rowfocusoptions",
+      "label": "RowFocusOptions",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "rowfocusoptions",
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L29"
+    },
+    {
+      "id": "lib_use_row_focus_rowfocustarget",
+      "label": "RowFocusTarget",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "rowfocustarget",
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L10"
+    },
+    {
+      "id": "types_index_consolidatedorder",
+      "label": "ConsolidatedOrder",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "consolidatedorder",
+      "source_file": "types/index.ts",
+      "source_location": "L43"
     },
     {
       "id": "components_raviolisnow_cardrect",
@@ -559,11 +520,24 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "dishcardprops",
       "source_file": "components/DishCard.tsx",
       "source_location": "L10"
+    },
+    {
+      "id": "components_dishphotoview_dishphotoviewprops",
+      "label": "DishPhotoViewProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "MenuGrid.tsx",
+      "file_type": "code",
+      "norm_label": "dishphotoviewprops",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L11"
     },
     {
       "id": "components_menugrid_menugridprops",
@@ -572,11 +546,11 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menugridprops",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L13"
+      "source_location": "L21"
     },
     {
       "id": "components_menutabs_menutabsprops",
@@ -585,24 +559,11 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menutabsprops",
       "source_file": "components/MenuTabs.tsx",
       "source_location": "L8"
-    },
-    {
-      "id": "components_raviolitoggle_raviolitoggleprops",
-      "label": "RavioliToggleProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "raviolitoggleprops",
-      "source_file": "components/RavioliToggle.tsx",
-      "source_location": "L7"
     },
     {
       "id": "components_retrynotice_retrynoticeprops",
@@ -611,37 +572,11 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "retrynoticeprops",
       "source_file": "components/RetryNotice.tsx",
       "source_location": "L5"
-    },
-    {
-      "id": "components_tray_traydishes_traydishesprops",
-      "label": "TrayDishesProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "traydishesprops",
-      "source_file": "components/tray/TrayDishes.tsx",
-      "source_location": "L9"
-    },
-    {
-      "id": "components_tray_trayphotos_trayphotosprops",
-      "label": "TrayPhotosProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "trayphotosprops",
-      "source_file": "components/tray/TrayPhotos.tsx",
-      "source_location": "L11"
     },
     {
       "id": "contexts_cartcontext_cartcontexttype",
@@ -650,7 +585,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "cartcontexttype",
       "source_file": "contexts/CartContext.tsx",
@@ -663,7 +598,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "cartline",
       "source_file": "contexts/CartContext.tsx",
@@ -676,7 +611,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "cartproviderprops",
       "source_file": "contexts/CartContext.tsx",
@@ -689,7 +624,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "raviolisnowstate",
       "source_file": "contexts/RavioliSnowContext.tsx",
@@ -702,7 +637,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "reorderplan",
       "source_file": "lib/reorder.ts",
@@ -715,24 +650,11 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "usualorder",
       "source_file": "lib/reorder.ts",
       "source_location": "L47"
-    },
-    {
-      "id": "types_index_cartitem",
-      "label": "CartItem",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "cartitem",
-      "source_file": "types/index.ts",
-      "source_location": "L14"
     },
     {
       "id": "types_index_menucategory",
@@ -741,7 +663,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menucategory",
       "source_file": "types/index.ts",
@@ -754,11 +676,37 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menuitem",
       "source_file": "types/index.ts",
       "source_location": "L1"
+    },
+    {
+      "id": "types_index_order",
+      "label": "Order",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "MenuGrid.tsx",
+      "file_type": "code",
+      "norm_label": "order",
+      "source_file": "types/index.ts",
+      "source_location": "L18"
+    },
+    {
+      "id": "components_ui_modal_modalprops",
+      "label": "ModalProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "use-dialog.ts",
+      "file_type": "code",
+      "norm_label": "modalprops",
+      "source_file": "components/ui/Modal.tsx",
+      "source_location": "L8"
     },
     {
       "id": "lib_use_dialog_dialogoptions",
@@ -800,6 +748,32 @@
       "source_location": "L19"
     },
     {
+      "id": "app_customer_statistics_page_dishstatcardprops",
+      "label": "DishStatCardProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "OrderTray.tsx",
+      "file_type": "code",
+      "norm_label": "dishstatcardprops",
+      "source_file": "app/(customer)/statistics/page.tsx",
+      "source_location": "L171"
+    },
+    {
+      "id": "app_customer_statistics_page_statcardprops",
+      "label": "StatCardProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "OrderTray.tsx",
+      "file_type": "code",
+      "norm_label": "statcardprops",
+      "source_file": "app/(customer)/statistics/page.tsx",
+      "source_location": "L145"
+    },
+    {
       "id": "components_ordertray_mode",
       "label": "Mode",
       "_callable": true,
@@ -826,6 +800,19 @@
       "source_location": "L47"
     },
     {
+      "id": "components_tray_traydishes_traydishesprops",
+      "label": "TrayDishesProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "OrderTray.tsx",
+      "file_type": "code",
+      "norm_label": "traydishesprops",
+      "source_file": "components/tray/TrayDishes.tsx",
+      "source_location": "L9"
+    },
+    {
       "id": "components_tray_trayfoot_trayfootprops",
       "label": "TrayFootProps",
       "_callable": true,
@@ -837,6 +824,19 @@
       "norm_label": "trayfootprops",
       "source_file": "components/tray/TrayFoot.tsx",
       "source_location": "L7"
+    },
+    {
+      "id": "components_tray_trayphotos_trayphotosprops",
+      "label": "TrayPhotosProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "OrderTray.tsx",
+      "file_type": "code",
+      "norm_label": "trayphotosprops",
+      "source_file": "components/tray/TrayPhotos.tsx",
+      "source_location": "L11"
     },
     {
       "id": "components_tray_traysent_traysentprops",
@@ -904,6 +904,19 @@
       "source_location": "L29"
     },
     {
+      "id": "types_index_cartitem",
+      "label": "CartItem",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "OrderTray.tsx",
+      "file_type": "code",
+      "norm_label": "cartitem",
+      "source_file": "types/index.ts",
+      "source_location": "L14"
+    },
+    {
       "id": "app_admin_dashboard_page_admindashboardpage",
       "label": "AdminDashboardPage()",
       "_callable": true,
@@ -964,18 +977,6 @@
       "source_location": "L11"
     },
     {
-      "id": "app_customer_orders_page_orderhistorypage",
-      "label": "OrderHistoryPage()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "orderhistorypage()",
-      "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L26"
-    },
-    {
       "id": "app_login_page_loginpage",
       "label": "LoginPage()",
       "_callable": true,
@@ -998,66 +999,6 @@
       "norm_label": "profilepage()",
       "source_file": "app/profile/page.tsx",
       "source_location": "L12"
-    },
-    {
-      "id": "components_adminorderlist_adminorderlist",
-      "label": "AdminOrderList()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "adminorderlist()",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L41"
-    },
-    {
-      "id": "components_adminorderlist_consolidatedordercard",
-      "label": "ConsolidatedOrderCard()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "consolidatedordercard()",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L556"
-    },
-    {
-      "id": "components_adminorderlist_deletemessage",
-      "label": "deleteMessage()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "deletemessage()",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L33"
-    },
-    {
-      "id": "components_adminorderlist_ispaid",
-      "label": "isPaid()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "ispaid()",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L31"
-    },
-    {
-      "id": "components_adminorderlist_ordercard",
-      "label": "OrderCard()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "ordercard()",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L465"
     },
     {
       "id": "components_cartcheckoutfields_cartcheckoutfields",
@@ -1084,40 +1025,40 @@
       "source_location": "L23"
     },
     {
-      "id": "components_confirmdialog_confirmdialog",
-      "label": "ConfirmDialog()",
+      "id": "components_header_header",
+      "label": "Header()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "confirmdialog()",
-      "source_file": "components/ConfirmDialog.tsx",
-      "source_location": "L41"
+      "norm_label": "header()",
+      "source_file": "components/Header.tsx",
+      "source_location": "L34"
     },
     {
-      "id": "components_orderdetailmodal_orderdetailmodal",
-      "label": "OrderDetailModal()",
+      "id": "components_header_navlink",
+      "label": "navLink()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "orderdetailmodal()",
-      "source_file": "components/OrderDetailModal.tsx",
-      "source_location": "L25"
+      "norm_label": "navlink()",
+      "source_file": "components/Header.tsx",
+      "source_location": "L22"
     },
     {
-      "id": "components_ui_badge_badge",
-      "label": "Badge()",
+      "id": "components_raviolitoggle_raviolitoggle",
+      "label": "RavioliToggle()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "badge()",
-      "source_file": "components/ui/Badge.tsx",
-      "source_location": "L19"
+      "norm_label": "raviolitoggle()",
+      "source_file": "components/RavioliToggle.tsx",
+      "source_location": "L17"
     },
     {
       "id": "components_ui_card_card",
@@ -1144,18 +1085,6 @@
       "source_location": "L25"
     },
     {
-      "id": "components_ui_modal_modal",
-      "label": "Modal()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "modal()",
-      "source_file": "components/ui/Modal.tsx",
-      "source_location": "L33"
-    },
-    {
       "id": "components_ui_toggle_toggle",
       "label": "Toggle()",
       "_callable": true,
@@ -1166,6 +1095,18 @@
       "norm_label": "toggle()",
       "source_file": "components/ui/Toggle.tsx",
       "source_location": "L19"
+    },
+    {
+      "id": "contexts_raviolisnowcontext_useraviolisnow",
+      "label": "useRavioliSnow()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "react",
+      "file_type": "code",
+      "norm_label": "useraviolisnow()",
+      "source_file": "contexts/RavioliSnowContext.tsx",
+      "source_location": "L56"
     },
     {
       "id": "lib_admin_registration_isadminregistrationallowed",
@@ -1180,52 +1121,124 @@
       "source_location": "L6"
     },
     {
-      "id": "lib_orders_istoday",
-      "label": "isToday()",
+      "id": "app_customer_orders_page_orderhistorypage",
+      "label": "OrderHistoryPage()",
       "_callable": true,
       "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "istoday()",
-      "source_file": "lib/orders.ts",
-      "source_location": "L34"
+      "norm_label": "orderhistorypage()",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L26"
     },
     {
-      "id": "lib_orders_markorderpaid",
-      "label": "markOrderPaid()",
+      "id": "components_adminorderlist_adminorderlist",
+      "label": "AdminOrderList()",
       "_callable": true,
       "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "markorderpaid()",
-      "source_file": "lib/orders.ts",
-      "source_location": "L200"
+      "norm_label": "adminorderlist()",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L41"
     },
     {
-      "id": "lib_use_row_focus_capturerow",
-      "label": "captureRow()",
+      "id": "components_adminorderlist_consolidatedordercard",
+      "label": "ConsolidatedOrderCard()",
       "_callable": true,
       "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "capturerow()",
-      "source_file": "lib/use-row-focus.ts",
+      "norm_label": "consolidatedordercard()",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L556"
+    },
+    {
+      "id": "components_adminorderlist_deletemessage",
+      "label": "deleteMessage()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "deletemessage()",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L33"
+    },
+    {
+      "id": "components_adminorderlist_ispaid",
+      "label": "isPaid()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "ispaid()",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L31"
+    },
+    {
+      "id": "components_adminorderlist_ordercard",
+      "label": "OrderCard()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "ordercard()",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L465"
+    },
+    {
+      "id": "components_confirmdialog_confirmdialog",
+      "label": "ConfirmDialog()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "confirmdialog()",
+      "source_file": "components/ConfirmDialog.tsx",
+      "source_location": "L41"
+    },
+    {
+      "id": "components_orderdetailmodal_orderdetailmodal",
+      "label": "OrderDetailModal()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "orderdetailmodal()",
+      "source_file": "components/OrderDetailModal.tsx",
+      "source_location": "L25"
+    },
+    {
+      "id": "components_ui_badge_badge",
+      "label": "Badge()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "badge()",
+      "source_file": "components/ui/Badge.tsx",
       "source_location": "L19"
     },
     {
-      "id": "lib_use_row_focus_userowfocus",
-      "label": "useRowFocus()",
+      "id": "components_ui_modal_modal",
+      "label": "Modal()",
       "_callable": true,
       "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
-      "norm_label": "userowfocus()",
-      "source_file": "lib/use-row-focus.ts",
-      "source_location": "L50"
+      "norm_label": "modal()",
+      "source_file": "components/ui/Modal.tsx",
+      "source_location": "L33"
     },
     {
       "id": "lib_orders_addorder",
@@ -1233,7 +1246,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "addorder()",
       "source_file": "lib/orders.ts",
@@ -1245,7 +1258,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "copyitems()",
       "source_file": "lib/orders.ts",
@@ -1257,11 +1270,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "deleteorder()",
       "source_file": "lib/orders.ts",
       "source_location": "L147"
+    },
+    {
+      "id": "lib_orders_istoday",
+      "label": "isToday()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "istoday()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L34"
     },
     {
       "id": "lib_orders_loadorderstate",
@@ -1269,11 +1294,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "loadorderstate()",
       "source_file": "lib/orders.ts",
       "source_location": "L127"
+    },
+    {
+      "id": "lib_orders_markorderpaid",
+      "label": "markOrderPaid()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "markorderpaid()",
+      "source_file": "lib/orders.ts",
+      "source_location": "L200"
     },
     {
       "id": "lib_orders_nonnegative",
@@ -1281,7 +1318,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "nonnegative()",
       "source_file": "lib/orders.ts",
@@ -1293,7 +1330,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "readorders()",
       "source_file": "lib/orders.ts",
@@ -1305,7 +1342,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "removeorder()",
       "source_file": "lib/orders.ts",
@@ -1317,7 +1354,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "roundcents()",
       "source_file": "lib/orders.ts",
@@ -1329,7 +1366,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "subtractorder()",
       "source_file": "lib/orders.ts",
@@ -1341,11 +1378,47 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "writeconsolidated()",
       "source_file": "lib/orders.ts",
       "source_location": "L100"
+    },
+    {
+      "id": "lib_reorder_planreorder",
+      "label": "planReorder()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "planreorder()",
+      "source_file": "lib/reorder.ts",
+      "source_location": "L14"
+    },
+    {
+      "id": "lib_use_row_focus_capturerow",
+      "label": "captureRow()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "capturerow()",
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L19"
+    },
+    {
+      "id": "lib_use_row_focus_userowfocus",
+      "label": "useRowFocus()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "userowfocus()",
+      "source_file": "lib/use-row-focus.ts",
+      "source_location": "L50"
     },
     {
       "id": "components_raviolisnow_cardfor",
@@ -1761,7 +1834,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "customerlayout()",
       "source_file": "app/(customer)/layout.tsx",
@@ -1773,7 +1846,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "customerlayoutcontent()",
       "source_file": "app/(customer)/layout.tsx",
@@ -1785,7 +1858,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "homepage()",
       "source_file": "app/(customer)/page.tsx",
@@ -1797,7 +1870,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "rootlayout()",
       "source_file": "app/layout.tsx",
@@ -1809,11 +1882,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "dishcard()",
       "source_file": "components/DishCard.tsx",
-      "source_location": "L17"
+      "source_location": "L19"
+    },
+    {
+      "id": "components_dishphotoview_dishphotoview",
+      "label": "DishPhotoView()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "MenuGrid.tsx",
+      "file_type": "code",
+      "norm_label": "dishphotoview()",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L27"
     },
     {
       "id": "components_footer_footer",
@@ -1821,35 +1906,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "footer()",
       "source_file": "components/Footer.tsx",
       "source_location": "L3"
-    },
-    {
-      "id": "components_header_header",
-      "label": "Header()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "header()",
-      "source_file": "components/Header.tsx",
-      "source_location": "L34"
-    },
-    {
-      "id": "components_header_navlink",
-      "label": "navLink()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "navlink()",
-      "source_file": "components/Header.tsx",
-      "source_location": "L22"
     },
     {
       "id": "components_menugrid_countlabel",
@@ -1857,11 +1918,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "countlabel()",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L24"
+      "source_location": "L32"
     },
     {
       "id": "components_menugrid_menugrid",
@@ -1869,11 +1930,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menugrid()",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L29"
+      "source_location": "L37"
     },
     {
       "id": "components_menugrid_sectionid",
@@ -1881,11 +1942,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "sectionid()",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L21"
+      "source_location": "L29"
     },
     {
       "id": "components_menuskeleton_menuskeleton",
@@ -1893,7 +1954,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menuskeleton()",
       "source_file": "components/MenuSkeleton.tsx",
@@ -1905,7 +1966,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "ordercolumnskeleton()",
       "source_file": "components/MenuSkeleton.tsx",
@@ -1917,23 +1978,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menutabs()",
       "source_file": "components/MenuTabs.tsx",
       "source_location": "L26"
-    },
-    {
-      "id": "components_raviolitoggle_raviolitoggle",
-      "label": "RavioliToggle()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "raviolitoggle()",
-      "source_file": "components/RavioliToggle.tsx",
-      "source_location": "L17"
     },
     {
       "id": "components_reorderblock_reorderblock",
@@ -1941,7 +1990,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "reorderblock()",
       "source_file": "components/ReorderBlock.tsx",
@@ -1953,7 +2002,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "retrynotice()",
       "source_file": "components/RetryNotice.tsx",
@@ -1965,7 +2014,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "cartprovider()",
       "source_file": "contexts/CartContext.tsx",
@@ -1977,7 +2026,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "readsavedcart()",
       "source_file": "contexts/CartContext.tsx",
@@ -1989,7 +2038,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "usecart()",
       "source_file": "contexts/CartContext.tsx",
@@ -2001,23 +2050,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "raviolisnowprovider()",
       "source_file": "contexts/RavioliSnowContext.tsx",
       "source_location": "L25"
-    },
-    {
-      "id": "contexts_raviolisnowcontext_useraviolisnow",
-      "label": "useRavioliSnow()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "useraviolisnow()",
-      "source_file": "contexts/RavioliSnowContext.tsx",
-      "source_location": "L56"
     },
     {
       "id": "contexts_userprofilecontext_userprofileprovider",
@@ -2025,7 +2062,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "userprofileprovider()",
       "source_file": "contexts/UserProfileContext.tsx",
@@ -2037,7 +2074,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "getallcategories()",
       "source_file": "lib/menu-data.ts",
@@ -2049,7 +2086,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "getallitems()",
       "source_file": "lib/menu-data.ts",
@@ -2061,7 +2098,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "foldtext()",
       "source_file": "lib/menu-search.ts",
@@ -2073,7 +2110,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "searchmenu()",
       "source_file": "lib/menu-search.ts",
@@ -2085,7 +2122,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "readraviolipreference()",
       "source_file": "lib/ravioli-preference.ts",
@@ -2097,7 +2134,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "useraviolipreference()",
       "source_file": "lib/ravioli-preference.ts",
@@ -2109,22 +2146,10 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "writeraviolipreference()",
       "source_file": "lib/ravioli-preference.ts",
-      "source_location": "L14"
-    },
-    {
-      "id": "lib_reorder_planreorder",
-      "label": "planReorder()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "planreorder()",
-      "source_file": "lib/reorder.ts",
       "source_location": "L14"
     },
     {
@@ -2133,7 +2158,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "usemediaquery()",
       "source_file": "lib/use-media-query.ts",
@@ -2145,7 +2170,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "usetrackheight()",
       "source_file": "lib/use-track-height.ts",
@@ -2567,39 +2592,6 @@
       "source_location": "L1"
     },
     {
-      "id": "app_customer_orders_page",
-      "label": "orders/page.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "orders/page.tsx",
-      "source_file": "app/(customer)/orders/page.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "app_customer_statistics_page",
-      "label": "statistics/page.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "statistics/page.tsx",
-      "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "app_customer_statistics_page_accentmap",
-      "label": "accentMap",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "accentmap",
-      "source_file": "app/(customer)/statistics/page.tsx",
-      "source_location": "L152"
-    },
-    {
       "id": "app_login_page",
       "label": "app/login/page.tsx",
       "_origin": "ast",
@@ -2622,17 +2614,6 @@
       "source_location": "L1"
     },
     {
-      "id": "components_adminorderlist",
-      "label": "AdminOrderList.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "adminorderlist.tsx",
-      "source_file": "components/AdminOrderList.tsx",
-      "source_location": "L1"
-    },
-    {
       "id": "components_cartcheckoutfields",
       "label": "CartCheckoutFields.tsx",
       "_origin": "ast",
@@ -2644,59 +2625,26 @@
       "source_location": "L1"
     },
     {
-      "id": "components_confirmdialog",
-      "label": "ConfirmDialog.tsx",
+      "id": "components_header",
+      "label": "Header.tsx",
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "confirmdialog.tsx",
-      "source_file": "components/ConfirmDialog.tsx",
+      "norm_label": "header.tsx",
+      "source_file": "components/Header.tsx",
       "source_location": "L1"
     },
     {
-      "id": "components_confirmdialog_variantstyles",
-      "label": "variantStyles",
+      "id": "components_raviolitoggle",
+      "label": "RavioliToggle.tsx",
       "_origin": "ast",
       "community": 0,
       "community_name": "react",
       "file_type": "code",
-      "norm_label": "variantstyles",
-      "source_file": "components/ConfirmDialog.tsx",
-      "source_location": "L32"
-    },
-    {
-      "id": "components_orderdetailmodal",
-      "label": "OrderDetailModal.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "orderdetailmodal.tsx",
-      "source_file": "components/OrderDetailModal.tsx",
+      "norm_label": "raviolitoggle.tsx",
+      "source_file": "components/RavioliToggle.tsx",
       "source_location": "L1"
-    },
-    {
-      "id": "components_ui_badge",
-      "label": "Badge.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "badge.tsx",
-      "source_file": "components/ui/Badge.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "components_ui_badge_variantstyles",
-      "label": "variantStyles",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "variantstyles",
-      "source_file": "components/ui/Badge.tsx",
-      "source_location": "L12"
     },
     {
       "id": "components_ui_button",
@@ -2809,17 +2757,6 @@
       "source_location": "L5"
     },
     {
-      "id": "components_ui_modal",
-      "label": "Modal.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "modal.tsx",
-      "source_file": "components/ui/Modal.tsx",
-      "source_location": "L1"
-    },
-    {
       "id": "components_ui_toggle",
       "label": "Toggle.tsx",
       "_origin": "ast",
@@ -2895,39 +2832,6 @@
       "norm_label": "db",
       "source_file": "lib/instant.ts",
       "source_location": "L31"
-    },
-    {
-      "id": "lib_orders_not_today_refusal",
-      "label": "NOT_TODAY_REFUSAL",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "not_today_refusal",
-      "source_file": "lib/orders.ts",
-      "source_location": "L19"
-    },
-    {
-      "id": "lib_use_row_focus",
-      "label": "use-row-focus.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "use-row-focus.ts",
-      "source_file": "lib/use-row-focus.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "types_index",
-      "label": "types/index.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "react",
-      "file_type": "code",
-      "norm_label": "types/index.ts",
-      "source_file": "types/index.ts",
-      "source_location": "L1"
     },
     {
       "id": "ref_lucide_react",
@@ -5486,14 +5390,113 @@
       "source_location": "L7"
     },
     {
+      "id": "app_customer_orders_page",
+      "label": "orders/page.tsx",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "orders/page.tsx",
+      "source_file": "app/(customer)/orders/page.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_adminorderlist",
+      "label": "AdminOrderList.tsx",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "adminorderlist.tsx",
+      "source_file": "components/AdminOrderList.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_confirmdialog",
+      "label": "ConfirmDialog.tsx",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "confirmdialog.tsx",
+      "source_file": "components/ConfirmDialog.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_confirmdialog_variantstyles",
+      "label": "variantStyles",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "variantstyles",
+      "source_file": "components/ConfirmDialog.tsx",
+      "source_location": "L32"
+    },
+    {
+      "id": "components_orderdetailmodal",
+      "label": "OrderDetailModal.tsx",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "orderdetailmodal.tsx",
+      "source_file": "components/OrderDetailModal.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_ui_badge",
+      "label": "Badge.tsx",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "badge.tsx",
+      "source_file": "components/ui/Badge.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_ui_badge_variantstyles",
+      "label": "variantStyles",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "variantstyles",
+      "source_file": "components/ui/Badge.tsx",
+      "source_location": "L12"
+    },
+    {
       "id": "lib_orders",
       "label": "orders.ts",
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "code",
       "norm_label": "orders.ts",
       "source_file": "lib/orders.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_orders_not_today_refusal",
+      "label": "NOT_TODAY_REFUSAL",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "not_today_refusal",
+      "source_file": "lib/orders.ts",
+      "source_location": "L19"
+    },
+    {
+      "id": "lib_use_row_focus",
+      "label": "use-row-focus.ts",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "AdminOrderList.tsx",
+      "file_type": "code",
+      "norm_label": "use-row-focus.ts",
+      "source_file": "lib/use-row-focus.ts",
       "source_location": "L1"
     },
     {
@@ -5501,7 +5504,7 @@
       "label": "01-shared-order-logic.md",
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "document",
       "node_kind": "page",
       "norm_label": "01-shared-order-logic.md",
@@ -5513,7 +5516,7 @@
       "label": "01: Shared order logic, safe Remove and mark-as-paid",
       "_origin": "ast",
       "community": 18,
-      "community_name": "orders.ts",
+      "community_name": "AdminOrderList.tsx",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "01: shared order logic, safe remove and mark-as-paid",
@@ -6220,7 +6223,7 @@
       "label": "(customer)/layout.tsx",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "(customer)/layout.tsx",
       "source_file": "app/(customer)/layout.tsx",
@@ -6231,7 +6234,7 @@
       "label": "(customer)/page.tsx",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "(customer)/page.tsx",
       "source_file": "app/(customer)/page.tsx",
@@ -6242,7 +6245,7 @@
       "label": "app/layout.tsx",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "app/layout.tsx",
       "source_file": "app/layout.tsx",
@@ -6253,7 +6256,7 @@
       "label": "body",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "body",
       "source_file": "app/layout.tsx",
@@ -6264,7 +6267,7 @@
       "label": "brush",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "brush",
       "source_file": "app/layout.tsx",
@@ -6275,7 +6278,7 @@
       "label": "display",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "display",
       "source_file": "app/layout.tsx",
@@ -6286,7 +6289,7 @@
       "label": "metadata",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "metadata",
       "source_file": "app/layout.tsx",
@@ -6297,10 +6300,21 @@
       "label": "DishCard.tsx",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "dishcard.tsx",
       "source_file": "components/DishCard.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_dishphotoview",
+      "label": "DishPhotoView.tsx",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "MenuGrid.tsx",
+      "file_type": "code",
+      "norm_label": "dishphotoview.tsx",
+      "source_file": "components/DishPhotoView.tsx",
       "source_location": "L1"
     },
     {
@@ -6308,21 +6322,10 @@
       "label": "Footer.tsx",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "footer.tsx",
       "source_file": "components/Footer.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "components_header",
-      "label": "Header.tsx",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "header.tsx",
-      "source_file": "components/Header.tsx",
       "source_location": "L1"
     },
     {
@@ -6330,7 +6333,7 @@
       "label": "MenuGrid.tsx",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menugrid.tsx",
       "source_file": "components/MenuGrid.tsx",
@@ -6341,18 +6344,18 @@
       "label": "categoryNames",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "categorynames",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L18"
+      "source_location": "L26"
     },
     {
       "id": "components_menuskeleton",
       "label": "MenuSkeleton.tsx",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menuskeleton.tsx",
       "source_file": "components/MenuSkeleton.tsx",
@@ -6363,21 +6366,21 @@
       "label": "MenuTabs.tsx",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menutabs.tsx",
       "source_file": "components/MenuTabs.tsx",
       "source_location": "L1"
     },
     {
-      "id": "components_raviolitoggle",
-      "label": "RavioliToggle.tsx",
+      "id": "components_reorderblock",
+      "label": "ReorderBlock.tsx",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
-      "norm_label": "raviolitoggle.tsx",
-      "source_file": "components/RavioliToggle.tsx",
+      "norm_label": "reorderblock.tsx",
+      "source_file": "components/ReorderBlock.tsx",
       "source_location": "L1"
     },
     {
@@ -6385,21 +6388,10 @@
       "label": "RetryNotice.tsx",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "retrynotice.tsx",
       "source_file": "components/RetryNotice.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "components_tray_trayphotos",
-      "label": "TrayPhotos.tsx",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "CartContext.tsx",
-      "file_type": "code",
-      "norm_label": "trayphotos.tsx",
-      "source_file": "components/tray/TrayPhotos.tsx",
       "source_location": "L1"
     },
     {
@@ -6407,7 +6399,7 @@
       "label": "CartContext.tsx",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "cartcontext.tsx",
       "source_file": "contexts/CartContext.tsx",
@@ -6418,7 +6410,7 @@
       "label": "CartContext",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "cartcontext",
       "source_file": "contexts/CartContext.tsx",
@@ -6429,7 +6421,7 @@
       "label": "menuById",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menubyid",
       "source_file": "contexts/CartContext.tsx",
@@ -6440,7 +6432,7 @@
       "label": "RavioliSnowContext.tsx",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "raviolisnowcontext.tsx",
       "source_file": "contexts/RavioliSnowContext.tsx",
@@ -6451,7 +6443,7 @@
       "label": "RavioliSnowContext",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "raviolisnowcontext",
       "source_file": "contexts/RavioliSnowContext.tsx",
@@ -6462,7 +6454,7 @@
       "label": "unavailable",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "unavailable",
       "source_file": "contexts/RavioliSnowContext.tsx",
@@ -6473,7 +6465,7 @@
       "label": "menu-data.ts",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menu-data.ts",
       "source_file": "lib/menu-data.ts",
@@ -6484,7 +6476,7 @@
       "label": "menuData",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menudata",
       "source_file": "lib/menu-data.ts",
@@ -6495,7 +6487,7 @@
       "label": "menu-search.ts",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "menu-search.ts",
       "source_file": "lib/menu-search.ts",
@@ -6506,7 +6498,7 @@
       "label": "ravioli-preference.ts",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "ravioli-preference.ts",
       "source_file": "lib/ravioli-preference.ts",
@@ -6517,18 +6509,40 @@
       "label": "reorder.ts",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "reorder.ts",
       "source_file": "lib/reorder.ts",
       "source_location": "L1"
     },
     {
+      "id": "lib_use_media_query",
+      "label": "use-media-query.ts",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "MenuGrid.tsx",
+      "file_type": "code",
+      "norm_label": "use-media-query.ts",
+      "source_file": "lib/use-media-query.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_use_media_query_large_screen_query",
+      "label": "LARGE_SCREEN_QUERY",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "MenuGrid.tsx",
+      "file_type": "code",
+      "norm_label": "large_screen_query",
+      "source_file": "lib/use-media-query.ts",
+      "source_location": "L19"
+    },
+    {
       "id": "lib_use_media_query_reduced_motion_query",
       "label": "REDUCED_MOTION_QUERY",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "reduced_motion_query",
       "source_file": "lib/use-media-query.ts",
@@ -6539,10 +6553,21 @@
       "label": "use-track-height.ts",
       "_origin": "ast",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "file_type": "code",
       "norm_label": "use-track-height.ts",
       "source_file": "lib/use-track-height.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "types_index",
+      "label": "types/index.ts",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "MenuGrid.tsx",
+      "file_type": "code",
+      "norm_label": "types/index.ts",
+      "source_file": "types/index.ts",
       "source_location": "L1"
     },
     {
@@ -6567,7 +6592,7 @@
       "node_kind": "heading",
       "norm_label": "1. authentication system",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L59"
+      "source_location": "L60"
     },
     {
       "id": "docs_features_1_menu_data_structure",
@@ -6579,7 +6604,7 @@
       "node_kind": "heading",
       "norm_label": "1. menu data structure",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L163"
+      "source_location": "L164"
     },
     {
       "id": "docs_features_1_menu_display",
@@ -6603,7 +6628,7 @@
       "node_kind": "heading",
       "norm_label": "1. real-time synchronization",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L119"
+      "source_location": "L120"
     },
     {
       "id": "docs_features_2_order_data_structure",
@@ -6615,7 +6640,7 @@
       "node_kind": "heading",
       "norm_label": "2. order data structure",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L179"
+      "source_location": "L180"
     },
     {
       "id": "docs_features_2_order_management_dashboard",
@@ -6627,7 +6652,7 @@
       "node_kind": "heading",
       "norm_label": "2. order management dashboard",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L68"
+      "source_location": "L69"
     },
     {
       "id": "docs_features_2_responsive_design",
@@ -6639,7 +6664,7 @@
       "node_kind": "heading",
       "norm_label": "2. responsive design",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L126"
+      "source_location": "L127"
     },
     {
       "id": "docs_features_2_search_filter",
@@ -6651,7 +6676,7 @@
       "node_kind": "heading",
       "norm_label": "2. search & filter",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L22"
+      "source_location": "L23"
     },
     {
       "id": "docs_features_3_consolidated_order_structure",
@@ -6663,7 +6688,7 @@
       "node_kind": "heading",
       "norm_label": "3. consolidated order structure",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L201"
+      "source_location": "L202"
     },
     {
       "id": "docs_features_3_multi_order_selection",
@@ -6675,7 +6700,7 @@
       "node_kind": "heading",
       "norm_label": "3. multi-order selection",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L82"
+      "source_location": "L83"
     },
     {
       "id": "docs_features_3_performance_optimization",
@@ -6687,7 +6712,7 @@
       "node_kind": "heading",
       "norm_label": "3. performance optimization",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L136"
+      "source_location": "L137"
     },
     {
       "id": "docs_features_3_shopping_cart",
@@ -6699,7 +6724,7 @@
       "node_kind": "heading",
       "norm_label": "3. shopping cart",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L31"
+      "source_location": "L32"
     },
     {
       "id": "docs_features_4_order_consolidation",
@@ -6711,7 +6736,7 @@
       "node_kind": "heading",
       "norm_label": "4. order consolidation",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L89"
+      "source_location": "L90"
     },
     {
       "id": "docs_features_4_order_placement",
@@ -6723,7 +6748,7 @@
       "node_kind": "heading",
       "norm_label": "4. order placement",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L45"
+      "source_location": "L46"
     },
     {
       "id": "docs_features_4_user_experience",
@@ -6735,7 +6760,7 @@
       "node_kind": "heading",
       "norm_label": "4. user experience",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L144"
+      "source_location": "L145"
     },
     {
       "id": "docs_features_5_copy_to_clipboard",
@@ -6747,7 +6772,7 @@
       "node_kind": "heading",
       "norm_label": "5. copy to clipboard",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L98"
+      "source_location": "L99"
     },
     {
       "id": "docs_features_5_security",
@@ -6759,7 +6784,7 @@
       "node_kind": "heading",
       "norm_label": "5. security",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L153"
+      "source_location": "L154"
     },
     {
       "id": "docs_features_6_order_status_management",
@@ -6771,7 +6796,7 @@
       "node_kind": "heading",
       "norm_label": "6. order status management",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L110"
+      "source_location": "L111"
     },
     {
       "id": "docs_features_accessibility_features",
@@ -6783,7 +6808,7 @@
       "node_kind": "heading",
       "norm_label": "accessibility features",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L228"
+      "source_location": "L229"
     },
     {
       "id": "docs_features_admin_features",
@@ -6795,7 +6820,7 @@
       "node_kind": "heading",
       "norm_label": "admin features",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L57"
+      "source_location": "L58"
     },
     {
       "id": "docs_features_browser_support",
@@ -6807,7 +6832,7 @@
       "node_kind": "heading",
       "norm_label": "browser support",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L221"
+      "source_location": "L222"
     },
     {
       "id": "docs_features_complete_feature_list",
@@ -6831,7 +6856,7 @@
       "node_kind": "heading",
       "norm_label": "\ud83d\udcca current limitations",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L281"
+      "source_location": "L282"
     },
     {
       "id": "docs_features_customer_facing_features",
@@ -6855,7 +6880,7 @@
       "node_kind": "heading",
       "norm_label": "data management",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L161"
+      "source_location": "L162"
     },
     {
       "id": "docs_features_features_documentation",
@@ -6879,7 +6904,7 @@
       "node_kind": "heading",
       "norm_label": "for customers",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L247"
+      "source_location": "L248"
     },
     {
       "id": "docs_features_for_restaurant_owners",
@@ -6891,7 +6916,7 @@
       "node_kind": "heading",
       "norm_label": "for restaurant owners",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L255"
+      "source_location": "L256"
     },
     {
       "id": "docs_features_for_restaurant_staff",
@@ -6903,7 +6928,7 @@
       "node_kind": "heading",
       "norm_label": "for restaurant staff",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L239"
+      "source_location": "L240"
     },
     {
       "id": "docs_features_future_enhancement_ideas",
@@ -6915,7 +6940,7 @@
       "node_kind": "heading",
       "norm_label": "\ud83d\udd2e future enhancement ideas",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L263"
+      "source_location": "L264"
     },
     {
       "id": "docs_features_technical_features",
@@ -6927,7 +6952,7 @@
       "node_kind": "heading",
       "norm_label": "technical features",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L117"
+      "source_location": "L118"
     },
     {
       "id": "docs_features_use_cases",
@@ -6939,7 +6964,7 @@
       "node_kind": "heading",
       "norm_label": "\ud83c\udfaf use cases",
       "source_file": "docs/FEATURES.md",
-      "source_location": "L237"
+      "source_location": "L238"
     },
     {
       "id": "design",
@@ -7030,6 +7055,18 @@
       "source_location": "L270"
     },
     {
+      "id": "design_dish_photo_view",
+      "label": "Dish Photo View",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "Components",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "dish photo view",
+      "source_file": "DESIGN.md",
+      "source_location": "L279"
+    },
+    {
       "id": "design_do",
       "label": "Do:",
       "_origin": "ast",
@@ -7039,7 +7076,7 @@
       "node_kind": "heading",
       "norm_label": "do:",
       "source_file": "DESIGN.md",
-      "source_location": "L319"
+      "source_location": "L327"
     },
     {
       "id": "design_do_s_and_don_ts",
@@ -7051,7 +7088,7 @@
       "node_kind": "heading",
       "norm_label": "do's and don'ts",
       "source_file": "DESIGN.md",
-      "source_location": "L317"
+      "source_location": "L325"
     },
     {
       "id": "design_don_t",
@@ -7063,7 +7100,7 @@
       "node_kind": "heading",
       "norm_label": "don't:",
       "source_file": "DESIGN.md",
-      "source_location": "L327"
+      "source_location": "L335"
     },
     {
       "id": "design_elevation_depth",
@@ -7099,7 +7136,7 @@
       "node_kind": "heading",
       "norm_label": "\"il solito?\"",
       "source_file": "DESIGN.md",
-      "source_location": "L281"
+      "source_location": "L289"
     },
     {
       "id": "design_layout",
@@ -7123,7 +7160,7 @@
       "node_kind": "heading",
       "norm_label": "motion",
       "source_file": "DESIGN.md",
-      "source_location": "L311"
+      "source_location": "L319"
     },
     {
       "id": "design_named_rules",
@@ -7150,7 +7187,7 @@
       "source_location": "L236"
     },
     {
-      "id": "design_named_rules_314",
+      "id": "design_named_rules_322",
       "label": "Named Rules",
       "_origin": "ast",
       "community": 30,
@@ -7159,7 +7196,7 @@
       "node_kind": "heading",
       "norm_label": "named rules",
       "source_file": "DESIGN.md",
-      "source_location": "L314"
+      "source_location": "L322"
     },
     {
       "id": "design_navigation",
@@ -7219,7 +7256,7 @@
       "node_kind": "heading",
       "norm_label": "ravioli snow",
       "source_file": "DESIGN.md",
-      "source_location": "L299"
+      "source_location": "L307"
     },
     {
       "id": "design_secondary",
@@ -7267,7 +7304,7 @@
       "node_kind": "heading",
       "norm_label": "stepper",
       "source_file": "DESIGN.md",
-      "source_location": "L278"
+      "source_location": "L286"
     },
     {
       "id": "design_tertiary",
@@ -7303,7 +7340,7 @@
       "node_kind": "heading",
       "norm_label": "tray",
       "source_file": "DESIGN.md",
-      "source_location": "L284"
+      "source_location": "L292"
     },
     {
       "id": "design_typography",
@@ -7472,6 +7509,17 @@
       "source_location": "L8"
     },
     {
+      "id": "components_ui_modal",
+      "label": "Modal.tsx",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "use-dialog.ts",
+      "file_type": "code",
+      "norm_label": "modal.tsx",
+      "source_file": "components/ui/Modal.tsx",
+      "source_location": "L1"
+    },
+    {
       "id": "lib_use_dialog",
       "label": "use-dialog.ts",
       "_origin": "ast",
@@ -7514,6 +7562,17 @@
       "norm_label": "stack",
       "source_file": "lib/use-dialog.ts",
       "source_location": "L27"
+    },
+    {
+      "id": "ref_react_dom",
+      "label": "react-dom",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "use-dialog.ts",
+      "file_type": "concept",
+      "norm_label": "react-dom",
+      "source_file": "package.json",
+      "source_location": "L19"
     },
     {
       "id": "package_dependencies",
@@ -7863,7 +7922,7 @@
       "node_kind": "heading",
       "norm_label": "1. sincronizzazione in tempo reale",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L119"
+      "source_location": "L120"
     },
     {
       "id": "docs_features_it_1_sistema_di_autenticazione",
@@ -7875,7 +7934,7 @@
       "node_kind": "heading",
       "norm_label": "1. sistema di autenticazione",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L59"
+      "source_location": "L60"
     },
     {
       "id": "docs_features_it_1_struttura_dati_menu",
@@ -7887,7 +7946,7 @@
       "node_kind": "heading",
       "norm_label": "1. struttura dati menu",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L163"
+      "source_location": "L164"
     },
     {
       "id": "docs_features_it_1_visualizzazione_menu",
@@ -7911,7 +7970,7 @@
       "node_kind": "heading",
       "norm_label": "2. dashboard gestione ordini",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L68"
+      "source_location": "L69"
     },
     {
       "id": "docs_features_it_2_design_responsivo",
@@ -7923,7 +7982,7 @@
       "node_kind": "heading",
       "norm_label": "2. design responsivo",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L126"
+      "source_location": "L127"
     },
     {
       "id": "docs_features_it_2_ricerca_e_filtro",
@@ -7935,7 +7994,7 @@
       "node_kind": "heading",
       "norm_label": "2. ricerca e filtro",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L22"
+      "source_location": "L23"
     },
     {
       "id": "docs_features_it_2_struttura_dati_ordine",
@@ -7947,7 +8006,7 @@
       "node_kind": "heading",
       "norm_label": "2. struttura dati ordine",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L179"
+      "source_location": "L180"
     },
     {
       "id": "docs_features_it_3_carrello",
@@ -7959,7 +8018,7 @@
       "node_kind": "heading",
       "norm_label": "3. carrello",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L31"
+      "source_location": "L32"
     },
     {
       "id": "docs_features_it_3_ottimizzazione_prestazioni",
@@ -7971,7 +8030,7 @@
       "node_kind": "heading",
       "norm_label": "3. ottimizzazione prestazioni",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L136"
+      "source_location": "L137"
     },
     {
       "id": "docs_features_it_3_selezione_multi_ordine",
@@ -7983,7 +8042,7 @@
       "node_kind": "heading",
       "norm_label": "3. selezione multi-ordine",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L82"
+      "source_location": "L83"
     },
     {
       "id": "docs_features_it_3_struttura_ordine_consolidato",
@@ -7995,7 +8054,7 @@
       "node_kind": "heading",
       "norm_label": "3. struttura ordine consolidato",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L201"
+      "source_location": "L202"
     },
     {
       "id": "docs_features_it_4_consolidamento_ordini",
@@ -8007,7 +8066,7 @@
       "node_kind": "heading",
       "norm_label": "4. consolidamento ordini",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L89"
+      "source_location": "L90"
     },
     {
       "id": "docs_features_it_4_esperienza_utente",
@@ -8019,7 +8078,7 @@
       "node_kind": "heading",
       "norm_label": "4. esperienza utente",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L144"
+      "source_location": "L145"
     },
     {
       "id": "docs_features_it_4_invio_ordine",
@@ -8031,7 +8090,7 @@
       "node_kind": "heading",
       "norm_label": "4. invio ordine",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L45"
+      "source_location": "L46"
     },
     {
       "id": "docs_features_it_5_copia_negli_appunti",
@@ -8043,7 +8102,7 @@
       "node_kind": "heading",
       "norm_label": "5. copia negli appunti",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L98"
+      "source_location": "L99"
     },
     {
       "id": "docs_features_it_5_sicurezza",
@@ -8055,7 +8114,7 @@
       "node_kind": "heading",
       "norm_label": "5. sicurezza",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L153"
+      "source_location": "L154"
     },
     {
       "id": "docs_features_it_6_gestione_stato_ordini",
@@ -8067,7 +8126,7 @@
       "node_kind": "heading",
       "norm_label": "6. gestione stato ordini",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L110"
+      "source_location": "L111"
     },
     {
       "id": "docs_features_it_casi_d_uso",
@@ -8079,7 +8138,7 @@
       "node_kind": "heading",
       "norm_label": "\ud83c\udfaf casi d'uso",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L237"
+      "source_location": "L238"
     },
     {
       "id": "docs_features_it_documentazione_funzionalit\u00e0",
@@ -8103,7 +8162,7 @@
       "node_kind": "heading",
       "norm_label": "funzionalita admin",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L57"
+      "source_location": "L58"
     },
     {
       "id": "docs_features_it_funzionalit\u00e0_di_accessibilit\u00e0",
@@ -8115,7 +8174,7 @@
       "node_kind": "heading",
       "norm_label": "funzionalita di accessibilita",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L228"
+      "source_location": "L229"
     },
     {
       "id": "docs_features_it_funzionalit\u00e0_lato_cliente",
@@ -8139,7 +8198,7 @@
       "node_kind": "heading",
       "norm_label": "funzionalita tecniche",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L117"
+      "source_location": "L118"
     },
     {
       "id": "docs_features_it_gestione_dati",
@@ -8151,7 +8210,7 @@
       "node_kind": "heading",
       "norm_label": "gestione dati",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L161"
+      "source_location": "L162"
     },
     {
       "id": "docs_features_it_idee_per_miglioramenti_futuri",
@@ -8163,7 +8222,7 @@
       "node_kind": "heading",
       "norm_label": "\ud83d\udd2e idee per miglioramenti futuri",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L263"
+      "source_location": "L264"
     },
     {
       "id": "docs_features_it_limitazioni_attuali",
@@ -8175,7 +8234,7 @@
       "node_kind": "heading",
       "norm_label": "\ud83d\udcca limitazioni attuali",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L281"
+      "source_location": "L282"
     },
     {
       "id": "docs_features_it_lista_completa_delle_funzionalit\u00e0",
@@ -8199,7 +8258,7 @@
       "node_kind": "heading",
       "norm_label": "per i clienti",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L247"
+      "source_location": "L248"
     },
     {
       "id": "docs_features_it_per_i_proprietari_di_ristoranti",
@@ -8211,7 +8270,7 @@
       "node_kind": "heading",
       "norm_label": "per i proprietari di ristoranti",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L255"
+      "source_location": "L256"
     },
     {
       "id": "docs_features_it_per_il_personale_del_ristorante",
@@ -8223,7 +8282,7 @@
       "node_kind": "heading",
       "norm_label": "per il personale del ristorante",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L239"
+      "source_location": "L240"
     },
     {
       "id": "docs_features_it_supporto_browser",
@@ -8235,7 +8294,7 @@
       "node_kind": "heading",
       "norm_label": "supporto browser",
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L221"
+      "source_location": "L222"
     },
     {
       "id": "scratch_order_tray_spec",
@@ -8997,7 +9056,19 @@
       "node_kind": "heading",
       "norm_label": "[1.3.1] - 2025-11-28",
       "source_file": "CHANGELOG.md",
-      "source_location": "L248"
+      "source_location": "L257"
+    },
+    {
+      "id": "changelog_1_6_1_2026_01_22",
+      "label": "[1.6.1] - 2026-01-22",
+      "_origin": "ast",
+      "community": 55,
+      "community_name": "Changelog",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "[1.6.1] - 2026-01-22",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L126"
     },
     {
       "id": "changelog_1_7_0_2026_12_22",
@@ -9009,7 +9080,7 @@
       "node_kind": "heading",
       "norm_label": "[1.7.0] - 2026-12-22",
       "source_file": "CHANGELOG.md",
-      "source_location": "L105"
+      "source_location": "L114"
     },
     {
       "id": "changelog_1_7_1_2026_12_22",
@@ -9021,10 +9092,10 @@
       "node_kind": "heading",
       "norm_label": "[1.7.1] - 2026-12-22",
       "source_file": "CHANGELOG.md",
-      "source_location": "L95"
+      "source_location": "L104"
     },
     {
-      "id": "changelog_added_107",
+      "id": "changelog_added",
       "label": "Added",
       "_origin": "ast",
       "community": 55,
@@ -9033,10 +9104,22 @@
       "node_kind": "heading",
       "norm_label": "added",
       "source_file": "CHANGELOG.md",
-      "source_location": "L107"
+      "source_location": "L10"
     },
     {
-      "id": "changelog_changed_250",
+      "id": "changelog_added_116",
+      "label": "Added",
+      "_origin": "ast",
+      "community": 55,
+      "community_name": "Changelog",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "added",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L116"
+    },
+    {
+      "id": "changelog_changed_106",
       "label": "Changed",
       "_origin": "ast",
       "community": 55,
@@ -9045,10 +9128,10 @@
       "node_kind": "heading",
       "norm_label": "changed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L250"
+      "source_location": "L106"
     },
     {
-      "id": "changelog_changed_97",
+      "id": "changelog_changed_128",
       "label": "Changed",
       "_origin": "ast",
       "community": 55,
@@ -9057,7 +9140,19 @@
       "node_kind": "heading",
       "norm_label": "changed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L97"
+      "source_location": "L128"
+    },
+    {
+      "id": "changelog_changed_259",
+      "label": "Changed",
+      "_origin": "ast",
+      "community": 55,
+      "community_name": "Changelog",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "changed",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L259"
     },
     {
       "id": "changelog_changelog",
@@ -9072,19 +9167,19 @@
       "source_location": "L1"
     },
     {
-      "id": "changelog_planned_features",
-      "label": "Planned Features",
+      "id": "changelog_fixed_136",
+      "label": "Fixed",
       "_origin": "ast",
       "community": 55,
       "community_name": "Changelog",
       "file_type": "document",
       "node_kind": "heading",
-      "norm_label": "planned features",
+      "norm_label": "fixed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L510"
+      "source_location": "L136"
     },
     {
-      "id": "changelog_unreleased_508",
+      "id": "changelog_unreleased",
       "label": "[Unreleased]",
       "_origin": "ast",
       "community": 55,
@@ -9093,7 +9188,7 @@
       "node_kind": "heading",
       "norm_label": "[unreleased]",
       "source_file": "CHANGELOG.md",
-      "source_location": "L508"
+      "source_location": "L8"
     },
     {
       "id": "changelog_1_1_0_2025_11_25",
@@ -9105,10 +9200,10 @@
       "node_kind": "heading",
       "norm_label": "[1.1.0] - 2025-11-25",
       "source_file": "CHANGELOG.md",
-      "source_location": "L296"
+      "source_location": "L305"
     },
     {
-      "id": "changelog_added_298",
+      "id": "changelog_added_307",
       "label": "Added",
       "_origin": "ast",
       "community": 56,
@@ -9117,10 +9212,10 @@
       "node_kind": "heading",
       "norm_label": "added",
       "source_file": "CHANGELOG.md",
-      "source_location": "L298"
+      "source_location": "L307"
     },
     {
-      "id": "changelog_changed_323",
+      "id": "changelog_changed_332",
       "label": "Changed",
       "_origin": "ast",
       "community": 56,
@@ -9129,7 +9224,7 @@
       "node_kind": "heading",
       "norm_label": "changed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L323"
+      "source_location": "L332"
     },
     {
       "id": "changelog_documentation_enhancements",
@@ -9141,10 +9236,10 @@
       "node_kind": "heading",
       "norm_label": "documentation enhancements",
       "source_file": "CHANGELOG.md",
-      "source_location": "L311"
+      "source_location": "L320"
     },
     {
-      "id": "changelog_technical_details_328",
+      "id": "changelog_technical_details_337",
       "label": "Technical Details",
       "_origin": "ast",
       "community": 56,
@@ -9153,7 +9248,7 @@
       "node_kind": "heading",
       "norm_label": "technical details",
       "source_file": "CHANGELOG.md",
-      "source_location": "L328"
+      "source_location": "L337"
     },
     {
       "id": "changelog_ui_ux_improvements",
@@ -9165,7 +9260,7 @@
       "node_kind": "heading",
       "norm_label": "ui/ux improvements",
       "source_file": "CHANGELOG.md",
-      "source_location": "L300"
+      "source_location": "L309"
     },
     {
       "id": "changelog_1_6_0_2026_01_22",
@@ -9177,10 +9272,10 @@
       "node_kind": "heading",
       "norm_label": "[1.6.0] - 2026-01-22",
       "source_file": "CHANGELOG.md",
-      "source_location": "L134"
+      "source_location": "L143"
     },
     {
-      "id": "changelog_added_136",
+      "id": "changelog_added_145",
       "label": "Added",
       "_origin": "ast",
       "community": 57,
@@ -9189,10 +9284,10 @@
       "node_kind": "heading",
       "norm_label": "added",
       "source_file": "CHANGELOG.md",
-      "source_location": "L136"
+      "source_location": "L145"
     },
     {
-      "id": "changelog_changed_168",
+      "id": "changelog_changed_177",
       "label": "Changed",
       "_origin": "ast",
       "community": 57,
@@ -9201,7 +9296,7 @@
       "node_kind": "heading",
       "norm_label": "changed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L168"
+      "source_location": "L177"
     },
     {
       "id": "changelog_technical_details",
@@ -9213,7 +9308,7 @@
       "node_kind": "heading",
       "norm_label": "technical details",
       "source_file": "CHANGELOG.md",
-      "source_location": "L193"
+      "source_location": "L202"
     },
     {
       "id": "changelog_1_8_0_2026_12_22",
@@ -9225,10 +9320,10 @@
       "node_kind": "heading",
       "norm_label": "[1.8.0] - 2026-12-22",
       "source_file": "CHANGELOG.md",
-      "source_location": "L51"
+      "source_location": "L60"
     },
     {
-      "id": "changelog_added_53",
+      "id": "changelog_added_62",
       "label": "Added",
       "_origin": "ast",
       "community": 58,
@@ -9237,10 +9332,10 @@
       "node_kind": "heading",
       "norm_label": "added",
       "source_file": "CHANGELOG.md",
-      "source_location": "L53"
+      "source_location": "L62"
     },
     {
-      "id": "changelog_changed_67",
+      "id": "changelog_changed_76",
       "label": "Changed",
       "_origin": "ast",
       "community": 58,
@@ -9249,10 +9344,10 @@
       "node_kind": "heading",
       "norm_label": "changed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L67"
+      "source_location": "L76"
     },
     {
-      "id": "changelog_fixed_85",
+      "id": "changelog_fixed_94",
       "label": "Fixed",
       "_origin": "ast",
       "community": 58,
@@ -9261,55 +9356,55 @@
       "node_kind": "heading",
       "norm_label": "fixed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L85"
+      "source_location": "L94"
     },
     {
-      "id": "changelog_added",
+      "id": "changelog_2_0_0_2026_12_23",
+      "label": "[2.0.0] - 2026-12-23",
+      "_origin": "ast",
+      "community": 59,
+      "community_name": "[2.0.0] - 2026-12-23",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "[2.0.0] - 2026-12-23",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L17"
+    },
+    {
+      "id": "changelog_added_19",
       "label": "Added",
       "_origin": "ast",
       "community": 59,
-      "community_name": "[Unreleased]",
+      "community_name": "[2.0.0] - 2026-12-23",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "added",
       "source_file": "CHANGELOG.md",
-      "source_location": "L10"
+      "source_location": "L19"
     },
     {
       "id": "changelog_changed",
       "label": "Changed",
       "_origin": "ast",
       "community": 59,
-      "community_name": "[Unreleased]",
+      "community_name": "[2.0.0] - 2026-12-23",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "changed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L25"
+      "source_location": "L34"
     },
     {
       "id": "changelog_fixed",
       "label": "Fixed",
       "_origin": "ast",
       "community": 59,
-      "community_name": "[Unreleased]",
+      "community_name": "[2.0.0] - 2026-12-23",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "fixed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L44"
-    },
-    {
-      "id": "changelog_unreleased",
-      "label": "[Unreleased]",
-      "_origin": "ast",
-      "community": 59,
-      "community_name": "[Unreleased]",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "[unreleased]",
-      "source_file": "CHANGELOG.md",
-      "source_location": "L8"
+      "source_location": "L53"
     },
     {
       "id": "changelog_1_0_0_2025_11_24",
@@ -9321,7 +9416,7 @@
       "node_kind": "heading",
       "norm_label": "[1.0.0] - 2025-11-24",
       "source_file": "CHANGELOG.md",
-      "source_location": "L335"
+      "source_location": "L344"
     },
     {
       "id": "changelog_accessibility",
@@ -9333,10 +9428,10 @@
       "node_kind": "heading",
       "norm_label": "accessibility",
       "source_file": "CHANGELOG.md",
-      "source_location": "L499"
+      "source_location": "L508"
     },
     {
-      "id": "changelog_added_337",
+      "id": "changelog_added_346",
       "label": "Added",
       "_origin": "ast",
       "community": 6,
@@ -9345,7 +9440,7 @@
       "node_kind": "heading",
       "norm_label": "added",
       "source_file": "CHANGELOG.md",
-      "source_location": "L337"
+      "source_location": "L346"
     },
     {
       "id": "changelog_admin_features",
@@ -9357,7 +9452,7 @@
       "node_kind": "heading",
       "norm_label": "admin features",
       "source_file": "CHANGELOG.md",
-      "source_location": "L378"
+      "source_location": "L387"
     },
     {
       "id": "changelog_browser_support",
@@ -9369,10 +9464,10 @@
       "node_kind": "heading",
       "norm_label": "browser support",
       "source_file": "CHANGELOG.md",
-      "source_location": "L493"
+      "source_location": "L502"
     },
     {
-      "id": "changelog_changed_478",
+      "id": "changelog_changed_487",
       "label": "Changed",
       "_origin": "ast",
       "community": 6,
@@ -9381,7 +9476,7 @@
       "node_kind": "heading",
       "norm_label": "changed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L478"
+      "source_location": "L487"
     },
     {
       "id": "changelog_customer_features",
@@ -9393,7 +9488,7 @@
       "node_kind": "heading",
       "norm_label": "customer features",
       "source_file": "CHANGELOG.md",
-      "source_location": "L339"
+      "source_location": "L348"
     },
     {
       "id": "changelog_documentation",
@@ -9405,10 +9500,10 @@
       "node_kind": "heading",
       "norm_label": "documentation",
       "source_file": "CHANGELOG.md",
-      "source_location": "L470"
+      "source_location": "L479"
     },
     {
-      "id": "changelog_technical_details_485",
+      "id": "changelog_technical_details_494",
       "label": "Technical Details",
       "_origin": "ast",
       "community": 6,
@@ -9417,7 +9512,7 @@
       "node_kind": "heading",
       "norm_label": "technical details",
       "source_file": "CHANGELOG.md",
-      "source_location": "L485"
+      "source_location": "L494"
     },
     {
       "id": "changelog_technical_features",
@@ -9429,7 +9524,7 @@
       "node_kind": "heading",
       "norm_label": "technical features",
       "source_file": "CHANGELOG.md",
-      "source_location": "L436"
+      "source_location": "L445"
     },
     {
       "id": "changelog_1_2_0_2025_11_25",
@@ -9441,10 +9536,10 @@
       "node_kind": "heading",
       "norm_label": "[1.2.0] - 2025-11-25",
       "source_file": "CHANGELOG.md",
-      "source_location": "L278"
+      "source_location": "L287"
     },
     {
-      "id": "changelog_added_280",
+      "id": "changelog_added_289",
       "label": "Added",
       "_origin": "ast",
       "community": 60,
@@ -9453,10 +9548,10 @@
       "node_kind": "heading",
       "norm_label": "added",
       "source_file": "CHANGELOG.md",
-      "source_location": "L280"
+      "source_location": "L289"
     },
     {
-      "id": "changelog_changed_290",
+      "id": "changelog_changed_299",
       "label": "Changed",
       "_origin": "ast",
       "community": 60,
@@ -9465,7 +9560,7 @@
       "node_kind": "heading",
       "norm_label": "changed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L290"
+      "source_location": "L299"
     },
     {
       "id": "changelog_1_3_0_2025_11_28",
@@ -9477,10 +9572,10 @@
       "node_kind": "heading",
       "norm_label": "[1.3.0] - 2025-11-28",
       "source_file": "CHANGELOG.md",
-      "source_location": "L257"
+      "source_location": "L266"
     },
     {
-      "id": "changelog_added_259",
+      "id": "changelog_added_268",
       "label": "Added",
       "_origin": "ast",
       "community": 61,
@@ -9489,10 +9584,10 @@
       "node_kind": "heading",
       "norm_label": "added",
       "source_file": "CHANGELOG.md",
-      "source_location": "L259"
+      "source_location": "L268"
     },
     {
-      "id": "changelog_changed_269",
+      "id": "changelog_changed_278",
       "label": "Changed",
       "_origin": "ast",
       "community": 61,
@@ -9501,7 +9596,7 @@
       "node_kind": "heading",
       "norm_label": "changed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L269"
+      "source_location": "L278"
     },
     {
       "id": "changelog_1_4_0_2025_12_03",
@@ -9513,10 +9608,10 @@
       "node_kind": "heading",
       "norm_label": "[1.4.0] - 2025-12-03",
       "source_file": "CHANGELOG.md",
-      "source_location": "L225"
+      "source_location": "L234"
     },
     {
-      "id": "changelog_added_227",
+      "id": "changelog_added_236",
       "label": "Added",
       "_origin": "ast",
       "community": 62,
@@ -9525,10 +9620,10 @@
       "node_kind": "heading",
       "norm_label": "added",
       "source_file": "CHANGELOG.md",
-      "source_location": "L227"
+      "source_location": "L236"
     },
     {
-      "id": "changelog_changed_236",
+      "id": "changelog_changed_245",
       "label": "Changed",
       "_origin": "ast",
       "community": 62,
@@ -9537,7 +9632,7 @@
       "node_kind": "heading",
       "norm_label": "changed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L236"
+      "source_location": "L245"
     },
     {
       "id": "changelog_1_5_0_2025_12_05",
@@ -9549,10 +9644,10 @@
       "node_kind": "heading",
       "norm_label": "[1.5.0] - 2025-12-05",
       "source_file": "CHANGELOG.md",
-      "source_location": "L203"
+      "source_location": "L212"
     },
     {
-      "id": "changelog_added_205",
+      "id": "changelog_added_214",
       "label": "Added",
       "_origin": "ast",
       "community": 63,
@@ -9561,10 +9656,10 @@
       "node_kind": "heading",
       "norm_label": "added",
       "source_file": "CHANGELOG.md",
-      "source_location": "L205"
+      "source_location": "L214"
     },
     {
-      "id": "changelog_changed_215",
+      "id": "changelog_changed_224",
       "label": "Changed",
       "_origin": "ast",
       "community": 63,
@@ -9573,43 +9668,7 @@
       "node_kind": "heading",
       "norm_label": "changed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L215"
-    },
-    {
-      "id": "changelog_1_6_1_2026_01_22",
-      "label": "[1.6.1] - 2026-01-22",
-      "_origin": "ast",
-      "community": 64,
-      "community_name": "[1.6.1] - 2026-01-22",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "[1.6.1] - 2026-01-22",
-      "source_file": "CHANGELOG.md",
-      "source_location": "L117"
-    },
-    {
-      "id": "changelog_changed_119",
-      "label": "Changed",
-      "_origin": "ast",
-      "community": 64,
-      "community_name": "[1.6.1] - 2026-01-22",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "changed",
-      "source_file": "CHANGELOG.md",
-      "source_location": "L119"
-    },
-    {
-      "id": "changelog_fixed_127",
-      "label": "Fixed",
-      "_origin": "ast",
-      "community": 64,
-      "community_name": "[1.6.1] - 2026-01-22",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "fixed",
-      "source_file": "CHANGELOG.md",
-      "source_location": "L127"
+      "source_location": "L224"
     },
     {
       "id": "package",
@@ -9731,17 +9790,6 @@
       "norm_label": "prettier-plugin-tailwindcss",
       "source_file": "package.json",
       "source_location": "L32"
-    },
-    {
-      "id": "ref_react_dom",
-      "label": "react-dom",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "package.json",
-      "file_type": "concept",
-      "norm_label": "react-dom",
-      "source_file": "package.json",
-      "source_location": "L19"
     },
     {
       "id": "ref_types_node",
@@ -9932,6 +9980,28 @@
       "source_location": "L1"
     },
     {
+      "id": "app_customer_statistics_page",
+      "label": "statistics/page.tsx",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "OrderTray.tsx",
+      "file_type": "code",
+      "norm_label": "statistics/page.tsx",
+      "source_file": "app/(customer)/statistics/page.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_customer_statistics_page_accentmap",
+      "label": "accentMap",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "OrderTray.tsx",
+      "file_type": "code",
+      "norm_label": "accentmap",
+      "source_file": "app/(customer)/statistics/page.tsx",
+      "source_location": "L152"
+    },
+    {
       "id": "components_ordertray",
       "label": "OrderTray.tsx",
       "_origin": "ast",
@@ -9954,17 +10024,6 @@
       "source_location": "L39"
     },
     {
-      "id": "components_reorderblock",
-      "label": "ReorderBlock.tsx",
-      "_origin": "ast",
-      "community": 9,
-      "community_name": "OrderTray.tsx",
-      "file_type": "code",
-      "norm_label": "reorderblock.tsx",
-      "source_file": "components/ReorderBlock.tsx",
-      "source_location": "L1"
-    },
-    {
       "id": "components_tray_traydishes",
       "label": "TrayDishes.tsx",
       "_origin": "ast",
@@ -9984,6 +10043,17 @@
       "file_type": "code",
       "norm_label": "trayfoot.tsx",
       "source_file": "components/tray/TrayFoot.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_tray_trayphotos",
+      "label": "TrayPhotos.tsx",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "OrderTray.tsx",
+      "file_type": "code",
+      "norm_label": "trayphotos.tsx",
+      "source_file": "components/tray/TrayPhotos.tsx",
       "source_location": "L1"
     },
     {
@@ -10018,28 +10088,6 @@
       "norm_label": "submitted-order.ts",
       "source_file": "lib/submitted-order.ts",
       "source_location": "L1"
-    },
-    {
-      "id": "lib_use_media_query",
-      "label": "use-media-query.ts",
-      "_origin": "ast",
-      "community": 9,
-      "community_name": "OrderTray.tsx",
-      "file_type": "code",
-      "norm_label": "use-media-query.ts",
-      "source_file": "lib/use-media-query.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "lib_use_media_query_large_screen_query",
-      "label": "LARGE_SCREEN_QUERY",
-      "_origin": "ast",
-      "community": 9,
-      "community_name": "OrderTray.tsx",
-      "file_type": "code",
-      "norm_label": "large_screen_query",
-      "source_file": "lib/use-media-query.ts",
-      "source_location": "L19"
     },
     {
       "id": "lib_use_order_checkout",
@@ -10100,7 +10148,7 @@
       "id": "app_globals",
       "label": "app_globals",
       "community": 29,
-      "community_name": "CartContext.tsx",
+      "community_name": "MenuGrid.tsx",
       "external": true,
       "file_type": "concept",
       "norm_label": "app_globals",
@@ -11105,18 +11153,6 @@
     },
     {
       "source": "components_dishcard_dishcard",
-      "target": "contexts_cartcontext_usecart",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "components/DishCard.tsx",
-      "source_location": "L18",
-      "weight": 1.0
-    },
-    {
-      "source": "components_dishcard_dishcard",
       "target": "lib_format_price_formatprice",
       "relation": "calls",
       "_origin": "ast",
@@ -11124,7 +11160,43 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/DishCard.tsx",
-      "source_location": "L84",
+      "source_location": "L114",
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishcard_dishcard",
+      "target": "contexts_cartcontext_usecart",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/DishCard.tsx",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishphotoview_dishphotoview",
+      "target": "lib_format_price_formatprice",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L106",
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishphotoview_dishphotoview",
+      "target": "lib_use_dialog_usedialog",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L31",
       "weight": 1.0
     },
     {
@@ -11184,7 +11256,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L149",
+      "source_location": "L162",
       "weight": 1.0
     },
     {
@@ -11196,7 +11268,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L153",
+      "source_location": "L166",
       "weight": 1.0
     },
     {
@@ -11208,7 +11280,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L160",
+      "source_location": "L173",
       "weight": 1.0
     },
     {
@@ -11220,7 +11292,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L173",
+      "source_location": "L186",
       "weight": 1.0
     },
     {
@@ -11232,7 +11304,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L206",
+      "source_location": "L219",
+      "weight": 1.0
+    },
+    {
+      "source": "components_menugrid_menugrid",
+      "target": "components_dishphotoview_dishphotoview",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "components/MenuGrid.tsx",
+      "source_location": "L227",
       "weight": 1.0
     },
     {
@@ -11244,7 +11328,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L30",
+      "source_location": "L38",
       "weight": 1.0
     },
     {
@@ -11256,7 +11340,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L66",
+      "source_location": "L76",
       "weight": 1.0
     },
     {
@@ -12772,6 +12856,18 @@
       "weight": 1.0
     },
     {
+      "source": "components_dishphotoview_dishphotoviewprops",
+      "target": "types_index_menuitem",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
       "source": "components_menugrid_menugridprops",
       "target": "lib_reorder_usualorder",
       "relation": "references",
@@ -12780,7 +12876,7 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L15",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -14104,6 +14200,42 @@
       "weight": 1.0
     },
     {
+      "source": "components_dishphotoview",
+      "target": "types_index_menuitem",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishphotoview",
+      "target": "lib_format_price_formatprice",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishphotoview",
+      "target": "lib_use_dialog_usedialog",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
       "source": "components_header",
       "target": "lib_instant_db",
       "relation": "imports",
@@ -14165,7 +14297,7 @@
     },
     {
       "source": "components_menugrid",
-      "target": "lib_reorder_usualorder",
+      "target": "components_dishcard_dishcard",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -14177,7 +14309,7 @@
     },
     {
       "source": "components_menugrid",
-      "target": "lib_use_media_query_reduced_motion_query",
+      "target": "components_dishphotoview_dishphotoview",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -14189,18 +14321,6 @@
     },
     {
       "source": "components_menugrid",
-      "target": "components_dishcard_dishcard",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "components/MenuGrid.tsx",
-      "source_location": "L4",
-      "weight": 1.0
-    },
-    {
-      "source": "components_menugrid",
       "target": "components_menutabs_menutabs",
       "relation": "imports",
       "_origin": "ast",
@@ -14208,7 +14328,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L5",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -14220,7 +14340,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L6",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -14232,7 +14352,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L7",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -14244,7 +14364,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L8",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -14256,7 +14376,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L8",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -14268,7 +14388,43 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L9",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "components_menugrid",
+      "target": "lib_reorder_usualorder",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/MenuGrid.tsx",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "components_menugrid",
+      "target": "types_index_menuitem",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/MenuGrid.tsx",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "components_menugrid",
+      "target": "lib_use_media_query_reduced_motion_query",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/MenuGrid.tsx",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -17136,6 +17292,91 @@
       "weight": 1.0
     },
     {
+      "source": "components_dishphotoview",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishphotoview",
+      "target": "ref_react_dom",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishphotoview",
+      "target": "ref_next",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishphotoview",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishphotoview",
+      "target": "types_index",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L7",
+      "type_only": true,
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishphotoview",
+      "target": "lib_format_price",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishphotoview",
+      "target": "lib_use_dialog",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
       "source": "components_footer",
       "target": "package",
       "relation": "imports_from",
@@ -17246,7 +17487,7 @@
     },
     {
       "source": "components_menugrid",
-      "target": "lib_reorder",
+      "target": "components_dishcard",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -17254,6 +17495,103 @@
       "context": "import",
       "source_file": "components/MenuGrid.tsx",
       "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "components_menugrid",
+      "target": "components_dishphotoview",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/MenuGrid.tsx",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "components_menugrid",
+      "target": "components_menutabs",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/MenuGrid.tsx",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "components_menugrid",
+      "target": "components_reorderblock",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/MenuGrid.tsx",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "components_menugrid",
+      "target": "contexts_cartcontext",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/MenuGrid.tsx",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "components_menugrid",
+      "target": "lib_menu_data",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/MenuGrid.tsx",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "components_menugrid",
+      "target": "lib_menu_search",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/MenuGrid.tsx",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "components_menugrid",
+      "target": "lib_reorder",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/MenuGrid.tsx",
+      "source_location": "L17",
+      "type_only": true,
+      "weight": 1.0
+    },
+    {
+      "source": "components_menugrid",
+      "target": "types_index",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "components/MenuGrid.tsx",
+      "source_location": "L18",
       "type_only": true,
       "weight": 1.0
     },
@@ -17266,7 +17604,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L11",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -17279,78 +17617,6 @@
       "context": "import",
       "source_file": "components/MenuGrid.tsx",
       "source_location": "L3",
-      "weight": 1.0
-    },
-    {
-      "source": "components_menugrid",
-      "target": "components_dishcard",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "components/MenuGrid.tsx",
-      "source_location": "L4",
-      "weight": 1.0
-    },
-    {
-      "source": "components_menugrid",
-      "target": "components_menutabs",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "components/MenuGrid.tsx",
-      "source_location": "L5",
-      "weight": 1.0
-    },
-    {
-      "source": "components_menugrid",
-      "target": "components_reorderblock",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "components/MenuGrid.tsx",
-      "source_location": "L6",
-      "weight": 1.0
-    },
-    {
-      "source": "components_menugrid",
-      "target": "contexts_cartcontext",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "components/MenuGrid.tsx",
-      "source_location": "L7",
-      "weight": 1.0
-    },
-    {
-      "source": "components_menugrid",
-      "target": "lib_menu_data",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "components/MenuGrid.tsx",
-      "source_location": "L8",
-      "weight": 1.0
-    },
-    {
-      "source": "components_menugrid",
-      "target": "lib_menu_search",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "components/MenuGrid.tsx",
-      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -19008,35 +19274,35 @@
     },
     {
       "source": "changelog_1_0_0_2025_11_24",
-      "target": "changelog_added_337",
+      "target": "changelog_added_346",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L337",
+      "source_location": "L346",
       "weight": 1.0
     },
     {
       "source": "changelog_1_0_0_2025_11_24",
-      "target": "changelog_changed_478",
+      "target": "changelog_changed_487",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L478",
+      "source_location": "L487",
       "weight": 1.0
     },
     {
       "source": "changelog_1_0_0_2025_11_24",
-      "target": "changelog_technical_details_485",
+      "target": "changelog_technical_details_494",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L485",
+      "source_location": "L494",
       "weight": 1.0
     },
     {
@@ -19047,7 +19313,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L493",
+      "source_location": "L502",
       "weight": 1.0
     },
     {
@@ -19058,67 +19324,89 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L499",
+      "source_location": "L508",
       "weight": 1.0
     },
     {
       "source": "changelog_1_1_0_2025_11_25",
-      "target": "changelog_added_298",
+      "target": "changelog_added_307",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L298",
+      "source_location": "L307",
       "weight": 1.0
     },
     {
       "source": "changelog_1_1_0_2025_11_25",
-      "target": "changelog_changed_323",
+      "target": "changelog_changed_332",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L323",
+      "source_location": "L332",
       "weight": 1.0
     },
     {
       "source": "changelog_1_1_0_2025_11_25",
-      "target": "changelog_technical_details_328",
+      "target": "changelog_technical_details_337",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L328",
+      "source_location": "L337",
       "weight": 1.0
     },
     {
       "source": "changelog_1_2_0_2025_11_25",
-      "target": "changelog_added_280",
+      "target": "changelog_added_289",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L280",
+      "source_location": "L289",
       "weight": 1.0
     },
     {
       "source": "changelog_1_2_0_2025_11_25",
-      "target": "changelog_changed_290",
+      "target": "changelog_changed_299",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L290",
+      "source_location": "L299",
       "weight": 1.0
     },
     {
       "source": "changelog_1_3_0_2025_11_28",
-      "target": "changelog_added_259",
+      "target": "changelog_added_268",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CHANGELOG.md",
+      "source_location": "L268",
+      "weight": 1.0
+    },
+    {
+      "source": "changelog_1_3_0_2025_11_28",
+      "target": "changelog_changed_278",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CHANGELOG.md",
+      "source_location": "L278",
+      "weight": 1.0
+    },
+    {
+      "source": "changelog_1_3_1_2025_11_28",
+      "target": "changelog_changed_259",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -19128,41 +19416,8 @@
       "weight": 1.0
     },
     {
-      "source": "changelog_1_3_0_2025_11_28",
-      "target": "changelog_changed_269",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "CHANGELOG.md",
-      "source_location": "L269",
-      "weight": 1.0
-    },
-    {
-      "source": "changelog_1_3_1_2025_11_28",
-      "target": "changelog_changed_250",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "CHANGELOG.md",
-      "source_location": "L250",
-      "weight": 1.0
-    },
-    {
       "source": "changelog_1_4_0_2025_12_03",
-      "target": "changelog_added_227",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "CHANGELOG.md",
-      "source_location": "L227",
-      "weight": 1.0
-    },
-    {
-      "source": "changelog_1_4_0_2025_12_03",
-      "target": "changelog_changed_236",
+      "target": "changelog_added_236",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -19172,47 +19427,58 @@
       "weight": 1.0
     },
     {
-      "source": "changelog_1_5_0_2025_12_05",
-      "target": "changelog_added_205",
+      "source": "changelog_1_4_0_2025_12_03",
+      "target": "changelog_changed_245",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L205",
+      "source_location": "L245",
       "weight": 1.0
     },
     {
       "source": "changelog_1_5_0_2025_12_05",
-      "target": "changelog_changed_215",
+      "target": "changelog_added_214",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L215",
+      "source_location": "L214",
+      "weight": 1.0
+    },
+    {
+      "source": "changelog_1_5_0_2025_12_05",
+      "target": "changelog_changed_224",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CHANGELOG.md",
+      "source_location": "L224",
       "weight": 1.0
     },
     {
       "source": "changelog_1_6_0_2026_01_22",
-      "target": "changelog_added_136",
+      "target": "changelog_added_145",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L136",
+      "source_location": "L145",
       "weight": 1.0
     },
     {
       "source": "changelog_1_6_0_2026_01_22",
-      "target": "changelog_changed_168",
+      "target": "changelog_changed_177",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L168",
+      "source_location": "L177",
       "weight": 1.0
     },
     {
@@ -19223,56 +19489,111 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L193",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
       "source": "changelog_1_6_1_2026_01_22",
-      "target": "changelog_changed_119",
+      "target": "changelog_changed_128",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L119",
+      "source_location": "L128",
       "weight": 1.0
     },
     {
       "source": "changelog_1_6_1_2026_01_22",
-      "target": "changelog_fixed_127",
+      "target": "changelog_fixed_136",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L127",
+      "source_location": "L136",
       "weight": 1.0
     },
     {
       "source": "changelog_1_7_0_2026_12_22",
-      "target": "changelog_added_107",
+      "target": "changelog_added_116",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L107",
+      "source_location": "L116",
       "weight": 1.0
     },
     {
       "source": "changelog_1_7_1_2026_12_22",
-      "target": "changelog_changed_97",
+      "target": "changelog_changed_106",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L97",
+      "source_location": "L106",
       "weight": 1.0
     },
     {
       "source": "changelog_1_8_0_2026_12_22",
-      "target": "changelog_added_53",
+      "target": "changelog_added_62",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CHANGELOG.md",
+      "source_location": "L62",
+      "weight": 1.0
+    },
+    {
+      "source": "changelog_1_8_0_2026_12_22",
+      "target": "changelog_changed_76",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CHANGELOG.md",
+      "source_location": "L76",
+      "weight": 1.0
+    },
+    {
+      "source": "changelog_1_8_0_2026_12_22",
+      "target": "changelog_fixed_94",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CHANGELOG.md",
+      "source_location": "L94",
+      "weight": 1.0
+    },
+    {
+      "source": "changelog_2_0_0_2026_12_23",
+      "target": "changelog_added_19",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CHANGELOG.md",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "changelog_2_0_0_2026_12_23",
+      "target": "changelog_changed",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CHANGELOG.md",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "changelog_2_0_0_2026_12_23",
+      "target": "changelog_fixed",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -19282,91 +19603,80 @@
       "weight": 1.0
     },
     {
-      "source": "changelog_1_8_0_2026_12_22",
-      "target": "changelog_changed_67",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "CHANGELOG.md",
-      "source_location": "L67",
-      "weight": 1.0
-    },
-    {
-      "source": "changelog_1_8_0_2026_12_22",
-      "target": "changelog_fixed_85",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "CHANGELOG.md",
-      "source_location": "L85",
-      "weight": 1.0
-    },
-    {
-      "source": "changelog_added_298",
+      "source": "changelog_added_307",
       "target": "changelog_ui_ux_improvements",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L300",
+      "source_location": "L309",
       "weight": 1.0
     },
     {
-      "source": "changelog_added_298",
+      "source": "changelog_added_307",
       "target": "changelog_documentation_enhancements",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L311",
+      "source_location": "L320",
       "weight": 1.0
     },
     {
-      "source": "changelog_added_337",
+      "source": "changelog_added_346",
       "target": "changelog_customer_features",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L339",
+      "source_location": "L348",
       "weight": 1.0
     },
     {
-      "source": "changelog_added_337",
+      "source": "changelog_added_346",
       "target": "changelog_admin_features",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L378",
+      "source_location": "L387",
       "weight": 1.0
     },
     {
-      "source": "changelog_added_337",
+      "source": "changelog_added_346",
       "target": "changelog_technical_features",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L436",
+      "source_location": "L445",
       "weight": 1.0
     },
     {
-      "source": "changelog_added_337",
+      "source": "changelog_added_346",
       "target": "changelog_documentation",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L470",
+      "source_location": "L479",
+      "weight": 1.0
+    },
+    {
+      "source": "changelog_changelog",
+      "target": "changelog_1_7_1_2026_12_22",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CHANGELOG.md",
+      "source_location": "L104",
       "weight": 1.0
     },
     {
@@ -19377,7 +19687,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L105",
+      "source_location": "L114",
       "weight": 1.0
     },
     {
@@ -19388,7 +19698,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L117",
+      "source_location": "L126",
       "weight": 1.0
     },
     {
@@ -19399,7 +19709,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L134",
+      "source_location": "L143",
+      "weight": 1.0
+    },
+    {
+      "source": "changelog_changelog",
+      "target": "changelog_2_0_0_2026_12_23",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CHANGELOG.md",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -19410,7 +19731,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L203",
+      "source_location": "L212",
       "weight": 1.0
     },
     {
@@ -19421,7 +19742,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L225",
+      "source_location": "L234",
       "weight": 1.0
     },
     {
@@ -19432,7 +19753,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L248",
+      "source_location": "L257",
       "weight": 1.0
     },
     {
@@ -19443,7 +19764,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L257",
+      "source_location": "L266",
       "weight": 1.0
     },
     {
@@ -19454,7 +19775,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L278",
+      "source_location": "L287",
       "weight": 1.0
     },
     {
@@ -19465,7 +19786,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L296",
+      "source_location": "L305",
       "weight": 1.0
     },
     {
@@ -19476,18 +19797,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L335",
-      "weight": 1.0
-    },
-    {
-      "source": "changelog_changelog",
-      "target": "changelog_unreleased_508",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "CHANGELOG.md",
-      "source_location": "L508",
+      "source_location": "L344",
       "weight": 1.0
     },
     {
@@ -19498,7 +19808,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L51",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -19513,17 +19823,6 @@
       "weight": 1.0
     },
     {
-      "source": "changelog_changelog",
-      "target": "changelog_1_7_1_2026_12_22",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "CHANGELOG.md",
-      "source_location": "L95",
-      "weight": 1.0
-    },
-    {
       "source": "changelog_unreleased",
       "target": "changelog_added",
       "relation": "contains",
@@ -19532,39 +19831,6 @@
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
       "source_location": "L10",
-      "weight": 1.0
-    },
-    {
-      "source": "changelog_unreleased",
-      "target": "changelog_changed",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "CHANGELOG.md",
-      "source_location": "L25",
-      "weight": 1.0
-    },
-    {
-      "source": "changelog_unreleased",
-      "target": "changelog_fixed",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "CHANGELOG.md",
-      "source_location": "L44",
-      "weight": 1.0
-    },
-    {
-      "source": "changelog_unreleased_508",
-      "target": "changelog_planned_features",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "CHANGELOG.md",
-      "source_location": "L510",
       "weight": 1.0
     },
     {
@@ -19751,7 +20017,29 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/DishCard.tsx",
-      "source_location": "L17",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishphotoview",
+      "target": "components_dishphotoview_dishphotoviewprops",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "components_dishphotoview",
+      "target": "components_dishphotoview_dishphotoview",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/DishPhotoView.tsx",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -19795,7 +20083,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L13",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -19806,7 +20094,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L18",
+      "source_location": "L26",
       "weight": 1.0
     },
     {
@@ -19817,7 +20105,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L21",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
@@ -19828,7 +20116,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L24",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -19839,7 +20127,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/MenuGrid.tsx",
-      "source_location": "L29",
+      "source_location": "L37",
       "weight": 1.0
     },
     {
@@ -20856,13 +21144,24 @@
     },
     {
       "source": "design_components",
+      "target": "design_dish_photo_view",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "DESIGN.md",
+      "source_location": "L279",
+      "weight": 1.0
+    },
+    {
+      "source": "design_components",
       "target": "design_stepper",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L278",
+      "source_location": "L286",
       "weight": 1.0
     },
     {
@@ -20873,7 +21172,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L281",
+      "source_location": "L289",
       "weight": 1.0
     },
     {
@@ -20884,7 +21183,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L284",
+      "source_location": "L292",
       "weight": 1.0
     },
     {
@@ -20895,7 +21194,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L299",
+      "source_location": "L307",
       "weight": 1.0
     },
     {
@@ -20906,18 +21205,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L311",
+      "source_location": "L319",
       "weight": 1.0
     },
     {
       "source": "design_components",
-      "target": "design_named_rules_314",
+      "target": "design_named_rules_322",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L314",
+      "source_location": "L322",
       "weight": 1.0
     },
     {
@@ -21005,7 +21304,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L317",
+      "source_location": "L325",
       "weight": 1.0
     },
     {
@@ -21016,7 +21315,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L319",
+      "source_location": "L327",
       "weight": 1.0
     },
     {
@@ -21027,7 +21326,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L327",
+      "source_location": "L335",
       "weight": 1.0
     },
     {
@@ -22292,7 +22591,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L110",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -22303,7 +22602,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L59",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -22314,7 +22613,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L68",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -22325,7 +22624,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L82",
+      "source_location": "L83",
       "weight": 1.0
     },
     {
@@ -22336,7 +22635,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L89",
+      "source_location": "L90",
       "weight": 1.0
     },
     {
@@ -22347,7 +22646,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L98",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -22358,7 +22657,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L117",
+      "source_location": "L118",
       "weight": 1.0
     },
     {
@@ -22369,7 +22668,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L161",
+      "source_location": "L162",
       "weight": 1.0
     },
     {
@@ -22380,7 +22679,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L221",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -22391,7 +22690,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L228",
+      "source_location": "L229",
       "weight": 1.0
     },
     {
@@ -22413,7 +22712,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L57",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -22424,7 +22723,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -22435,7 +22734,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -22446,7 +22745,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -22468,7 +22767,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L163",
+      "source_location": "L164",
       "weight": 1.0
     },
     {
@@ -22479,7 +22778,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L179",
+      "source_location": "L180",
       "weight": 1.0
     },
     {
@@ -22490,7 +22789,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L201",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -22501,7 +22800,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L237",
+      "source_location": "L238",
       "weight": 1.0
     },
     {
@@ -22512,7 +22811,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L263",
+      "source_location": "L264",
       "weight": 1.0
     },
     {
@@ -22523,7 +22822,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L281",
+      "source_location": "L282",
       "weight": 1.0
     },
     {
@@ -22556,7 +22855,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L239",
+      "source_location": "L240",
       "weight": 1.0
     },
     {
@@ -22567,7 +22866,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L247",
+      "source_location": "L248",
       "weight": 1.0
     },
     {
@@ -22578,7 +22877,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L255",
+      "source_location": "L256",
       "weight": 1.0
     },
     {
@@ -22589,7 +22888,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L237",
+      "source_location": "L238",
       "weight": 1.0
     },
     {
@@ -22600,7 +22899,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L263",
+      "source_location": "L264",
       "weight": 1.0
     },
     {
@@ -22611,7 +22910,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L281",
+      "source_location": "L282",
       "weight": 1.0
     },
     {
@@ -22633,7 +22932,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L110",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -22644,7 +22943,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L59",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -22655,7 +22954,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L68",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -22666,7 +22965,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L82",
+      "source_location": "L83",
       "weight": 1.0
     },
     {
@@ -22677,7 +22976,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L89",
+      "source_location": "L90",
       "weight": 1.0
     },
     {
@@ -22688,7 +22987,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L98",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -22699,7 +22998,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -22710,7 +23009,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -22721,7 +23020,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -22743,7 +23042,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L119",
+      "source_location": "L120",
       "weight": 1.0
     },
     {
@@ -22754,7 +23053,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L126",
+      "source_location": "L127",
       "weight": 1.0
     },
     {
@@ -22765,7 +23064,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L136",
+      "source_location": "L137",
       "weight": 1.0
     },
     {
@@ -22776,7 +23075,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L144",
+      "source_location": "L145",
       "weight": 1.0
     },
     {
@@ -22787,7 +23086,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L153",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -22798,7 +23097,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L163",
+      "source_location": "L164",
       "weight": 1.0
     },
     {
@@ -22809,7 +23108,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L179",
+      "source_location": "L180",
       "weight": 1.0
     },
     {
@@ -22820,7 +23119,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L201",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -22831,7 +23130,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L117",
+      "source_location": "L118",
       "weight": 1.0
     },
     {
@@ -22842,7 +23141,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L161",
+      "source_location": "L162",
       "weight": 1.0
     },
     {
@@ -22853,7 +23152,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L221",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -22864,7 +23163,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L228",
+      "source_location": "L229",
       "weight": 1.0
     },
     {
@@ -22886,7 +23185,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES_IT.md",
-      "source_location": "L57",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -22897,7 +23196,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L119",
+      "source_location": "L120",
       "weight": 1.0
     },
     {
@@ -22908,7 +23207,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L126",
+      "source_location": "L127",
       "weight": 1.0
     },
     {
@@ -22919,7 +23218,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L136",
+      "source_location": "L137",
       "weight": 1.0
     },
     {
@@ -22930,7 +23229,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L144",
+      "source_location": "L145",
       "weight": 1.0
     },
     {
@@ -22941,7 +23240,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L153",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -22952,7 +23251,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L239",
+      "source_location": "L240",
       "weight": 1.0
     },
     {
@@ -22963,7 +23262,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L247",
+      "source_location": "L248",
       "weight": 1.0
     },
     {
@@ -22974,7 +23273,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/FEATURES.md",
-      "source_location": "L255",
+      "source_location": "L256",
       "weight": 1.0
     },
     {
@@ -26864,7 +27163,7 @@
       "confidence_score": 0.95,
       "context": "UserProfile",
       "source_file": "CHANGELOG.md",
-      "source_location": "L195",
+      "source_location": "L204",
       "weight": 1.0
     },
     {
@@ -26893,5 +27192,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "1cc3c6adae4787a56b59a21ae256a46b70bac1b3"
+  "built_at_commit": "b6b525a440e4672b9f7d9d6ed83411fb5bcf0b9a"
 }

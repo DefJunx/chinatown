@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "app/(customer)/page.tsx": {
-    "mtime": 1798021393.079466,
-    "seen": 1798021863.1071246,
-    "ast_hash": "6b51e755055c790fda80c1c3c3affd46",
+    "mtime": 1798025964.6684966,
+    "seen": 1798026109.338298,
+    "ast_hash": "ab587ebacc4804345cd8f909a6ac1eb4",
     "semantic_hash": ""
   },
   "app/(customer)/statistics/page.tsx": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1797958767.181321,
-    "seen": 1798013300.692349,
-    "ast_hash": "c282b7b6e5b00e4368dea63de548c362",
+    "mtime": 1798025964.6687746,
+    "seen": 1798026109.3383536,
+    "ast_hash": "d971e0ab1d5f5f36ce6404399ef0676b",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "GLOSSARY.md": {
-    "mtime": 1797955210.7291274,
-    "seen": 1797955345.8399582,
-    "ast_hash": "58d3d9b5d699f2d5271b80ddd0987995",
+    "mtime": 1798025066.0323968,
+    "seen": 1798026109.3383558,
+    "ast_hash": "687c9ffaac38a38d4bd64bf116c62d7b",
     "semantic_hash": ""
   },
   "README.md": {
@@ -834,21 +834,21 @@
     "semantic_hash": ""
   },
   "PRODUCT.md": {
-    "mtime": 1797945051.7297645,
-    "seen": 1797949933.2178764,
-    "ast_hash": "166b8c8551190fc79b7e9043e3271033",
+    "mtime": 1798025066.0513968,
+    "seen": 1798026109.3383563,
+    "ast_hash": "51eceeaa3a3e9fbfaf6e546840092e03",
     "semantic_hash": ""
   },
   ".impeccable/design.json": {
-    "mtime": 1797954824.8550854,
-    "seen": 1797955175.678119,
-    "ast_hash": "adfab7f1b650dc874f51b98eb6577e47",
+    "mtime": 1798025964.681664,
+    "seen": 1798026109.338293,
+    "ast_hash": "f32bee6951d55ad6eb3ce1363b215a4c",
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1797955315.250469,
-    "seen": 1797955345.8399568,
-    "ast_hash": "19c2fcae48acf094f8f91b9a46d60423",
+    "mtime": 1798025964.668677,
+    "seen": 1798026109.3383546,
+    "ast_hash": "9d6a1144f6d2c233c3f4853f9fa0d689",
     "semantic_hash": ""
   },
   "components/CartCheckoutFields.tsx": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   ".impeccable/surfaces/app-customer-page-tsx.md": {
-    "mtime": 1798012073.7379549,
-    "seen": 1798013300.69234,
-    "ast_hash": "664bd6a75e71143b6027f75190403a1f",
+    "mtime": 1798025066.0693967,
+    "seen": 1798026109.3383403,
+    "ast_hash": "8dc76e58c07567281745c3a8ccad5fc0",
     "semantic_hash": ""
   },
   ".scratch/order-tray/approved-sketch.html": {
@@ -990,9 +990,9 @@
     "semantic_hash": ""
   },
   ".scratch/order-tray/issues/05-review.md": {
-    "mtime": 1798012073.7219548,
-    "seen": 1798013300.6923466,
-    "ast_hash": "15d44d46fef64baeb3c35f553ce159f7",
+    "mtime": 1798025964.6731625,
+    "seen": 1798026109.3383512,
+    "ast_hash": "91a31742a01cf20abe7d31e8ae1a9c91",
     "semantic_hash": ""
   },
   ".scratch/order-tray/spec.md": {
@@ -1032,9 +1032,9 @@
     "semantic_hash": ""
   },
   "components/tray/TraySent.tsx": {
-    "mtime": 1798022720.9982996,
-    "seen": 1798023290.6036797,
-    "ast_hash": "94204fa72ed6ab1667a1a11da0c15c3a",
+    "mtime": 1798025964.668571,
+    "seen": 1798026109.3383193,
+    "ast_hash": "334951df48081abbfb1e38b9c55029a9",
     "semantic_hash": ""
   },
   "lib/submitted-order.ts": {
